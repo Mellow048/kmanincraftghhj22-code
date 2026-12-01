@@ -1,60 +1,324 @@
 {
-  "film": "the-player-who-left-doors-open-everywhere",
-  "music": {
+ "film": "the-player-who-left-doors-open-everywhere",
+ "music": {
+  "track": "Topics/ServerLore/up_happy.m4a",
+  "trackFrom": 2.5,
+  "gain": -12,
+  "sections": [
+   {
+    "mood": "town",
     "track": "Topics/ServerLore/up_happy.m4a",
     "trackFrom": 2.5,
-    "gain": -12,
-    "sections": [
-      { "mood": "town", "track": "Topics/ServerLore/up_happy.m4a", "trackFrom": 2.5, "gain": 0, "why": "Curious playful SMP mystery opening.", "from": "1.hook" },
-      { "mood": "sad", "track": "Topics/ServerLore/up_sad.m4a", "gain": -1, "why": "Cruel iron-door trap and heartbreak in the rain.", "from": "2.bully" },
-      { "mood": "sad", "track": "Topics/ServerLore/up_sad.m4a", "gain": -2, "why": "Quiet emotional IRL hospital reveal.", "from": "3.owner" },
-      { "mood": "none", "gain": 0, "why": "Brief breath before the Owner's idea pops.", "from": "4.idea" },
-      { "mood": "hope", "track": "Topics/ServerLore/up_happy.m4a", "trackFrom": 2.5, "gain": 0, "why": "Heartwarming whole-server pressure plate rally and payoff.", "from": "4.rally" }
-    ]
-  },
-  "beds": [
-    { "from": "1.hook", "to": "2.sorry", "bed": "village", "trim": -4 },
-    { "from": "3.owner", "to": "3.help", "bed": "room", "trim": -2 },
-    { "from": "4.idea", "to": "4.sub", "bed": "village", "trim": -4 }
-  ],
-  "sfx": [
-    { "cue": "1.hook", "sfx": "creak", "at": 0.35, "why": "First wooden door swings wide open", "trim": 1.5 },
-    { "cue": "1.night", "sfx": "step_grass", "at": 0.2, "why": "Milo runs down spawn street", "repeat": 4, "every": 0.36, "trim": 1 },
-    { "cue": "1.swing", "sfx": "creak", "at": 0.4, "why": "Center wooden door swings wide open", "trim": 2 },
-    { "cue": "1.shops", "sfx": "creak", "at": 0.25, "why": "Multiple shop doors swing open", "repeat": 2, "every": 0.55, "trim": 1.5 },
-    { "cue": "1.zombies", "sfx": "stomp", "at": 0.3, "why": "Zombie marches through open doorway", "repeat": 2, "every": 0.55, "trim": 1.5 },
-    { "cue": "1.chat", "sfx": "blip", "at": 0.2, "why": "Angry chat messages pop in", "repeat": 3, "every": 0.35, "trim": 1.5 },
-    { "cue": "1.loop", "sfx": "pop", "at": 0.35, "why": "Question badge pops over Owner's head", "trim": 2 },
-
-    { "cue": "2.bully", "sfx": "step_grass", "at": 0.2, "why": "Bullies march toward Milo's cottage", "repeat": 3, "every": 0.42, "trim": 1 },
-    { "cue": "2.iron", "sfx": "break", "at": 0.25, "why": "Wooden door smashed off", "trim": 2 },
-    { "cue": "2.iron", "sfx": "clank", "at": 0.85, "why": "Solid iron door slammed into place", "trim": 2 },
-    { "cue": "2.nobutton", "sfx": "buzz", "at": 0.45, "why": "Iron door refuses to open", "trim": 1.5 },
-    { "cue": "2.sign", "sfx": "blip", "at": 0.35, "why": "Cruel chat message appears", "trim": 1.5 },
-    { "cue": "2.rain", "sfx": "gust", "at": 0.25, "why": "Rain pours over Milo outside his house", "trim": 1 },
-    { "cue": "2.sorry", "sfx": "drop", "at": 0.55, "why": "Milo types sorry and logs off", "trim": 1.5 },
-
-    { "cue": "3.owner", "sfx": "blip", "at": 0.4, "why": "Owner sends quiet whisper", "trim": 1.5 },
-    { "cue": "3.desk", "sfx": "tick", "at": 0.25, "why": "Sister typing on keyboard at Milo's desk", "repeat": 4, "every": 0.28, "trim": 1.5 },
-    { "cue": "3.reply", "sfx": "blip", "at": 0.45, "why": "Sister's whisper arrives", "trim": 1.5 },
-    { "cue": "3.hosp", "sfx": "step_stone", "at": 0.25, "why": "Soft footsteps in quiet hospital corridor", "repeat": 3, "every": 0.52, "trim": 1 },
-    { "cue": "3.hall", "sfx": "heartbeat", "at": 0.4, "why": "Quiet emotional beat in hospital", "trim": 1.5 },
-    { "cue": "3.why", "sfx": "creak", "at": 0.4, "why": "Echo of opening doors", "trim": 1 },
-    { "cue": "3.help", "sfx": "chime", "at": 0.5, "why": "Realization of Milo's kindness", "trim": 1.5 },
-
-    { "cue": "4.idea", "sfx": "ding", "at": 0.35, "why": "Owner's ! idea badge pops", "trim": 2 },
-    { "cue": "4.rally", "sfx": "cheer", "at": 0.35, "why": "Whole server rallies in spawn with torches", "trim": 1.5 },
-    { "cue": "4.break", "sfx": "break", "at": 0.35, "why": "Iron door smashed down", "trim": 2 },
-    { "cue": "4.craft", "sfx": "place", "at": 0.2, "why": "Players placing wooden pressure plates", "repeat": 4, "every": 0.35, "trim": 1.5 },
-    { "cue": "4.line", "sfx": "place", "at": 0.3, "why": "Plates and lanterns placed along the street", "repeat": 3, "every": 0.42, "trim": 1.5 },
-    { "cue": "4.how", "sfx": "tick", "at": 0.35, "why": "Pressure plate clicks down", "trim": 2 },
-    { "cue": "4.how", "sfx": "creak", "at": 0.55, "why": "Wooden door swings open automatically", "trim": 1.5 },
-    { "cue": "4.join", "sfx": "chime", "at": 0.35, "why": "Milo joins the game", "trim": 2 },
-    { "cue": "4.walk", "sfx": "tick", "at": 0.25, "why": "Pressure plates click open one after another", "repeat": 3, "every": 0.48, "trim": 2 },
-    { "cue": "4.chest", "sfx": "creak", "at": 0.3, "why": "Gift chest opens revealing 27 slots of plates", "trim": 1.5 },
-    { "cue": "4.chest", "sfx": "sparkle", "at": 0.8, "why": "Gift grid fills with glowing items", "trim": 1.5 },
-    { "cue": "4.home", "sfx": "chime", "at": 0.4, "why": "Welcome Home Milo banner glows", "trim": 1.5 },
-    { "cue": "4.smile", "sfx": "sparkle", "at": 0.35, "why": "Hearts float across the square", "trim": 1.5 },
-    { "cue": "4.sub", "sfx": "ding", "at": 0.65, "why": "Bright closing bell on subscribe line", "trim": 2 }
+    "gain": 0,
+    "why": "Curious playful SMP mystery opening.",
+    "from": "1.hook"
+   },
+   {
+    "mood": "sad",
+    "track": "Topics/ServerLore/up_sad.m4a",
+    "gain": -1,
+    "why": "Cruel iron-door trap and heartbreak in the rain.",
+    "from": "2.bully"
+   },
+   {
+    "mood": "sad",
+    "track": "Topics/ServerLore/up_sad.m4a",
+    "gain": -2,
+    "why": "Quiet emotional IRL hospital reveal.",
+    "from": "3.owner"
+   },
+   {
+    "mood": "none",
+    "gain": 0,
+    "why": "Brief breath before the Owner's idea pops.",
+    "from": "4.idea"
+   },
+   {
+    "mood": "hope",
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "trackFrom": 2.5,
+    "gain": 0,
+    "why": "Heartwarming whole-server pressure plate rally and payoff.",
+    "from": "4.rally"
+   }
   ]
+ },
+ "beds": [
+  {
+   "from": "1.hook",
+   "to": "2.sorry",
+   "bed": "village",
+   "trim": -4
+  },
+  {
+   "from": "3.owner",
+   "to": "3.help",
+   "bed": "room",
+   "trim": -2
+  },
+  {
+   "from": "4.idea",
+   "to": "4.sub",
+   "bed": "village",
+   "trim": -4
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "1.hook",
+   "sfx": "creak",
+   "at": 0.35,
+   "why": "First wooden door swings wide open",
+   "trim": 3
+  },
+  {
+   "cue": "1.swing",
+   "sfx": "creak",
+   "at": 0.4,
+   "why": "Center wooden door swings wide open",
+   "trim": 3
+  },
+  {
+   "cue": "1.shops",
+   "sfx": "creak",
+   "at": 0.25,
+   "why": "Multiple shop doors swing open",
+   "repeat": 2,
+   "every": 0.55,
+   "trim": 3
+  },
+  {
+   "cue": "1.zombies",
+   "sfx": "stomp",
+   "at": 0.3,
+   "why": "Zombie marches through open doorway",
+   "repeat": 2,
+   "every": 0.55,
+   "trim": 1.5
+  },
+  {
+   "cue": "1.chat",
+   "sfx": "blip",
+   "at": 0.2,
+   "why": "Angry chat messages pop in",
+   "repeat": 3,
+   "every": 0.35,
+   "trim": 3
+  },
+  {
+   "cue": "1.loop",
+   "sfx": "pop",
+   "at": 0.35,
+   "why": "Question badge pops over Owner's head",
+   "trim": 2
+  },
+  {
+   "cue": "2.bully",
+   "sfx": "step_grass",
+   "at": 0.2,
+   "why": "Bullies march toward Milo's cottage",
+   "repeat": 3,
+   "every": 0.42,
+   "trim": 1
+  },
+  {
+   "cue": "2.iron",
+   "sfx": "break",
+   "at": 0.25,
+   "why": "Wooden door smashed off",
+   "trim": 2
+  },
+  {
+   "cue": "2.iron",
+   "sfx": "clank",
+   "at": 0.85,
+   "why": "Solid iron door slammed into place",
+   "trim": 2
+  },
+  {
+   "cue": "2.nobutton",
+   "sfx": "buzz",
+   "at": 0.45,
+   "why": "Iron door refuses to open",
+   "trim": 1.5
+  },
+  {
+   "cue": "2.sign",
+   "sfx": "blip",
+   "at": 0.35,
+   "why": "Cruel chat message appears",
+   "trim": 3
+  },
+  {
+   "cue": "2.rain",
+   "sfx": "gust",
+   "at": 0.25,
+   "why": "Rain pours over Milo outside his house",
+   "trim": 1
+  },
+  {
+   "cue": "2.sorry",
+   "sfx": "drop",
+   "at": 0.55,
+   "why": "Milo types sorry and logs off",
+   "trim": 1.5
+  },
+  {
+   "cue": "3.owner",
+   "sfx": "blip",
+   "at": 0.4,
+   "why": "Owner sends quiet whisper",
+   "trim": 3
+  },
+  {
+   "cue": "3.desk",
+   "sfx": "tick",
+   "at": 0.25,
+   "why": "Sister typing on keyboard at Milo's desk",
+   "repeat": 4,
+   "every": 0.28,
+   "trim": 3
+  },
+  {
+   "cue": "3.reply",
+   "sfx": "blip",
+   "at": 0.45,
+   "why": "Sister's whisper arrives",
+   "trim": 3
+  },
+  {
+   "cue": "3.hosp",
+   "sfx": "step_stone",
+   "at": 0.25,
+   "why": "Soft footsteps in quiet hospital corridor",
+   "repeat": 3,
+   "every": 0.52,
+   "trim": 3
+  },
+  {
+   "cue": "3.hall",
+   "sfx": "heartbeat",
+   "at": 0.4,
+   "why": "Quiet emotional beat in hospital",
+   "trim": 1.5
+  },
+  {
+   "cue": "3.why",
+   "sfx": "creak",
+   "at": 0.4,
+   "why": "Echo of opening doors",
+   "trim": 3
+  },
+  {
+   "cue": "3.help",
+   "sfx": "chime",
+   "at": 0.5,
+   "why": "Realization of Milo's kindness",
+   "trim": 1.5
+  },
+  {
+   "cue": "4.idea",
+   "sfx": "ding",
+   "at": 0.35,
+   "why": "Owner's ! idea badge pops",
+   "trim": 2
+  },
+  {
+   "cue": "4.rally",
+   "sfx": "cheer",
+   "at": 0.35,
+   "why": "Whole server rallies in spawn with torches",
+   "trim": 3
+  },
+  {
+   "cue": "4.break",
+   "sfx": "break",
+   "at": 0.35,
+   "why": "Iron door smashed down",
+   "trim": 2
+  },
+  {
+   "cue": "4.craft",
+   "sfx": "place",
+   "at": 0.2,
+   "why": "Players placing wooden pressure plates",
+   "repeat": 4,
+   "every": 0.35,
+   "trim": 1.5
+  },
+  {
+   "cue": "4.line",
+   "sfx": "place",
+   "at": 0.3,
+   "why": "Plates and lanterns placed along the street",
+   "repeat": 3,
+   "every": 0.42,
+   "trim": 1.5
+  },
+  {
+   "cue": "4.how",
+   "sfx": "tick",
+   "at": 0.35,
+   "why": "Pressure plate clicks down",
+   "trim": 3
+  },
+  {
+   "cue": "4.how",
+   "sfx": "creak",
+   "at": 0.55,
+   "why": "Wooden door swings open automatically",
+   "trim": 3
+  },
+  {
+   "cue": "4.join",
+   "sfx": "chime",
+   "at": 0.35,
+   "why": "Milo joins the game",
+   "trim": 2
+  },
+  {
+   "cue": "4.walk",
+   "sfx": "tick",
+   "at": 0.25,
+   "why": "Pressure plates click open one after another",
+   "repeat": 3,
+   "every": 0.48,
+   "trim": 3
+  },
+  {
+   "cue": "4.chest",
+   "sfx": "creak",
+   "at": 0.3,
+   "why": "Gift chest opens revealing 27 slots of plates",
+   "trim": 3
+  },
+  {
+   "cue": "4.chest",
+   "sfx": "sparkle",
+   "at": 0.8,
+   "why": "Gift grid fills with glowing items",
+   "trim": 1.5
+  },
+  {
+   "cue": "4.home",
+   "sfx": "chime",
+   "at": 0.4,
+   "why": "Welcome Home Milo banner glows",
+   "trim": 1.5
+  },
+  {
+   "cue": "4.smile",
+   "sfx": "sparkle",
+   "at": 0.35,
+   "why": "Hearts float across the square",
+   "trim": 1.5
+  },
+  {
+   "cue": "4.sub",
+   "sfx": "ding",
+   "at": 0.65,
+   "why": "Bright closing bell on subscribe line",
+   "trim": 2
+  }
+ ]
 }
