@@ -5,11 +5,17 @@ import * as THREE from "three";
 import { Camera, pickShot } from "./Camera";
 import { Captions } from "./Captions";
 import { HudOverlay } from "./Hud";
-import { CollisionProvider } from "./collision";
+import { CollisionProvider, SceneColliderCollector } from "./collision";
 import { GlowProvider, Look } from "./Look";
 import { PostFX } from "./shaders";
-import type { FilmConfig, SceneDef, Shot } from "./types";
+import type { FilmConfig, HudFilter, SceneDef, Shot } from "./types";
 import { clamp01 } from "./math";
+
+const CANVAS_FILTER_CSS: Record<HudFilter, string> = {
+  sepia: "sepia(0.88) contrast(1.06) brightness(0.95)",
+  bw: "grayscale(1) contrast(1.12)",
+  vintage: "sepia(0.55) saturate(0.75) contrast(1.08)",
+};
 
 type SceneInfo = { id: string; title: string; index: number; duration: number; elapsed: number };
 
@@ -57,11 +63,11 @@ export function useScene(): SceneInfo {
   return ctx;
 }
 
-export const SceneMount: React.FC<{ def: SceneDef; index: number }> = ({ def, index }) => {
+export const SceneMount: React.FC<{ def: SceneDef; index: number; authored?: boolean }> = ({ def, index, authored }) => {
   const elapsed = useTime();
   return (
     <SceneContext.Provider value={{ id: def.id, title: def.title, index, duration: def.duration, elapsed }}>
-      <Camera shots={def.shots} duration={def.duration} sceneId={def.id} />
+      <Camera shots={def.shots} duration={def.duration} sceneId={def.id} authored={authored} />
       <def.Component />
     </SceneContext.Provider>
   );
@@ -118,50 +124,55 @@ const FilmView: React.FC<{ config: FilmConfig }> = ({ config }) => {
     };
   }, [sequences, frame, fps]);
 
+  const canvasFilter = active.shot.hud?.filter ? CANVAS_FILTER_CSS[active.shot.hud.filter] : undefined;
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <ThreeCanvas
-        width={width}
-        height={height}
-        shadows
-        dpr={1}
-        camera={{
-          fov: 38,
-          near: 0.05,
-          far: 200,
-          position: [0, 1.5, 5],
-        }}
-        gl={{
-          antialias: true,
-          alpha: false,
-          toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05,
-        }}
-      >
-        <CollisionProvider>
-        <GlowProvider value={config.post?.bloom ?? 1}>
-        <ActiveShotContext.Provider value={active}>
-          <Look preset={active.shot.look ?? config.look} post={config.post} focus={active.shot.target} />
-          {config.post?.shaders ? <PostFX settings={config.post.shaders} /> : null}
-          {config.World ? <config.World /> : null}
+      <AbsoluteFill style={canvasFilter ? { filter: canvasFilter } : undefined}>
+        <ThreeCanvas
+          width={width}
+          height={height}
+          shadows
+          dpr={1}
+          camera={{
+            fov: 38,
+            near: 0.22,
+            far: 140,
+            position: [0, 1.5, 5],
+          }}
+          gl={{
+            antialias: true,
+            alpha: false,
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.05,
+          }}
+        >
+          <CollisionProvider>
+          {!config.pictureCheck ? <SceneColliderCollector /> : null}
+          <GlowProvider value={config.post?.bloom ?? 1}>
+          <ActiveShotContext.Provider value={active}>
+            <Look preset={active.shot.look ?? config.look} post={config.post} focus={active.shot.target} />
+            {(active.shot.grade || config.post?.shaders) ? <PostFX settings={active.shot.grade ?? config.post?.shaders} /> : null}
+            {config.World ? <config.World /> : null}
 
-          {sequences.map(({ scene, index, from, durationInFrames }) => (
-          <Sequence
-            key={scene.id}
-            from={from}
-            durationInFrames={durationInFrames}
-            layout="none"
-            name={`${scene.id} · ${scene.title}`}
-          >
-              <SceneMount def={scene} index={index} />
-            </Sequence>
-          ))}
-          {config.captions ? <Captions {...config.captions} /> : null}
-        </ActiveShotContext.Provider>
-        </GlowProvider>
-        </CollisionProvider>
-      </ThreeCanvas>
+            {sequences.map(({ scene, index, from, durationInFrames }) => (
+            <Sequence
+              key={scene.id}
+              from={from}
+              durationInFrames={durationInFrames}
+              layout="none"
+              name={`${scene.id} · ${scene.title}`}
+            >
+                <SceneMount def={scene} index={index} authored={config.pictureCheck} />
+              </Sequence>
+            ))}
+          </ActiveShotContext.Provider>
+          </GlowProvider>
+          </CollisionProvider>
+        </ThreeCanvas>
+      </AbsoluteFill>
       <HudOverlay hud={active.shot.hud} localT={active.t} />
+      {config.captions ? <Captions {...config.captions} /> : null}
 
       {config.audio ? (
         <Audio src={staticFile(config.audio.src)} volume={config.audio.volume ?? 1} />
@@ -202,6 +213,9 @@ export function defineFilm(config: FilmConfig): Film {
 
   if (!config.id.match(/^[a-z0-9]+(-[a-z0-9]+)*$/)) {
     throw new Error(`Film id "${config.id}" must be kebab-case, e.g. "the-schedule".`);
+  }
+  if (config.pictureCheck && !config.World) {
+    throw new Error(`Picture-checked film "${config.id}" must mount its set: pass World to defineFilm.`);
   }
   if (config.scenes.length === 0) throw new Error("A film needs at least one scene.");
 

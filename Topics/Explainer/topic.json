@@ -99,6 +99,7 @@
   "pack": "Topics/Explainer/PACK.md",
   "template": "Topics/Explainer/template",
   "models": {
+    "tariffs-explained-using-minecraft": "OUR APPROVED FULL REFERENCE (source + MP4 + contact sheet + shot log): 1:22.6, 44 shots, 325 words, 238 WPM. Separate Red/Blue islands over ocean bridge, StoneBillboard shop prices, elevated StandingRuleSign, twin BEFORE/AFTER chests, seamless Frame-0 loop, continuous BGM, 0 buried SFX. The owner (2026-11-27): 'Love your work, Please put them into the reference with their source code and mp4, i actually liked this alot.' Page, source and mp4: Topics/Explainer/reference/tariffs-explained.",
     "napoleon": "Topics/Explainer/reference/napoleon/README.md (target pacing, 2-lead contrast, composite props, and loop payoff)",
     "minimum-wage": "Topics/Explainer/reference/minimum-wage/README.md (3-option visual breakdown, twin before/after chests, balanced trade-off dilemma loop)"
   },
@@ -110,17 +111,17 @@
       "owner": "mandatory background music for every Explainer short, levelled quietly under narration so it never overpowers the voice",
       "since": "2026-11-25",
       "guide": "Topics/Explainer/SOUND.md",
-      "gain": -13,
+      "gain": -12,
       "minShare": 0.85,
       "madeBefore": [
         "what-is-a-dictator"
       ],
-      "note": "MANDATORY for every new Explainer: track = Topics/Explainer/explainer_bgm_loop.wav. Start gain at -13 (loud enough on phone speakers, still under the narrator voice so it NEVER overpowers narration). scripts/sound.py build refuses any new Explainer sheet that omits it."
+      "note": "MANDATORY for every new Explainer: track = Topics/Explainer/explainer_bgm_loop.wav. Start gain at -12 (kept 9-21 dB below the narrator voice so it NEVER overpowers narration). scripts/sound.py build refuses any new Explainer sheet that omits it."
     },
     "minMusicSections": 3,
     "musicUnderVoiceDb": [
-      17,
-      25
+      9,
+      21
     ],
     "maxSecondsWithoutMusic": 4,
     "minSfxPerMinute": 40,

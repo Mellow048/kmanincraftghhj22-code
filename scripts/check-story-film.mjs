@@ -433,7 +433,7 @@ export function checkStoryFilm({ root, slug, dir, film, topic, fail, info, TWO_D
         if (/(^|[\s{,])cut\s*:\s*true\b/.test(body)) hardCuts.push(mark[1]);
         return;
       }
-      const recipe = /\.\.\.cam\.(push|orbit|pan|truck|top|crane|whip|dollyZoom|ots|front|twoShot|fitWidth|track|sweep|heroLow|streetOverview)\s*\(/.test(body) || /\.\.\.[A-Z0-9_]+CAM\b/.test(body);
+      const recipe = /\.\.\.cam\.(push|orbit|pan|truck|top|crane|whip|dollyZoom|ots|front|twoShot|fitWidth|frameDuo|track|sweep|heroLow|streetOverview)\s*\(/.test(body) || /\.\.\.[A-Z0-9_]+CAM\b/.test(body);
       // The camera as two points: written out (`from: [x, y, z]`) or from a place's own helper (`from: GYM.at(x, y, z)`).
       const literal = /(^|\n)\s*from:\s*[\[\w]/.test(body) && /(^|\n)\s*target:\s*[\[\w]/.test(body);
       if (!recipe && !literal) fail(`${shot}: no camera. Spread a cam.* recipe, or give \`from:\` and \`target:\` (two points).`);
@@ -507,6 +507,35 @@ export function checkStoryFilm({ root, slug, dir, film, topic, fail, info, TWO_D
     // A flown film is one place: the camera sees what it has left and what it is coming to, so nothing is hidden by zone.
     if (!topic.camera?.continuous && !/<Zone\b/.test(world)) info(`${tag}: world.tsx has no <Zone>. A long film should not draw every set in every shot.`);
     if (TWO_D.test(world)) fail(`${tag}: world.tsx contains a 2D overlay`);
+
+    // Narrative-to-Stage Prop Grounding: never gaslight the viewer by naming a place/prop that isn't built!
+    const narPath = path.join(dir, "narration.md");
+    if (fs.existsSync(narPath)) {
+      const narTxt = fs.readFileSync(narPath, "utf8");
+      const allFilmCode = fs.readdirSync(dir)
+        .filter((f) => f.endsWith(".tsx"))
+        .map((f) => fs.readFileSync(path.join(dir, f), "utf8"))
+        .join("\n");
+      const propPairs = [
+        [/\b(shop|stall|market)\b/i, /(ShopStand|Stall|Shop|Counter|Hut|SpawnHubMap)/, "shop/stall (use <ShopStand />)"],
+        [/\b(castle|fortress)\b/i, /(CastleKeep|Castle|Tower|Wall)/, "castle (use <CastleKeep />)"],
+        [/\b(mine|tunnel|cave)\b/i, /(MineEntrance|Tunnel|Cave|Pit|Hole|CoalMountain)/i, "mine/cave (use <MineEntrance />)"],
+        [/\b(kitchen|dishes|sink)\b/i, /(KitchenCounterSet|Kitchen|Stove|Counter)/, "kitchen (use <KitchenCounterSet />)"],
+        [/\b(bridge|island)\b/i, /(IslandBridge|TropicalIslandMap|Bridge|Water)/, "bridge/island (use <IslandBridge />)"],
+        [/\b(campfire|bonfire)\b/i, /(CampfireProp|CherryCampfireMap|Campfire|Blaze)/, "campfire (use <CampfireProp /> or <CherryCampfireMap />)"],
+        [/\b(hallway|lockers)\b/i, /(ClassroomHallMap|HospitalCorridor|Locker|Hall)/, "hallway/lockers (use <ClassroomHallMap />)"],
+      ];
+      for (const [narRe, codeRe, label] of propPairs) {
+        if (narRe.test(narTxt) && !codeRe.test(allFilmCode)) {
+          info(`${tag}: narration mentions ${label} but no matching set/prop was found in world/scenes — stage what the voice names!`);
+        }
+      }
+      // Rig integrity check: rotating pose.torso X-pitch detaches chest from sibling head/arms in MinecraftAvatar.
+      const detachedTorso = /\btorso\s*:\s*\[\s*-?(?:0\.[2-9]|[1-9])/.test(allFilmCode);
+      if (detachedTorso) {
+        info(`${tag}: custom Pose rotates torso pitch >= 0.2 rad — head & arms are siblings of torso in MinecraftAvatar, which detaches the chest! Keep torso: [0, 0, 0] and use bodyPitch + kneelPose() instead.`);
+      }
+    }
   }
 
   // ---- 6. the pack and the sound -------------------------------------------

@@ -1,10 +1,27 @@
 # AGENTS.md — The Director's Contract
 
-## 0. Before everything: read [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
+`AGENTS.md` is the repository's canonical agent entrypoint for routing and framework rules. The root `README.md` and other onboarding pages should point here instead of maintaining competing agent checklists. Once a topic is selected, its `README.md` supplies the topic-specific production constraints. Keep the owner-authored briefs (`MASTERPROMPT-01.md`, `Topics/InThisTown/MASTERPROMPT.md`, and `OWNER.md`) as creative source material; they are not analytics or promises of performance.
 
-The owner's standing brief, given 2026-11-11, the day Monster Village Part 1 passed 15,000 views. Read it at the
-start of every turn that touches a film — before a script, a scene, a render or a review. It is short and it is
-above the topic rules:
+**Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
+
+## Evidence-based route for the three 20k-hit references
+
+When a task asks why the three videos reached 20k views, or asks for an In This Town idea informed by them, use this route:
+
+1. [`20k-hits/README.md`](20k-hits/README.md) — index, measured export metrics, and links to the archive.
+2. [`docs/FRAMEWORK-AUDIT.md`](docs/FRAMEWORK-AUDIT.md) — what the frame metrics establish and where they stop.
+3. [`docs/WHY-THE-3-HITS-BLEW-UP.md`](docs/WHY-THE-3-HITS-BLEW-UP.md) — cross-video observations and hypotheses.
+4. Read the three linked per-video `ANALYSIS.md` files in `20k-hits/` for each story's specific beats.
+5. Open a contact sheet, shot log, or source snapshot only when a particular shot or production choice matters; do not read every archived source by default.
+
+For new In This Town pitches, also check [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md), [`Topics/InThisTown/OWNER.md`](Topics/InThisTown/OWNER.md), [`Topics/InThisTown/outlines/README.md`](Topics/InThisTown/outlines/README.md), and the existing dated idea batches before proposing a concept. Distinguish measured film properties, owner-reported view counts, and interpretation. Three selected hits are not a controlled experiment: do not describe craft observations as proven causes, claim an algorithm effect, or promise views.
+
+## 0. Film tasks: read the general owner brief [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
+
+The owner's standing brief, given 2026-11-11, the day Monster Village Part 1 passed 15,000 views. First use the
+routing table below to identify the film type, then read this brief before a script, scene, render, or review. It
+captures broad creative preferences; the selected topic's `README.md` still governs topic-specific production
+constraints. For In This Town work, also read its owner-authored `MASTERPROMPT.md` and `OWNER.md` as the topic guide directs.
 
 - a hook in the first three seconds: no logo, no greeting, no empty establishing shot;
 - familiar Minecraft things in an unfamiliar human situation — family, secrets, fear, embarrassment, consequences;
@@ -28,7 +45,7 @@ code.** A film built to the wrong rules cannot be fixed afterwards. It is thrown
 
 | The request… | It is | Read | Start with |
 |---|---|---|---|
-| says "In This Town"; or tells a story that begins "In this town, …"; or asks for a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
+| says "In This Town"; or tells a story that begins "In this town, …"; or asks for a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and its staged reading path. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
 | asks for wholesome SMP / server lore ("The player who...", "My dad kept watching..."): | The topic **Server Lore** | [`Topics/ServerLore/README.md`](Topics/ServerLore/README.md) (ZERO scoreboards!) | `npm run new -- "The Player Who …" --topic server-lore` |
 | asks to explain one thing: "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation; or asks a "What if …" that is answered with facts | The topic **Explainer** | [`Topics/Explainer/README.md`](Topics/Explainer/README.md): a continuous camera flight | `npm run new -- "Why Bread Costs More" --topic explainer` |
 | asks for a first-person story, any world, without the town or power premise | **Stories** | [`Topics/Stories/README.md`](Topics/Stories/README.md) | `npm run new -- "…" --topic stories` |
@@ -54,7 +71,7 @@ What a topic gives a film, that the base does not:
 |---|---|
 | Its own rules, and the numbers the lint enforces | `Topics/<Folder>/README.md`, its playbooks, `topic.json` |
 | A reference film: a finished film of ours that the owner approved and chose, to build like | `reference` in `topic.json`, and its page in `Topics/<Folder>/reference/` |
-| Every other film of ours that the owner approved, each with its source code, its mp4, a log of every shot and what was hard. **Open these before you build** | The topic’s reference index. For In This Town: [`reference/README.md`](Topics/InThisTown/reference/README.md) |
+| An index of other owner-approved films, each with a source snapshot, mp4, shot log and notes. Choose the closest reference for the technique you need; do not read every archive before every build | The topic’s reference index. For In This Town: [`reference/README.md`](Topics/InThisTown/reference/README.md) |
 | A pack of approved people, places and things | `Topics/<Folder>/PACK.md` |
 | A starter film | `Topics/<Folder>/template/`, through `npm run new -- "…" --topic <id>` |
 | Music and sound effects | `scripts/sound.py`, and the topic's `SOUND.md` |
@@ -534,11 +551,60 @@ These upgrades extend the Director's Contract above without replacing it — **"
 2. **9:16 Phone-Width Safe Framing (`cam.frameDuo` & `cam.fitDist9x16`):**
    - Vertical 9:16 (`aspect = 0.5625`) has roughly **half** the horizontal field of view of 16:9. Never zoom so close that two characters or a prop get sliced off the left/right edges of the phone.
    - Use `cam.frameDuo({ a, b })` for two-character shots, and always pass `on: [x, y, z]` to `cam.streetOverview` so cranes stay locked on the action instead of drifting over empty ground.
-3. **Valve-Style Soft Pushback & Anti-Phasing (`src/engine/collision.ts`):**
-   - Every `<MinecraftAvatar>` automatically registers in `CollisionWorld` (`defineFilm.tsx`). Overlapping actors gently push apart radially (TF2 / Left 4 Dead 2 style) so living beings never phase through each other.
-   - Register room/house/prop walls with `<SolidBox name="..." position={...} size={...} />` (`VillageStreet` houses register automatically). `Camera.tsx` runs a spring-arm ray test against all `SolidBox`es + floor `y >= 0.35`, pulling the lens inward if a wall would ever block the shot.
+3. **Deterministic Actors, Deterministic Camera & Non-Blooming 2D Captions (v11):**
+   - Actors and cameras stay 100% locked to their authored coordinates from frame 0 onward (zero frame-1 collision pops, zero raycast camera flicking). Keep characters spaced >= 0.9m apart when staging pairs.
+   - `<Captions>` renders as a crisp 2D pixel-art SVG overlay outside `<ThreeCanvas>`, so WebGL `UnrealBloomPass` and sepia filters never make subtitles glow.
 4. **2D Screen-Space HUD (`shot.hud` via `src/engine/Hud.tsx`):**
    - For narrated topic Shorts (`server-lore`, `explainer`, `in-this-town`), put Minecraft chat (`hud.chat` + `typing: true`), clock badges (`hud.clock`), big callout banners (`hud.banner`), and the CTA pill (`hud.subscribe: true`) in `shot.hud` so UI is always crisp, horizontal, and 100% readable on a phone. (Base 20-second films remain strictly 3D.)
 5. **ServerLore Topic & Free Edge-TTS Default:**
-   - `server-lore` (`Topics/ServerLore`) NEVER uses `<ScoreboardWall>`. Use `<VillageStreet />`, `ServerPlayer`, `BadgePop`, `TearDrops`, `FloatingHeart`, and `shot.hud.chat`.
+   - `server-lore` (`Topics/ServerLore`) NEVER uses `<ScoreboardWall>`. Use real SMP server maps (`<CherryCabinMap />`, `<TropicalIslandMap />`, `<CherryCampfireMap />`, `<SpawnHubMap />`) + IRL maps (`<ComputerRoomMap />`, `<HouseLivingRoomMap />`, `<ClassroomHallMap />`), `ServerPlayer`, `BadgePop`, `TearDrops`, `FloatingHeart`, and `shot.hud.chat`.
    - All voiceovers use free `edge-tts` (`--gap 0.42`, natural speed `+0%`/`-2%`/`+3%`) — never ElevenLabs.
+
+
+## 14. Multi-Map & Universal Set-Piece Catalog (v9 — Stop Reusing One Map!)
+
+NEVER reuse `<VillageStreet />` for every channel. Pick the matching biome/server/IRL map, and stage EVERY prop the narration names using the universal zero-z-fighting kit (`Topics/Shared/universal.tsx`):
+
+- **InThisTown (`Topics/InThisTown`):**
+  - `<VillageStreet />` — Classic reference town avenue (warm path, houses both sides, stepped hill)
+  - `<PlainsVillageMap />` — Authentic Minecraft Plains Village (cobblestone well, bell, irrigated wheat farms, oak/cobble cottages)
+  - `<DarkOakVillageMap />` — Authentic Minecraft Dark Oak Forest Village (2×2 thick dark oaks, giant red/brown mushrooms, mossy timber huts, amber lanterns)
+- **ServerLore (`Topics/ServerLore`) — STOP using `<VillageStreet />`; use real SMP Server + IRL maps (ZERO scoreboards!):**
+  - **SMP Server Maps:** `<CherryCabinMap />` (cherry grove + cabin + crafting table/chest + lilypad pond), `<TropicalIslandMap />` (turquoise lagoon + thatched beach huts + palms/bamboo + dock), `<CherryCampfireMap />` (cherry canopy + glowing campfire + petals), `<SpawnHubMap />` (grand medieval SMP plaza + towering emerald Beacon beam + spawn shop)
+  - **IRL Cutaway Maps:** `<ComputerRoomMap />` (gaming PC + dual monitors + bed), `<HouseLivingRoomMap />` (couch + coffee table + rug + front door), `<ClassroomRoom />` (chalkboard + desks), `<ClassroomHallMap />` (school hallway + blue lockers + classroom door), `<HospitalCorridor />`
+- **Explainer (`Topics/Explainer`) & Universal Set Pieces (`Topics/Shared/universal.tsx`, exported in ALL topics):**
+  - `<ShopStand title="..." awningColor="#d93829" itemColor="#4ce8ff" />` — Market stall with striped awning, display item, non-submerged sign
+  - `<CastleKeep />` — Medieval stone-brick battlements, towers, banners, arched gate
+  - `<KitchenCounterSet />` — Indoor kitchen with sink, faucet, dish stack, window (for habit/psychology Explainers)
+  - `<MineEntrance />` — Timber-framed stone mine arch with rails & torches
+  - `<IslandBridge />` — Two distinct grass islands separated by real water with a wooden bridge
+  - `<CampfireProp />`, `<CraftingStation />`, plus `<PlainsVillageMap />` & `<DarkOakVillageMap />`
+
+## 15. Explainer Superpowers (v10 — Checklist Modal, Rolling Counters, Alert Stamps, Sepia Flashbacks & School Campus)
+
+Inside `shot.hud`, Explainer (and any narrated topic Short) now supports 4 high-retention visual devices:
+
+- **`hud.checklist`** — Authentic Minecraft grey inventory modal with progressive word-timed rows & green `✓` / red `✕` stamps:
+  ```tsx
+  hud: {
+    checklist: {
+      title: "THE PLAN",
+      rows: [
+        { text: "1. Go to School", at: 0.1, done: true, doneAt: 0.5 },
+        { text: "2. Go to College", at: 0.9, done: true, doneAt: 1.3 },
+        { text: "3. Get a Safe Job", at: 1.7, done: "fail", doneAt: 2.2 },
+      ],
+      footer: "DEBT: 500 EMERALDS",
+    },
+  }
+  ```
+- **`hud.counter`** — Smooth ease-out rolling numeric counter (`12 YEARS`, `DEBT: 500`, `DAY 1000`, `+2,778`):
+  ```tsx
+  hud: { counter: { label: "DAY", from: 1, to: 1000, startAt: 0.1, dur: 1.4, color: "#55ff55" } }
+  ```
+- **`hud.stamp`** — Slanted rubber-stamp callout that slams onto the frame (`"TEST!"`, `"GONE"`, `"FAILED"`):
+  ```tsx
+  hud: { stamp: { text: "GONE", color: "#ff3b30", at: 0.35, angle: -11 } }
+  ```
+- **`hud.filter`** — Applies `"sepia"` | `"bw"` | `"vintage"` to the 3D scene while keeping 2D HUD text razor-sharp (ideal for `"200 YEARS AGO — FACTORY AGE"` flashbacks).
+- **`<SchoolCampusMap />`** (`Topics/Explainer/maps.tsx`, exported in `Topics/Explainer` and `Topics/Explainer/template/kit.tsx`) — Open-roof brick schoolhouse (9 desks + green chalkboard + teacher lectern) + classical white-pillared College hall + red-brick Factory with twin smokestacks, all with `<SolidBox>` walls and zero z-fighting.

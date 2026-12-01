@@ -40,7 +40,7 @@ Never use the same yaw 5 shots in a row, and never use tiny `<1m` moves. Mix the
 ...cam.sweep({ on: [0, 1.4, 0], dist: 6.4, fromYaw: -20, toYaw: 18 })          // 38° parallax reveal
 ...cam.heroLow({ on: [0, 0, 0], dist: 6.2, yaw: -12 })                         // Dramatic low tilt
 ```
-*(For `Hut`, pass `wall="planks" | "brick" | "stoneBrick"` and `tint="#hex"`.)*
+*(For `Hut`, pass `wall="planks" | "bricks" | "stoneBrick"` and `tint="#hex"`.)*
 
 ---
 
@@ -66,3 +66,30 @@ Then add `audio: { src: "audio/<slug>/mix.mp3" },` inside `defineFilm({...})` in
 ```bash
 npm run typecheck && npm run check && npm run test:direction && npm run rehearse -- <slug> --final
 ```
+
+
+## 14. Multi-Map & Universal Set-Piece Catalog (v9 — Stop Reusing One Map!)
+
+NEVER reuse `<VillageStreet />` for every channel. Pick the matching biome/server/IRL map, and stage EVERY prop the narration names using the universal zero-z-fighting kit (`Topics/Shared/universal.tsx`):
+
+- **InThisTown (`Topics/InThisTown`):**
+  - `<VillageStreet />` — Classic reference town avenue (warm path, houses both sides, stepped hill)
+  - `<PlainsVillageMap />` — Authentic Minecraft Plains Village (cobblestone well, bell, irrigated wheat farms, oak/cobble cottages)
+  - `<DarkOakVillageMap />` — Authentic Minecraft Dark Oak Forest Village (2×2 thick dark oaks, giant red/brown mushrooms, mossy timber huts, amber lanterns)
+- **ServerLore (`Topics/ServerLore`) — STOP using `<VillageStreet />`; use real SMP Server + IRL maps (ZERO scoreboards!):**
+  - **SMP Server Maps:** `<CherryCabinMap />` (cherry grove + cabin + crafting table/chest + lilypad pond), `<TropicalIslandMap />` (turquoise lagoon + thatched beach huts + palms/bamboo + dock), `<CherryCampfireMap />` (cherry canopy + glowing campfire + petals), `<SpawnHubMap />` (grand medieval SMP plaza + towering emerald Beacon beam + spawn shop)
+  - **IRL Cutaway Maps:** `<ComputerRoomMap />` (gaming PC + dual monitors + bed), `<HouseLivingRoomMap />` (couch + coffee table + rug + front door), `<ClassroomRoom />` (chalkboard + desks), `<ClassroomHallMap />` (school hallway + blue lockers + classroom door), `<HospitalCorridor />`
+- **Explainer (`Topics/Explainer`) & Universal Set Pieces (`Topics/Shared/universal.tsx`, exported in ALL topics):**
+  - `<ShopStand title="..." awningColor="#d93829" itemColor="#4ce8ff" />` — Market stall with striped awning, display item, non-submerged sign
+  - `<CastleKeep />` — Medieval stone-brick battlements, towers, banners, arched gate
+  - `<KitchenCounterSet />` — Indoor kitchen with sink, faucet, dish stack, window (for habit/psychology Explainers)
+  - `<MineEntrance />` — Timber-framed stone mine arch with rails & torches
+  - `<IslandBridge />` — Two distinct grass islands separated by real water with a wooden bridge
+  - `<CampfireProp />`, `<CraftingStation />`, plus `<PlainsVillageMap />` & `<DarkOakVillageMap />`
+  - `<SchoolCampusMap />` — Open-roof brick schoolhouse (9 desks + chalkboard) + pillared college + twin-smokestack factory
+
+## 15. Explainer v10 HUD Devices (`shot.hud`)
+- `hud.checklist`: Minecraft grey inventory checklist modal (`{ title, rows: [{ text, at, done, doneAt }], footer }`)
+- `hud.counter`: Live rolling counter (`{ label, from, to, prefix, suffix, startAt, dur, color }`)
+- `hud.stamp`: Slanted slam-in alert stamp (`{ text: "GONE", color: "#ff3b30", at: 0.3 }`)
+- `hud.filter`: `"sepia" | "bw" | "vintage"` flashback grade on the 3D canvas (keeps 2D HUD crisp)

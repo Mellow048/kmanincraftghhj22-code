@@ -70,6 +70,9 @@ export const Block: React.FC<{
   >
     <boxGeometry args={size} />
     <meshStandardMaterial
+        polygonOffset={size[1] <= 0.25}
+        polygonOffsetFactor={-1}
+        polygonOffsetUnits={-1}
       color={color}
       map={map ?? null}
       emissive={emissive ?? "#000000"}
@@ -196,7 +199,7 @@ export const Sign: React.FC<{
   fg = "#1b2028",
   accent = "#c8402f",
   grid = false,
-  lit = 0.22,
+  lit = 0.04,
   frame = true,
 }) => {
   const tex = posterTex({ title, subtitle, lines, bg, fg, accent, grid });
@@ -892,9 +895,7 @@ export const FloatingNumber: React.FC<{
   const dy = bob > 0 ? Math.sin(t * 3.1) * bob : 0;
   useFrame(({ camera }) => {
     if (rotationY === undefined && ref.current) {
-      const wp = new THREE.Vector3();
-      ref.current.getWorldPosition(wp);
-      ref.current.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+      ref.current.quaternion.copy(camera.quaternion);
     }
   });
 
@@ -931,7 +932,7 @@ export const ChatToast: React.FC<{
   position = [0, 2.4, 0],
   rotationY,
   height = 0.24,
-  color = "#ffffff",
+  color = "#d6dbe2",
 }) => {
   const ref = useRef<THREE.Group>(null);
   const line = sender ? `<${sender}> ${text}` : text;
@@ -943,9 +944,7 @@ export const ChatToast: React.FC<{
   const effH = height * scaleClamp;
   useFrame(({ camera }) => {
     if (rotationY === undefined && ref.current) {
-      const wp = new THREE.Vector3();
-      ref.current.getWorldPosition(wp);
-      ref.current.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+      ref.current.quaternion.copy(camera.quaternion);
     }
   });
 
@@ -1022,6 +1021,48 @@ export const Chicken: React.FC<{
         <Block position={[-0.08, 0.04, 0.122]} size={[0.05, 0.05, 0.01]} color="#111111" />
         <Block position={[0.08, 0.04, 0.122]} size={[0.05, 0.05, 0.01]} color="#111111" />
       </group>
+    </group>
+  );
+};
+
+
+/**
+ * 3D stepped Minecraft Emerald Block Pyramid (matches reference wealth/vault staging).
+ * `layers` defaults to 4 (base 4x4 down to 1x1 peak, total height = layers * blockSize).
+ */
+export const EmeraldPyramid: React.FC<{
+  position?: Vec3;
+  rotationY?: number;
+  layers?: number;
+  blockSize?: number;
+}> = ({ position = [0, 0, 0], rotationY = 0, layers = 4, blockSize = 0.72 }) => {
+  const cubes: Array<{ key: string; pos: Vec3; shade: string }> = [];
+  for (let y = 0; y < layers; y++) {
+    const n = layers - y;
+    const half = (n - 1) / 2;
+    for (let ix = 0; ix < n; ix++) {
+      for (let iz = 0; iz < n; iz++) {
+        // Only emit outer shell cubes for clean performance
+        if (y < layers - 1 && ix > 0 && ix < n - 1 && iz > 0 && iz < n - 1) continue;
+        const shade = (ix + iz + y) % 2 === 0 ? "#24d464" : "#1bb854";
+        cubes.push({
+          key: `${y}_${ix}_${iz}`,
+          pos: [(ix - half) * blockSize, (y + 0.5) * blockSize, (iz - half) * blockSize],
+          shade,
+        });
+      }
+    }
+  }
+  return (
+    <group position={position} rotation-y={rotationY}>
+      {cubes.map((c) => (
+        <group key={c.key} position={c.pos}>
+          <Block size={[blockSize * 0.96, blockSize * 0.96, blockSize * 0.96]} color={c.shade} roughness={0.35} />
+          <Block size={[blockSize * 0.68, blockSize * 0.98, blockSize * 0.68]} color="#4ef287" roughness={0.28} castShadow={false} />
+          <Block size={[blockSize * 0.98, blockSize * 0.68, blockSize * 0.68]} color="#4ef287" roughness={0.28} castShadow={false} />
+          <Block size={[blockSize * 0.68, blockSize * 0.68, blockSize * 0.98]} color="#4ef287" roughness={0.28} castShadow={false} />
+        </group>
+      ))}
     </group>
   );
 };

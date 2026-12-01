@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import * as THREE from "three";
-import { useCurrentFrame, useVideoConfig } from "remotion";
 import { useFilmTime } from "./defineFilm";
 import { mulberry32 } from "./math";
 import type { Vec3 } from "./math";
@@ -34,6 +33,9 @@ export const GodRay: React.FC<{
       transparent
       opacity={opacity * g}
       depthWrite={false}
+      polygonOffset
+      polygonOffsetFactor={-2}
+      polygonOffsetUnits={-2}
       blending={THREE.AdditiveBlending}
       side={THREE.DoubleSide}
       toneMapped={false}
