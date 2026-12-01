@@ -186,7 +186,7 @@ jobs:
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: "render-${{ github.run_number }}"
+          tag_name: "parallel-render-${{ github.run_number }}"
           name: "${{ inputs.composition }} — parallel render ${{ github.run_number }}"
           body: |
             Full vertical MP4 rendered in parallel by GitHub Actions.
