@@ -1,0 +1,199 @@
+name: Parallel full render with Edge TTS
+
+# Free GitHub standard runners, up to 20 chunks in parallel. TTS and the mix
+# are generated on GitHub in the prepare job, then shared with every chunk.
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition id under src/videos/<composition>"
+        required: true
+      source_ref:
+        description: "Branch holding this film's source"
+        required: false
+        default: "main"
+      voice:
+        description: "Edge TTS voice"
+        required: false
+        default: "en-US-GuyNeural"
+      rate:
+        description: "Edge TTS speaking rate"
+        required: false
+        default: "+10%"
+      gap:
+        description: "Air gap between narration clips in seconds"
+        required: false
+        default: "0.14"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  prepare:
+    name: TTS, mix and split plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      frames: ${{ steps.plan.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install audio tools
+        run: pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg
+
+      - name: Restore music beds
+        run: bash scripts/restore-assets.sh
+
+      - name: Generate Edge TTS clips
+        run: python3 scripts/tts.py "${{ inputs.composition }}" --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
+
+      - name: Align narration and rebuild timing
+        run: |
+          python3 scripts/narration.py build "${{ inputs.composition }}" --require-alignment --gap "${{ inputs.gap }}" || \
+          python3 scripts/narration.py build "${{ inputs.composition }}" --gap "${{ inputs.gap }}"
+
+      - name: Build music and effects mix
+        run: python3 scripts/sound.py build "${{ inputs.composition }}" || echo "::warning::sound report flagged issues; mix.mp3 kept"
+
+      - name: Install JS deps
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Pass generated audio to chunk jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-audio
+          path: |
+            public/audio/${{ inputs.composition }}/
+            src/videos/${{ inputs.composition }}/timing.json
+            src/videos/${{ inputs.composition }}/sound.lock.json
+          retention-days: 1
+
+      - name: Split the film into chunks
+        id: plan
+        run: node scripts/render-plan.mjs "${{ inputs.composition }}" --scale 1
+
+  render:
+    name: Frames ${{ matrix.from }}-${{ matrix.to }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JS deps
+        run: npm ci
+
+      - name: Get generated audio
+        uses: actions/download-artifact@v4
+        with:
+          name: film-audio
+          path: .
+
+      - name: Render chunk ${{ matrix.index }}
+        run: |
+          set -o pipefail
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/chunk-${{ matrix.index }}.mov" \
+            --frames="${{ matrix.from }}-${{ matrix.to }}" --scale=1 \
+            --codec=h264 --crf=20 --audio-codec=pcm-16 --enforce-audio-track \
+            --concurrency=4 --gl=swangle --timeout=240000
+          ls -la "out/chunk-${{ matrix.index }}.mov"
+
+      - name: Hand chunk to join job
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: out/chunk-${{ matrix.index }}.mov
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  deliver:
+    name: Join and publish
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JS deps
+        run: npm ci
+
+      - name: Collect chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Join chunks
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          CHUNKS: ${{ needs.prepare.outputs.chunks }}
+          FRAMES: ${{ needs.prepare.outputs.frames }}
+        run: |
+          mkdir -p out
+          found=$(ls chunks/chunk-*.mov | wc -l)
+          if [ "$found" -ne "$CHUNKS" ]; then echo "Expected $CHUNKS chunks, found $found" >&2; exit 1; fi
+          for file in $(ls chunks/chunk-*.mov | sort); do echo "file '$PWD/$file'"; done > chunks/list.txt
+          npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
+            -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMPOSITION.mp4"
+          joined=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets \
+            -show_entries stream=nb_read_packets -of csv=p=0 "out/$COMPOSITION.mp4" | tr -dc '0-9')
+          if [ "$joined" -ne "$FRAMES" ]; then echo "Joined film has $joined frames, expected $FRAMES" >&2; exit 1; fi
+          ls -la "out/$COMPOSITION.mp4"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ inputs.composition }}-mp4"
+          path: "out/${{ inputs.composition }}.mp4"
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "render-${{ github.run_number }}"
+          name: "${{ inputs.composition }} — parallel render ${{ github.run_number }}"
+          body: |
+            Full vertical MP4 rendered in parallel by GitHub Actions.
+
+            - Composition: `${{ inputs.composition }}`
+            - Source branch: `${{ inputs.source_ref }}`
+            - Voice: `${{ inputs.voice }}` (${{ inputs.rate }})
+            - Commit: `${{ github.sha }}`
+          files: "out/${{ inputs.composition }}.mp4"
+          token: ${{ secrets.GITHUB_TOKEN }}
