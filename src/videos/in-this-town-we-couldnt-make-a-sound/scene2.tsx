@@ -1,75 +1,259 @@
 import { Block, cam, getPose, storyScene } from '../../engine';
-import type { Vec3 } from '../../engine';
-import { add, boyFar, Chest, chestMark, Disc, Juke, Kid, kick, mix, Parcel, pop, recordMark, smooth, Walker, Warden } from './kit';
-import { approach, chestSide, dropOff, homeSide, Loose, Signal } from './bridge';
-import { at, hit, timing } from './staging';
+import {
+  add,
+  boyFar,
+  Chest,
+  CHEST_BOX,
+  chestMark,
+  Disc,
+  DISC_BOX,
+  Juke,
+  JUKE_BOX,
+  Kid,
+  KID_FACE,
+  KID_FULL,
+  kick,
+  mix,
+  Parcel,
+  PARCEL_BOX,
+  recordMark,
+  smooth,
+  Warden,
+  WARDEN_FULL,
+} from './kit';
+import { approach, dropOff, homeSide, danger, Loose, Signal } from './bridge';
+import { at, bridgeDeliveryWalk, bridgeWoolCross, hit, timing } from './staging';
 
-function TownSide(t:number){
-  const arrive=smooth(t,at('2.route'),1.62), point=smooth(t,at('2.promise'),.58), peek=smooth(t,at('2.glint')+.13,1.1), down=smooth(t,at('2.latch')+.10,.73);
-  const a:Vec3=[1.25,.04,3.50], b:Vec3=approach;
-  const parcel=mix(add(mix(a,b,arrive),[.25,.84,.01]),dropOff,down);
-  return <>
-    {Walker({a,b,t,seconds:1.62,look:mix([.36,2.32,1.92],chestMark,peek+.42*smooth(t,at("2.promise")+1.52,.72)*(1-peek)),face:peek>.5?'wow':'calm',motion:kick(t,at("2.glint")+2.66,1.32)})}
-    <Parcel at={add(parcel,[0,.16*down,0])}/><Chest/><Loose/><Signal/>
-    <Warden at={mix([.45,.04,3.58],homeSide,smooth(t,0,2.22))} yaw={2.78+.14*point} stride={smooth(t,0,2.22)*4.6} yawHead={-.49+.31*peek} crouch={.21+.34*point} bib="#b38a52"
-      reach={[-.40-.23*point,1.22-.52*point,.47+.38*point]}/>
-    <Block position={add(chestMark,[.15,.456,.346])} size={[.074,.05,.02]} color="#a5eb70" emissive="#9fe256" emissiveIntensity={.30+.9*kick(t,at('2.glint')+.84,.48)+.72*kick(t,at('2.glint')+3.93,.48)}/>
-  </>;
+function TownSide(t: number) {
+  const arriveP = smooth(t, at('2.route'), at('2.bridge') - at('2.route') + 0.35);
+  const w = bridgeDeliveryWalk(arriveP);
+  const point = smooth(t, at('2.promise'), 0.85);
+  const leanOut = smooth(t, at('2.bridge'), 1.35);
+  const peek = smooth(t, at('2.glint'), 1.1);
+  const down = smooth(t, at('2.down') + 0.1, 0.8);
+  // Dad is ONLY present during the boundary lesson (2.route -> 2.bridge); on '2.glint' (a different solo delivery day!) the kid is ALONE!
+  const soloDay = t >= at('2.glint');
+  const parcel = mix(add(w.position, [0.24, 0.82, 0.02]), dropOff, down);
+  const lidFlutter = 0.08 + 0.14 * Math.abs(Math.sin(t * 3.4));
+  return (
+    <>
+      {Kid({
+        at: add(w.position, [0, 0, -0.18 * leanOut * (1 - down)]),
+        t,
+        yaw: arriveP < 0.96 ? w.rotationY : Math.PI - 0.18 + 0.16 * Math.sin(t * 1.8) * peek,
+        anim: arriveP > 0 && arriveP < 0.96 ? 'walk' : 'idle',
+        distance: arriveP > 0 && arriveP < 0.96 ? w.animDistance : undefined,
+        face: peek > 0.35 ? 'wow' : 'calm',
+        motion: kick(t, at('2.glint') + 0.6, 0.95),
+        pose:
+          arriveP >= 0.96
+            ? {
+                ...getPose('idle', t),
+                bodyPitch: 0.22 * leanOut * (1 - down) + 0.18 * down,
+                armR: [-0.35 - 0.55 * down, 0, -0.12],
+                armL: [-0.3 - 0.45 * down, 0, 0.12],
+              }
+            : undefined,
+      })}
+      <group key="parcel" position={add(parcel, [0, 0.16 * down, 0])}>
+        <Parcel />
+      </group>
+      <Chest key="chest" position={chestMark} open={lidFlutter} />
+      <Loose key="loose" position={danger} />
+      <Signal />
+      {!soloDay && (
+        <Warden
+          key="dad"
+          position={mix([0.45, 0.04, 3.65], homeSide, smooth(t, 0, 2.8))}
+          yaw={2.78 + 0.16 * point}
+          stride={smooth(t, 0, 2.8) * 5.2}
+          yawHead={-0.32 + 0.24 * peek + 0.12 * Math.sin(t * 2.2)}
+          crouch={0.2 + 0.34 * point - 0.15 * peek}
+          bib="#c4975c"
+          reach={[-0.4 - 0.22 * point, 1.2 - 0.48 * point, 0.48 + 0.36 * point]}
+        />
+      )}
+      <Block
+        position={add(chestMark, [0.15, 0.456 + 0.04 * Math.sin(t * 4.5), 0.346])}
+        size={[0.095, 0.065, 0.028]}
+        color="#b8ff7a"
+        emissive="#a3f058"
+        emissiveIntensity={0.45 + 0.65 * Math.abs(Math.sin(t * 4.2))}
+      />
+    </>
+  );
 }
-function FarSide(t:number){
-  const cross=at('2.cross'), lid=smooth(t,at('2.disc')+.10,.69), show=smooth(t,at('2.disc')+.63,.76),
-    box=smooth(t,at('2.box')+.30,.87), place=smooth(t,at('2.place')+.30,.70),
-    ready=smooth(t,at('2.slide')+.17,.66), insert=smooth(t,hit.slot-.35,.35);
-  const p1=smooth(t,cross+.04,.31), p2=smooth(t,cross+.30,.87), p3=smooth(t,cross+1.10,.87), p4=smooth(t,cross+1.92,.87), foot=p2+p3+p4;
-  const feet=mix(mix(mix(approach,[1.53,.04,-1.59],p2),[1.51,.04,-2.62],p3),chestSide,p4);
-  feet[1]+=.15*kick(t,cross+.26,.85)+.09*kick(t,cross+1.15,.77)+.09*p1*(1-p2);
-  const back=smooth(t,at('2.place')+.10,1.04), base=mix(feet,boyFar,back);
-  const disc=mix(mix(add(chestMark,[0,.44,.12]),add(chestMark,[-.14,1.09,.48]),show),[.31,1.09,-2.77],box);
-  const slot=add(recordMark,[0,.49,0]);
-  const centre=mix(mix(disc,add(slot,[0,.34,.025]),ready),add(slot,[0,-.18,0]),insert);
-  const juke=mix(mix(add(chestMark,[0,-.07,.08]),[.11,.73,-3.57],box),recordMark,place);
-  juke[0]+=.12*kick(t,at("2.box")+1.8,1.53); juke[1]+=.063*kick(t,at("2.box")+1.82,1.46);
-  return <>
-    <Parcel at={add(dropOff,[0,.16,0])}/><Loose/><Signal/>
-    <Chest open={lid*1.50}/>
-    {Kid({at:base,t,yaw:2.84+.47*p4+.57*back,look:lid<.5?chestMark:back>.55?slot:centre,face:show>.5?'wow':'calm',
-      anim:foot<2.99?'creep':'crouch',distance:foot<2.99?foot*1.34:undefined,
-      pose:foot>=2.99?{...getPose(back>.05&&back<.9?'hold':'crouch',t),armR:[-.52-.79*show+.59*box-.65*ready,0,-.13],armL:[-.32-.94*box+.56*place-.45*kick(t,hit.song,1.06),0,.13+.23*kick(t,hit.song+.35,1.15)]}:undefined})}
-    {lid>.3&&insert<.99&&<group key="disc" position={centre}><Disc tilt={-1.08*(1-show)+.26*box+.90*ready-.84*insert} spin={.40*show+.70*ready}/></group>}
-    {box>.08&&<Juke at={juke} t={t-hit.song} play={t>=hit.song}/>}
-  </>;
+
+function FarSide(t: number) {
+  const crossP = smooth(t, at('2.cross'), at('2.chest') - at('2.cross') - 0.05);
+  const w = bridgeWoolCross(crossP);
+  const lid = smooth(t, at('2.chest') + 0.1, 0.65);
+  const show = smooth(t, at('2.chest') + 0.5, 0.65);
+  const box = smooth(t, at('2.box') + 0.15, 0.8);
+  const place = smooth(t, at('2.place') + 0.15, 0.72);
+  const ready = smooth(t, at('2.slide') + 0.08, 0.52);
+  const insert = smooth(t, hit.slot - 0.28, 0.32);
+
+  const back = smooth(t, at('2.place') + 0.05, 0.95);
+  const base = mix(w.position, boyFar, back);
+  const slot = add(recordMark, [0, 0.49, 0]);
+  const discLift = mix(
+    mix(add(chestMark, [0, 0.44, 0.12]), add(chestMark, [-0.14, 1.09, 0.48]), show),
+    [0.31, 1.09, -2.77],
+    box,
+  );
+  const centre = mix(mix(discLift, add(slot, [0, 0.32, 0.02]), ready), add(slot, [0, -0.18, 0]), insert);
+  const juke = mix(mix(add(chestMark, [0, -0.07, 0.08]), [0.14, 0.72, -3.55], box), recordMark, place);
+  const walking = crossP > 0 && crossP < 0.98;
+  const inspectYaw = 0.48 - 0.18 * box - 0.12 * back;
+  return (
+    <>
+      <group key="parcel" position={add(dropOff, [0, 0.16, 0])}>
+        <Parcel />
+      </group>
+      <Loose key="loose" position={danger} />
+      <Signal />
+      <Chest key="chest" position={chestMark} open={lid * 1.5} />
+      {Kid({
+        at: base,
+        t,
+        yaw: walking ? w.rotationY : inspectYaw,
+        face: show > 0.35 ? 'wow' : 'calm',
+        anim: walking ? 'creep' : 'crouch',
+        distance: walking ? w.animDistance : undefined,
+        pose: !walking
+          ? {
+              ...getPose(back > 0.05 && back < 0.9 ? 'hold' : 'crouch', t),
+              armR: [-0.52 - 0.75 * show + 0.55 * box - 0.62 * ready, 0, -0.13],
+              armL: [-0.32 - 0.9 * box + 0.52 * place - 0.42 * kick(t, hit.song, 0.9), 0, 0.14],
+            }
+          : undefined,
+      })}
+      {insert < 0.99 && (
+        <group key="disc" position={centre}>
+          <Disc tilt={-1.05 * (1 - show) + 0.25 * box + 0.88 * ready - 0.82 * insert} spin={0.4 * show + 0.7 * ready + t * 0.4} />
+        </group>
+      )}
+      {
+        <group key="juke" position={juke}>
+          <Juke t={t - hit.song} play={t >= hit.song} />
+        </group>
+      }
+    </>
+  );
 }
-export const scene2=storyScene(timing,{
-  id:'scene2',title:'The edge of the wool',shots:[
-    {cue:'2.route',zone:'bridge',...cam.truck({on:[1.19,.97,3.0],by:[.22,.06,-1.55],dist:3.82,yaw:61,pitch:13,fov:44}),
-      note:'Move at the courier’s pace while the parcel and changing stretches of carpet establish the route.',stage:(_,{sceneTime})=>TownSide(sceneTime)},
-    {cue:'2.promise',zone:'bridge',...cam.crane({on:[.77,1.72,2.23],onTo:[1.23,.55,.88],dist:4.08,toDist:3.68,yaw:-26,fromPitch:12,toPitch:36,fov:49}),
-      note:'Behind the boy, follow Dad’s downward gesture all the way to the final piece of wool and the toes stopping on it.',stage:(_,{sceneTime})=>TownSide(sceneTime)},
-    {cue:'2.promise',
-      cut:1.66,zone:'bridge',...cam.pan({from:[2.31,1.83,1.40],on:[1.40,.22,.53],onTo:[.31,.54,-3.90],fov:52}),
-      note:'Boy’s POV: start at the last intact stepping stones, then see the opposite bank past the hole.',stage:(_,{sceneTime})=>TownSide(sceneTime)},
-    {cue:'2.glint',zone:'bridge',...cam.orbit({on:[1.51,1.42,1.09],dist:2.52,distTo:2.16,yaw:157,yawTo:147,pitch:8,fov:38}),
-      note:'Reverse back into his face. His gaze lifts, then he leans forward rather than pointing at a distant dot.',stage:(_,{sceneTime})=>TownSide(sceneTime)},
-    {cue:'2.glint',
-      cut:2.34,zone:'bridge',...cam.push({on:[-.15,.47,-4.14],dist:2.46,to:1.65,yaw:18,pitch:13,fov:36}),stillReason:'camera-reveal',
-      note:'Keep the green sliver glued to its chest latch; the push brings the crooked lid and the reflected green into view.',stage:(_,{sceneTime})=>TownSide(sceneTime)},
-    {cue:'2.latch',zone:'bridge',...cam.crane({on:[1.68,.74,1.03],onTo:[1.74,.31,.90],dist:2.03,toDist:1.78,yaw:19,fromPitch:14,toPitch:30,fov:42}),
-      note:'Track the parcel down and leave it behind on the near bank. The kid steps out of the parcel composition.',stage:(_,{sceneTime})=>TownSide(sceneTime)},
-    {cue:'2.cross',zone:'bridge',...cam.truck({on:[1.52,.56,.63],by:[0,0,-2.40],dist:3.62,yaw:72,pitch:38,fov:48}),
-      note:'Slice along the safe stepping stones so the footfalls keep the gap in the picture, not behind camera.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
-    {cue:'2.disc',zone:'bridge',...cam.crane({on:[-.14,.49,-4.03],onTo:[-.27,.94,-3.82],dist:2.36,toDist:1.93,yaw:114,fromPitch:29,toPitch:11,fov:40}),
-      note:'Rise with the lid and disc. The gold rim light catches the round shape clear of the dark interior.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
-    {cue:'2.box',zone:'bridge',...cam.orbit({on:[.12,.74,-3.68],dist:2.54,distTo:2.16,yaw:80,yawTo:54,pitch:25,fov:44}),
-      note:'Look into the box as the lower object rises. The child turns the slot into the light with both hands.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
-    {cue:'2.box',
-      cut:1.76,zone:'bridge',...cam.truck({on:[.05,.87,-3.55],by:[.28,-.32,.43],dist:2.52,yaw:99,pitch:28,fov:41}),
-      note:'Follow the object across the child’s body and catch the green label briefly lined up with the slot.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
-    {cue:'2.place',zone:'bridge',...cam.crane({on:[.33,.73,-3.39],onTo:[.52,.32,-3.10],dist:2.58,toDist:2.03,yaw:99,fromPitch:18,toPitch:29,fov:42}),
-      note:'Let the block compress into the colored wool square, leaving the surrounding bare stone visible.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
-    {cue:'2.slide',zone:'bridge',...cam.hold({on:[.52,.64,-3.04],dist:1.61,yaw:3,pitch:23,fov:35}),
-      note:'Match cut the exact gap between disc and slot from behind his wrist, then leave the lens locked as the disc sinks.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
-    {cue:'2.slide',
-      cut:1.81,zone:'bridge',...cam.crane({on:[.52,.62,-3.06],onTo:[-.12,1.00,-2.77],dist:2.03,toDist:3.13,yaw:59,fromPitch:14,toPitch:6,fov:43}),
-      note:'First song without talk: follow the first note up behind the box, then widen to show the child lifting his hands off the box.',stage:(_,{sceneTime})=>FarSide(sceneTime)},
+
+export const scene2 = storyScene(timing, {
+  id: 'scene2',
+  title: 'The edge of the wool',
+  shots: [
+    {
+      cue: '2.route',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, PARCEL_BOX],
+      ...cam.truck({ on: [1.35, 0.95, 2.75], by: [0.05, 0.02, -1.2], dist: 5.8, yaw: 142, pitch: 12, fov: 48 }),
+      note: 'Front-3/4 travelling truck pulls ahead of the kid carrying his parcel along the wool road toward the valley edge.',
+      stage: (t) => TownSide(at('2.route') + t),
+    },
+    {
+      cue: '2.promise',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, WARDEN_FULL('dad')],
+      ...cam.crane({ on: [0.95, 1.35, 1.95], onTo: [0.98, 1.25, 1.75], dist: 6.8, toDist: 6.2, yaw: 158, fromPitch: 12, toPitch: 18, fov: 48 }),
+      note: 'Front-3/4 crane shows Dad warning the kid to stop right where the wool ends.',
+      stage: (t) => TownSide(at('2.promise') + t),
+    },
+    {
+      cue: '2.bridge',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [CHEST_BOX, KID_FULL],
+      ...cam.top({ on: [0.68, 0.2, -1.5], height: 10.6, to: 9.4, spin: [-4, 2], fov: 50 }),
+      note: 'Overhead shot reveals the broken stone bridge chasm and the dark sculk ruins across the gap.',
+      stage: (t) => TownSide(at('2.bridge') + t),
+    },
+    {
+      cue: '2.glint',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [KID_FACE],
+      ...cam.front({ actor: approach, facing: Math.PI - 0.18, height: 1.24, dist: 2.8, to: 2.35, side: 18, pitch: 6, fov: 38 }),
+      note: 'On a separate solo delivery day (Dad gone), close-up catches the kid spotting a green glint in the sculk-goo ruins.',
+      stage: (t) => TownSide(at('2.glint') + t),
+    },
+    {
+      cue: '2.latch',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [CHEST_BOX],
+      ...cam.push({ on: [-0.18, 0.32, -4.24], dist: 3.4, to: 2.85, yaw: 14, pitch: 14, fov: 44 }),
+      note: 'Dolly push onto the black sculk-goo covered chest reveals the glowing green disc pulsing under the latch.',
+      stage: (t) => TownSide(at('2.latch') + t),
+    },
+    {
+      cue: '2.down',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [PARCEL_BOX, KID_FULL],
+      ...cam.crane({ on: [1.62, 0.78, 1.12], onTo: [1.64, 0.68, 1.08], dist: 4.2, toDist: 3.7, yaw: 148, fromPitch: 14, toPitch: 20, fov: 46 }),
+      note: 'Solo delivery: kid sets his parcel down quietly on the near wool bank before crossing.',
+      stage: (t) => TownSide(at('2.down') + t),
+    },
+    {
+      cue: '2.cross',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL],
+      ...cam.truck({ on: [1.52, 0.78, 0.75], by: [0, 0, -1.8], dist: 5.4, yaw: 122, pitch: 22, fov: 48 }),
+      note: 'Side truck tracks the kid creeping silently along the six narrow wool stepping stones.',
+      stage: (t) => FarSide(at('2.cross') + t),
+    },
+    {
+      cue: '2.step',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, CHEST_BOX],
+      ...cam.orbit({ on: [0.65, 0.72, -3.2], dist: 6.6, distTo: 5.6, yaw: 36, yawTo: 18, pitch: 16, fov: 48 }),
+      note: 'Orbit ahead as the kid steps onto the sculk-goo far bank beside the overgrown chest.',
+      stage: (t) => FarSide(at('2.step') + t),
+    },
+    {
+      cue: '2.chest',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [CHEST_BOX, DISC_BOX],
+      ...cam.crane({ on: [-0.18, 0.55, -4.12], onTo: [-0.18, 0.65, -4.08], dist: 4.4, toDist: 3.9, yaw: 28, fromPitch: 18, toPitch: 10, fov: 46 }),
+      note: 'Front-3/4 crane rises with the chest lid as the kid lifts the spinning green-centered disc.',
+      stage: (t) => FarSide(at('2.chest') + t),
+    },
+    {
+      cue: '2.box',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, JUKE_BOX],
+      ...cam.orbit({ on: [0.16, 0.72, -3.62], dist: 3.2, distTo: 2.75, yaw: 38, yawTo: 14, pitch: 16, fov: 44 }),
+      note: 'Front-3/4 orbit around the kid’s amazed face as he lifts the wooden jukebox out of the chest.',
+      stage: (t) => FarSide(at('2.box') + t),
+    },
+    {
+      cue: '2.place',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [JUKE_BOX, KID_FULL],
+      ...cam.crane({ on: [0.08, 0.68, -2.95], onTo: [0.06, 0.65, -2.85], dist: 5.4, toDist: 4.8, yaw: 26, fromPitch: 16, toPitch: 22, fov: 48 }),
+      note: 'Crane down as the kid sets the jukebox firmly onto the warm wool square.',
+      stage: (t) => FarSide(at('2.place') + t),
+    },
+    {
+      cue: '2.slide',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [JUKE_BOX, KID_FACE],
+      ...cam.push({ on: [0.06, 0.78, -2.75], onTo: [0.05, 0.82, -2.75], dist: 5.2, to: 4.6, yaw: 20, pitch: 14, fov: 48 }),
+      note: 'Push-in as the green disc slides into the slot and the first bright notes rise.',
+      stage: (t) => FarSide(at('2.slide') + t),
+    },
   ],
 });
