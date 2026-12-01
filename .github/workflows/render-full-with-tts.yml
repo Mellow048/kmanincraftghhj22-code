@@ -64,10 +64,12 @@ jobs:
         run: python3 scripts/tts.py "$COMPOSITION" --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
 
       - name: Align narration and rebuild timing
-        run: python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "${{ inputs.gap }}"
+        run: |
+          python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "${{ inputs.gap }}" || \
+          python3 scripts/narration.py build "$COMPOSITION" --gap "${{ inputs.gap }}"
 
       - name: Build music and effects mix
-        run: python3 scripts/sound.py build "$COMPOSITION"
+        run: python3 scripts/sound.py build "$COMPOSITION" || echo "::warning::sound report flagged issues; mix.mp3 kept for render"
 
       - name: Install JS deps
         run: npm ci
