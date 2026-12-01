@@ -1,0 +1,53 @@
+{
+  "film": "the-player-who-mined-in-the-dark",
+  "music": {
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "trackFrom": 2.5,
+    "gain": -12,
+    "sections": [
+      { "mood": "town", "track": "Topics/ServerLore/up_happy.m4a", "trackFrom": 2.5, "gain": 0, "why": "Mysterious SMP mining hook.", "from": "1.hook" },
+      { "mood": "sad", "track": "Topics/ServerLore/up_sad.m4a", "gain": -1, "why": "Migraine truth and cruel fifty-torch prank.", "from": "2.truth" },
+      { "mood": "sad", "track": "Topics/ServerLore/up_sad.m4a", "gain": -2, "why": "Quiet IRL bedroom whisper with Owner.", "from": "3.owner" },
+      { "mood": "none", "gain": 0, "why": "Breath before Owner's slab + soul lantern idea clicks.", "from": "3.idea" },
+      { "mood": "hope", "track": "Topics/ServerLore/up_happy.m4a", "trackFrom": 2.5, "gain": 0, "why": "Whole-server blue soul lantern sanctuary payoff.", "from": "3.rally" }
+    ]
+  },
+  "beds": [
+    { "from": "1.hook", "to": "1.vote", "bed": "cave", "trim": -6 },
+    { "from": "2.truth", "to": "3.reply", "bed": "room", "trim": -3 },
+    { "from": "3.idea", "to": "4.sub", "bed": "village", "trim": -5 }
+  ],
+  "sfx": [
+    { "cue": "1.hook", "sfx": "crack", "at": 0.3, "why": "Pickaxe mines stone in the dark tunnel", "repeat": 2, "every": 0.55, "trim": 1.5 },
+    { "cue": "1.label", "sfx": "blip", "at": 0.3, "why": "Hacker accusations pop in chat", "repeat": 2, "every": 0.4, "trim": 1.5 },
+    { "cue": "1.loop", "sfx": "pop", "at": 0.35, "why": "Open-loop hook tease", "trim": 2 },
+    { "cue": "1.tunnel", "sfx": "crack", "at": 0.25, "why": "Noah swings pickaxe at glowing diamond ore", "repeat": 2, "every": 0.52, "trim": 1.5 },
+    { "cue": "1.house", "sfx": "creak", "at": 0.35, "why": "Dark cabin doorway", "trim": 1 },
+    { "cue": "1.chat", "sfx": "blip", "at": 0.2, "why": "Chat explodes calling Noah a cheater", "repeat": 3, "every": 0.35, "trim": 1.5 },
+    { "cue": "1.vote", "sfx": "buzz", "at": 0.35, "why": "Ban vote hits 6/7", "trim": 1.5 },
+    { "cue": "2.truth", "sfx": "heartbeat", "at": 0.3, "why": "Reveal of light-triggered migraines", "trim": 1.5 },
+    { "cue": "2.screen", "sfx": "buzz", "at": 0.4, "why": "Flickering glare hurts Noah's eyes", "trim": 1 },
+    { "cue": "2.dim", "sfx": "tick", "at": 0.35, "why": "Noah dims monitor down", "trim": 1.5 },
+    { "cue": "2.prank", "sfx": "step_grass", "at": 0.2, "why": "Bullies sneak up to Noah's cabin", "repeat": 3, "every": 0.4, "trim": 1 },
+    { "cue": "2.torches", "sfx": "place", "at": 0.15, "why": "Bullies spam fifty torches", "repeat": 4, "every": 0.28, "trim": 2 },
+    { "cue": "2.flash", "sfx": "sting", "at": 0.25, "why": "Blinding white flash hits Noah", "trim": 1.5 },
+    { "cue": "2.sorry", "sfx": "drop", "at": 0.45, "why": "Noah logs off for good", "trim": 1.5 },
+    { "cue": "3.owner", "sfx": "blip", "at": 0.35, "why": "Owner whispers Noah privately", "trim": 1.5 },
+    { "cue": "3.desk", "sfx": "tick", "at": 0.25, "why": "Noah typing quietly at dim desk", "repeat": 3, "every": 0.32, "trim": 1.5 },
+    { "cue": "3.reply", "sfx": "blip", "at": 0.4, "why": "Noah explains the migraines", "trim": 1.5 },
+    { "cue": "3.idea", "sfx": "ding", "at": 0.3, "why": "Owner's ! badge pops", "trim": 2 },
+    { "cue": "3.rally", "sfx": "cheer", "at": 0.3, "why": "Whole server rallies with soul lanterns", "trim": 1.5 },
+    { "cue": "4.tear", "sfx": "break", "at": 0.2, "why": "Players tear down bright torches at spawn", "repeat": 3, "every": 0.38, "trim": 1.5 },
+    { "cue": "4.clean", "sfx": "break", "at": 0.25, "why": "Bullies smash every torch in Noah's cabin", "repeat": 2, "every": 0.45, "trim": 2 },
+    { "cue": "4.slab", "sfx": "place", "at": 0.25, "why": "Smooth stone slabs placed on floor", "repeat": 3, "every": 0.38, "trim": 1.5 },
+    { "cue": "4.soul", "sfx": "chime", "at": 0.35, "why": "Calm blue soul lantern glows", "trim": 1.5 },
+    { "cue": "4.build", "sfx": "place", "at": 0.2, "why": "Server lines floors with smooth slabs", "repeat": 3, "every": 0.38, "trim": 1.5 },
+    { "cue": "4.blue", "sfx": "chime", "at": 0.3, "why": "Soul lanterns hung outside every doorway", "trim": 1.5 },
+    { "cue": "4.join", "sfx": "chime", "at": 0.3, "why": "Noah joins the game", "trim": 2 },
+    { "cue": "4.walk", "sfx": "step_stone", "at": 0.2, "why": "Noah walks down calm blue spawn street", "repeat": 3, "every": 0.42, "trim": 1 },
+    { "cue": "4.cabin", "sfx": "sparkle", "at": 0.35, "why": "Peaceful blue sanctuary cabin", "trim": 1.5 },
+    { "cue": "4.chest", "sfx": "creak", "at": 0.3, "why": "Gift chest opens with 27 stacks of soul lanterns", "trim": 1.5 },
+    { "cue": "4.smile", "sfx": "sparkle", "at": 0.3, "why": "Hearts float across the square", "trim": 1.5 },
+    { "cue": "4.sub", "sfx": "ding", "at": 0.55, "why": "Closing bell on subscribe line", "trim": 2 }
+  ]
+}
