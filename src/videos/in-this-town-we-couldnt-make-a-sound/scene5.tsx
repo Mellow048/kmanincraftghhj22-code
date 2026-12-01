@@ -1,80 +1,241 @@
 import { Block, cam, getPose, storyScene } from '../../engine';
 import type { Vec3 } from '../../engine';
-import { add, Chest, Juke, Kid, kick, ledgeMark, mix, pop, recordMark, smooth, Warden } from './kit';
+import {
+  add,
+  Chest,
+  Juke,
+  Kid,
+  KID_FACE,
+  KID_FULL,
+  kick,
+  kneelPose,
+  LEDGE_BOX,
+  ledgeMark,
+  LOOSE_BOX,
+  mix,
+  pop,
+  recordMark,
+  smooth,
+  TapPulse,
+  Warden,
+  WARDEN_FULL,
+  WARDEN_UPPER,
+} from './kit';
 import { danger, Loose, Signal } from './bridge';
 import { leapStart, thePause } from './scene4';
 import { at, hit, timing } from './staging';
 
-const gripPoint:Vec3=[-1.40,-1.67,-.54];
-const kneePoint:Vec3=[-1.45,-.93,-.24];
-const safe:Vec3=[-.61,.04,.92];
-const ledgeTop=add(ledgeMark,[0,.05,0]);
-function Rescue(t:number){
-  const fly=smooth(t,hit.leap,hit.grip-hit.leap), sag=kick(t,hit.grip,.69), swing=kick(t,hit.grip+.37,1.91),
-    knee=smooth(t,at('5.brace')+.10,.76), fall=kick(t,hit.chip+.13,.93), choose=smooth(t,at('5.choice')+.38,1.24), lean=smooth(t,at('5.need')+.23,1.20),
-    turn=pop(t,hit.knock[0]+.12,.31), turnMore=pop(t,hit.knock[2]+.11,.51), scoop=smooth(t,hit.grab-.52,.66), hoist=smooth(t,at('5.arm')+.31,1.66);
-  const contact=hit.knock.reduce((a,n,i)=>a+kick(t,n-.18,i===2?.44:.30),0);
-  const latest=[...hit.knock].reverse().find(x=>t>=x+.09);
-  const ear=latest===undefined?-1:t-latest-.09;
-  const slide=.28*smooth(t,at('5.fall')+.18,1.46)+.52*smooth(t,at('5.turn')+.19,.92);
-  const rise=mix(mix(leapStart,gripPoint,fly),kneePoint,knee);
-  rise[1]+=.97*kick(t,hit.leap,.91)-.12*sag+.06*fall;
-  rise[0]-=.15*swing;
-  // Re-seat the elbow and knee while he searches for a place to knock.
-  const reset=kick(t,at("5.choice")+1.47,1.02)+.62*kick(t,at("5.need")+1.81,1.15);
-  rise[1]+=.08*reset;
-  const boy=mix(rise,safe,hoist);
-  const dad=mix(add(thePause,[0,0,-.18*slide]),[-.43,.04,.59],.53*turnMore+.25*scoop+.22*hoist);
-  const aim=mix(add(danger,[0,.2,0]),[-.55,1.64,.88],hoist);
-  const hand:Vec3=[-.55+.21*hoist,.56+1.00*hoist,.82-.08*hoist];
-  return <>
-    <Chest open={1.5}/><Juke at={recordMark}/><Signal/><Loose slip={slide} chip={t-hit.chip} age={t-hit.break}/>
-    {Kid({at:boy,t,yaw:(-.42+.47*fly)*(1-knee)-1.43*knee+.87*hoist,look:mix(aim,ledgeTop,.63*choose*(1-hoist)),face:hoist>.66?'smile':choose>.4?'brave':'fear',
-      pose:{...getPose('idle',t),bodyPitch:.38*kick(t,0,.33)+.30*knee-.24*hoist,
-        armR:[-.18-2.63*fly+1.67*knee-.47*lean+.63*contact-.65*scoop+.64*hoist,0,-.13-.17*fly],
-        armL:[-.25-2.49*fly+1.79*knee-.31*fall+.84*hoist-.29*reset,0,.18+.17*fly],
-        legL:[-.68*kick(t,hit.leap,.86)+.43*swing-.96*knee+.78*hoist,0,.08],legR:[.55*kick(t,hit.leap,.65)-.32*swing+.23*fall,0,-.13]}})}
-    <Warden at={dad} yaw={3.18+.76*turn+.58*turnMore+.26*scoop-.73*hoist} yawHead={-.2+.47*turn+.35*turnMore-.45*scoop} stride={slide*2.9+hoist*1.14}
-      crouch={.07+.5*scoop-.38*hoist} reach={scoop>.12?hand:undefined} alert={Math.max(0,1-ear*3)*Number(ear>=0)} hear={ear} bib="#b38a52"/>
-    {hit.knock.map((n,i)=>{
-      const u=(t-n)/.32; if(u<0||u>=1) return null;
-      return <Block key={n} position={add(ledgeTop,[.14+.31*u,.028+.19*u,-.08-i*.045])} size={[.055,.06,.057]} color="#dfcd9d" opacity={1-u}/>;
-    })}
-  </>;
+const gripPoint: Vec3 = [-1.35, -1.25, -0.88];
+const kneePoint: Vec3 = [-1.35, -0.69, -0.16];
+const safe: Vec3 = [-1.25, 0.04, 1.05];
+const ledgeTop = add(ledgeMark, [0, 0.05, 0]);
+
+function Rescue(t: number) {
+  const fly = smooth(t, hit.leap, Math.max(0.45, hit.grip - hit.leap));
+  const sag = kick(t, hit.grip, 0.62);
+  const swing = kick(t, hit.grip + 0.3, 1.45);
+  const knee = smooth(t, at('5.brace') + 0.08, 0.72);
+  const fall = kick(t, hit.chip + 0.1, 0.85);
+  const choose = smooth(t, at('5.choice') + 0.12, 1.15);
+  const windUp = smooth(t, at('5.need') + 0.1, 0.95) * (1 - smooth(t, at('5.knock'), 0.25));
+  const turn = pop(t, hit.knock[0] + 0.12, 0.3);
+  const turnMore = pop(t, hit.knock[2] + 0.1, 0.48);
+  const scoop = smooth(t, at('5.catch') + 0.12, 0.75);
+  const hoist = smooth(t, hit.grab, 1.25);
+
+  const contact = hit.knock.reduce((a, n, i) => a + kick(t, n - 0.15, i === 2 ? 0.42 : 0.26), 0);
+  const latest = [...hit.knock].reverse().find((x) => t >= x + 0.08);
+  const ear = latest === undefined ? -1 : t - latest - 0.08;
+  const slide = 0.28 * smooth(t, at('5.fall') + 0.1, 1.3) + 0.52 * smooth(t, at('5.turn'), 0.85);
+
+  const preClimb = mix(leapStart, gripPoint, fly);
+  const climbY = smooth(knee, 0, 0.48);
+  const climbZ = smooth(knee, 0.42, 0.58);
+  const rise: Vec3 = [
+    preClimb[0] + (kneePoint[0] - preClimb[0]) * climbZ - 0.12 * swing,
+    preClimb[1] + (kneePoint[1] - preClimb[1]) * climbY + 0.85 * kick(t, hit.leap, 0.82) - 0.1 * sag + 0.05 * fall + 0.06 * windUp,
+    preClimb[2] + (kneePoint[2] - preClimb[2]) * climbZ,
+  ];
+  const hoistY = smooth(hoist, 0, 0.45);
+  const hoistXZ = smooth(hoist, 0.42, 0.58);
+  const boy: Vec3 = [
+    rise[0] + (safe[0] - rise[0]) * hoistXZ,
+    rise[1] + (safe[1] - rise[1]) * hoistY + 0.25 * Math.sin(Math.PI * hoist),
+    rise[2] + (safe[2] - rise[2]) * hoistXZ,
+  ];
+  const dad = mix(
+    add(thePause, [0, 0, -0.18 * slide - 0.14 * choose]),
+    [-0.22, 0.04, 0.78],
+    0.52 * turnMore + 0.26 * scoop + 0.22 * hoist,
+  );
+  const aim = mix(add(danger, [0, 0.2, 0]), [-0.55, 1.64, 0.88], hoist);
+  const hand: Vec3 = [-0.58 + 0.22 * hoist, 0.48 + 1.02 * hoist, 0.78 - 0.08 * hoist];
+
+  const basePose = knee > 0.5 && hoist < 0.4 ? kneelPose(1 - hoist, windUp > 0.2) : getPose('idle', t);
+
+  return (
+    <>
+      <Chest open={1.5} />
+      <Juke at={recordMark} />
+      <Signal />
+      <Loose key="loose" position={danger} slip={slide} chip={t - hit.chip} age={t - hit.break} />
+      <group key="ledge" position={ledgeMark} />
+      <TapPulse at={add(ledgeTop, [0.1, 0.08, 0])} t={t} hits={hit.knock} color="#76f5dc" reach={0.95} />
+      {Kid({
+        at: boy,
+        t,
+        yaw: (-0.42 + 0.47 * fly) * (1 - knee) - 1.42 * knee + 0.85 * hoist,
+        look: mix(aim, ledgeTop, 0.65 * choose * (1 - hoist)),
+        face: hoist > 0.65 ? 'smile' : choose > 0.35 ? 'brave' : 'fear',
+        pose: {
+          ...basePose,
+          bodyPitch: basePose.bodyPitch + 0.34 * kick(t, 0, 0.35) - 0.16 * windUp - 0.2 * hoist,
+          armR: [-0.22 - 2.55 * fly + 1.65 * knee - 1.05 * windUp + 0.85 * contact - 0.62 * scoop + 0.62 * hoist, 0, -0.13 - 0.16 * fly],
+          armL: [-0.25 - 2.42 * fly + 1.75 * knee - 0.28 * fall + 0.8 * hoist, 0, 0.18 + 0.16 * fly],
+          legL: [basePose.legL[0] - 0.62 * kick(t, hit.leap, 0.78) + 0.4 * swing + 0.45 * hoist, 0, 0.08],
+          legR: [basePose.legR[0] + 0.5 * kick(t, hit.leap, 0.6) - 0.28 * swing + 0.2 * fall, 0, -0.12],
+        },
+      })}
+      <Warden
+        key="dad"
+        position={dad}
+        yaw={3.18 + 0.78 * turn + 0.58 * turnMore + 0.26 * scoop - 0.72 * hoist}
+        yawHead={-0.2 + 0.48 * turn + 0.36 * turnMore - 0.45 * scoop + 0.15 * Math.sin(t * 2.2) * (1 - turn)}
+        stride={slide * 3.2 + choose * 2.4 + hoist * 1.15}
+        crouch={0.08 + 0.52 * scoop - 0.38 * hoist}
+        reach={scoop > 0.1 ? hand : undefined}
+        alert={Math.max(0, 1 - ear * 2.6) * Number(ear >= 0)}
+        hear={ear}
+        bib="#c4975c"
+      />
+      {hit.knock.map((n, i) => {
+        const u = (t - n) / 0.32;
+        if (u < 0 || u >= 1) return null;
+        return (
+          <Block
+            key={n}
+            position={add(ledgeTop, [0.14 + 0.32 * u, 0.03 + 0.2 * u, -0.08 - i * 0.045])}
+            size={[0.06, 0.065, 0.06]}
+            color="#e8d6a5"
+            opacity={1 - u}
+          />
+        );
+      })}
+    </>
+  );
 }
-export const scene5=storyScene(timing,{
-  id:'scene5',title:'His first sound',shots:[
-    {cue:'5.land',zone:'bridge',...cam.truck({on:[-.94,.83,-1.77],by:[-.37,-.55,1.37],dist:3.70,yaw:-92,pitch:10,fov:48}),cameraWindow:[.20,1.27],
-      note:'Travel beside the jump rather than aiming ahead of it; cross the drop with the boy and end on the catch.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.land',
-      cut:1.51,zone:'bridge',...cam.crane({on:[-1.43,-.58,-.23],onTo:[-1.44,-1.28,-.56],dist:2.53,toDist:2.78,yaw:-111,fromPitch:7,toPitch:-8,fov:44}),
-      note:'Follow his legs swinging down, below the level of the fingers, so the narration lands with the miss.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.brace',zone:'bridge',...cam.hold({on:[-1.48,-.68,-.49],dist:2.50,yaw:-71,pitch:12,fov:42}),
-      note:'Wait on the lift and the single bent knee breaking the line at the top edge of the step.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.fall',zone:'bridge',...cam.pan({from:[-2.31,1.37,-1.26],on:[.39,.33,-.05],onTo:[-.76,-.91,-.44],fov:48}),cameraWindow:[1.05,1.92],
-      note:'Lead from Dad’s weight to a chip falling toward the shoe, which jerks out of its path.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.fall',
-      cut:2.04,zone:'bridge',...cam.crane({on:[-.92,-.96,-.61],onTo:[-1.45,.09,-.31],dist:2.63,toDist:2.52,yaw:-107,fromPitch:-10,toPitch:5,fov:43}),
-      note:'Allow the chip to drop out of frame while the lens comes back to the boy getting his balance.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.choice',zone:'bridge',...cam.orbit({on:[-1.46,.35,-.24],dist:2.37,distTo:1.96,yaw:-109,yawTo:-78,pitch:7,fov:37}),
-      note:'Move into the eyeline before he lowers it to his hand; this is the rule he is choosing to break.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.need',zone:'bridge',...cam.pan({from:[-3.1,.99,-.17],on:[.24,1.88,.27],onTo:[-1.41,-.53,-.27],fov:47}),
-      note:'Go from the last good foothold under Dad to the spot the boy has chosen to make the noise.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.need',
-      cut:1.71,zone:'bridge',...cam.push({on:[-1.44,-.28,-.28],onTo:[-1.42,-.53,-.20],dist:2.82,to:2.12,yaw:-74,pitch:15,fov:39}),
-      note:'Frame the wrist pulling back from the lit stone, echoing the farewell without replaying it.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.knock',zone:'bridge',...cam.hold({on:[-1.40,-.35,-.24],dist:1.87,yaw:-68,pitch:20,fov:39}),
-      note:'Leave the ledge and hand unobstructed for the first decisive strike. The dust pops only on contact.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.pattern',zone:'bridge',...cam.truck({on:[.39,2.34,.41],by:[-.42,-.13,.13],dist:3.10,yaw:-138,pitch:8,fov:42}),
-      note:'Watch the two horn pulses from the front as the third knock finally draws Dad’s shoulder around.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.turn',zone:'bridge',...cam.crane({on:[.37,1.80,.36],onTo:[.36,-.24,-.23],dist:4.28,toDist:3.95,yaw:-66,fromPitch:5,toPitch:22,fov:50}),
-      note:'Track from the turn to the open gap, holding the block’s former space until it drops visibly out.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.turn',
-      cut:2.15,zone:'bridge',...cam.crane({on:[.41,-.82,-.32],onTo:[.26,-3.53,-.53],dist:3.34,toDist:3.67,yaw:105,fromPitch:20,toPitch:-7,fov:46}),
-      note:'Behind the kid, follow the chalky block through blue air and let the empty edge dominate before the reach.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.catch',zone:'bridge',...cam.pan({from:[-3.33,.48,-2.74],on:[-.17,1.18,.40],onTo:[-1.02,.07,-.26],fov:44}),
-      note:'Shoot low across the edge so the hand appears from above it and not through the stone.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
-    {cue:'5.arm',zone:'bridge',...cam.crane({on:[-1.18,-.06,-.28],onTo:[-.47,1.25,.60],dist:3.08,toDist:4.11,yaw:-43,fromPitch:1,toPitch:10,fov:43}),
-      note:'Lift with the boy until the ground returns under him; end on both bodies at the safe side.',stage:(_,{sceneTime})=>Rescue(sceneTime)},
+
+export const scene5 = storyScene(timing, {
+  id: 'scene5',
+  title: 'His first sound',
+  shots: [
+    {
+      cue: '5.leap',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, LEDGE_BOX],
+      ...cam.orbit({ on: [-1.18, 0.05, -0.95], dist: 6.5, distTo: 6.0, yaw: -88, yawTo: -98, pitch: 34, fov: 50 }),
+      note: 'Travelling side-truck flies across the chasm right beside the kid as he leaps toward the lower stone step.',
+      stage: (t) => Rescue(at('5.leap') + t),
+    },
+    {
+      cue: '5.grip',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, LEDGE_BOX],
+      ...cam.crane({ on: [-1.35, -0.72, -0.55], onTo: [-1.35, -0.78, -0.55], dist: 4.4, toDist: 3.9, yaw: -92, fromPitch: 30, toPitch: 24, fov: 48 }),
+      note: 'Crane down from the kid’s gripping hands on the ledge lip to his boots swinging over empty dark air.',
+      stage: (t) => Rescue(at('5.grip') + t),
+    },
+    {
+      cue: '5.brace',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, LEDGE_BOX],
+      ...cam.orbit({ on: [-1.35, -0.22, -0.45], dist: 5.4, distTo: 4.9, yaw: -88, yawTo: -98, pitch: 32, fov: 50 }),
+      note: 'Orbit around the step as the kid heaves one knee onto the stone surface and steadies himself.',
+      stage: (t) => Rescue(at('5.brace') + t),
+    },
+    {
+      cue: '5.fall',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [WARDEN_FULL('dad'), KID_FULL],
+      ...cam.orbit({ on: [-0.55, 0.55, 0.1], dist: 7.4, distTo: 6.6, yaw: -135, yawTo: -118, pitch: 14, fov: 48 }),
+      note: 'Wide diagonal pan connects Dad’s heavy foot above directly to the stone chip plummeting past the kid’s shoe.',
+      stage: (t) => Rescue(at('5.fall') + t),
+    },
+    {
+      cue: '5.choice',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FACE],
+      ...cam.orbit({ on: [-1.36, 0.05, -0.18], dist: 2.45, distTo: 2.05, yaw: -106, yawTo: -76, pitch: 8, fov: 38 }),
+      note: 'Tight orbit onto the kid’s determined face as he shifts weight and chooses to break the town’s silence rule.',
+      stage: (t) => Rescue(at('5.choice') + t),
+    },
+    {
+      cue: '5.need',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [WARDEN_FULL('dad'), KID_FULL],
+      ...cam.orbit({ on: [-0.45, 0.65, 0.15], dist: 8.8, distTo: 8.0, yaw: 20, yawTo: 10, pitch: 28, fov: 50 }),
+      note: 'Environment pan sweeps from Dad stepping onto the brink down to the kid winding up his fist over the stone.',
+      stage: (t) => Rescue(at('5.need') + t),
+    },
+    {
+      cue: '5.knock',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [KID_FULL, LEDGE_BOX],
+      ...cam.push({ on: [-1.35, -0.12, -0.18], dist: 4.4, to: 3.8, yaw: -124, pitch: 18, fov: 46 }),
+      note: 'Sharp push-in on the kid slamming his knuckles onto the stone step as dust pops on impact.',
+      stage: (t) => Rescue(at('5.knock') + t),
+    },
+    {
+      cue: '5.pattern',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [KID_FULL, LEDGE_BOX],
+      ...cam.orbit({ on: [-1.35, -0.12, -0.18], dist: 4.5, distTo: 3.9, yaw: -136, yawTo: -114, pitch: 18, fov: 46 }),
+      note: 'Orbit catches all three knocks—two quick cyan rings and one wide gold ring—expanding outward from the stone.',
+      stage: (t) => Rescue(at('5.pattern') + t),
+    },
+    {
+      cue: '5.ears',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [WARDEN_UPPER('dad')],
+      ...cam.orbit({ on: [0.05, 1.85, 0.48], dist: 5.2, distTo: 4.6, yaw: -145, yawTo: -125, pitch: 8, fov: 46 }),
+      note: 'Front tracking shot catches Dad’s horns flaring bright cyan as he spins sharply away from the hole toward the knocks.',
+      stage: (t) => Rescue(at('5.ears') + t),
+    },
+    {
+      cue: '5.turn',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [LOOSE_BOX, WARDEN_FULL('dad')],
+      ...cam.crane({ on: [0.1, 0.85, 0.15], onTo: [0.1, 0.65, 0.1], dist: 7.6, toDist: 6.9, yaw: -116, fromPitch: 14, toPitch: 22, fov: 50 }),
+      note: 'Crane down from Dad stepping off the edge to the cracked block plummeting into the dark abyss below.',
+      stage: (t) => Rescue(at('5.turn') + t),
+    },
+    {
+      cue: '5.catch',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [WARDEN_UPPER('dad'), KID_FULL],
+      ...cam.orbit({ on: [-0.88, 0.68, 0.18], dist: 6.8, distTo: 6.0, yaw: -134, yawTo: -116, pitch: 14, fov: 48 }),
+      note: 'Odd low-edge angle shows Dad’s giant hand reaching down over the stone lip toward the kid.',
+      stage: (t) => Rescue(at('5.catch') + t),
+    },
+    {
+      cue: '5.arm',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [KID_FULL, WARDEN_FULL('dad')],
+      ...cam.crane({ on: [-0.82, 0.75, 0.35], onTo: [-0.55, 1.18, 0.72], dist: 6.8, toDist: 6.2, yaw: -124, fromPitch: 14, toPitch: 18, fov: 48 }),
+      note: 'Crane rises smoothly with the kid as Dad hoists him by the whole arm back onto safe wool.',
+      stage: (t) => Rescue(at('5.arm') + t),
+    },
   ],
 });

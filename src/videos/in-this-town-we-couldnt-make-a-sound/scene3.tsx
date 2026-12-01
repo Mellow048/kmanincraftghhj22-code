@@ -1,60 +1,214 @@
 import { cam, gaitPose, getPose, storyScene } from '../../engine';
 import type { Vec3 } from '../../engine';
-import { add, boyEdge, boyFar, Chest, Juke, Kid, kick, mix, pop, recordMark, smooth, Warden } from './kit';
-import { bare, homeSide, Loose, Signal } from './bridge';
+import {
+  add,
+  boyEdge,
+  boyFar,
+  Chest,
+  Juke,
+  JUKE_BOX,
+  Kid,
+  KID_FACE,
+  KID_FULL,
+  kick,
+  mix,
+  pop,
+  recordMark,
+  smooth,
+  TapPulse,
+  Warden,
+  WARDEN_FULL,
+  WARDEN_UPPER,
+} from './kit';
+import { homeSide, danger, Loose, Signal } from './bridge';
 import { at, cue, hit, timing } from './staging';
 
-const songAge=cue('3.music')-cue('2.slide')+at('2.slide')-hit.song;
-export const dadEnd:Vec3=[.59,.04,2.20];
-const stare:Vec3=[.43,.86,-3.02];
-function Listen(t:number){
-  const first=smooth(t,0,.87), closer=smooth(t,1.42,1.20), drift=smooth(t,3.29,1.55), beat=t-at('3.beat');
-  const bounce=(kick(beat,.64,.25)+kick(beat,.94,.25)+kick(beat,1.23,.64))*.9 + Math.sin(Math.PI*2*(t+songAge)*1.8)*.11;
-  const remember=smooth(t,at('3.beat')+.30,1.24)*(1-smooth(t,at('3.want')+.12,1.04));
-  const want=smooth(t,at('3.want')+.16,1.04), reach=smooth(t,at('3.heel')+.10,1.43), heel=smooth(t,hit.heel-.33,.33), stiff=kick(t,hit.heel,.43),
-    retreat=smooth(t,hit.heel+.51,2.05), turn=pop(t,hit.ear,.24), dadWalk=smooth(t,hit.ear+.61,1.37);
-  const pos=mix(boyFar,[-.38,.036,-2.93],.62*closer-.25*drift+.63*reach);
-  pos[0]+=.16*heel; pos[1]+=.042*bounce;
-  const final=mix(pos,boyEdge,retreat);
-  const stepping=closer>0&&closer<1 || reach>0&&reach<1 || retreat>0&&retreat<1;
-  const gait=gaitPose('creep',closer*.38+reach*.39+retreat*1.14);
-  const look=mix(add(stare,[0,closer*.34,0]),[.38,2.05,2.55],want*(1-reach)+retreat);
-  final[1]+=.051*kick(t,hit.heel+.52,.62);
-  return <>
-    <Chest open={1.5}/><Loose/><Signal age={t-hit.heel}/>
-    <Juke at={recordMark} t={t+songAge} play/>
-    {Kid({at:final,t,look:mix(look,bare,stiff),yaw:retreat>0?-.44:3.2-.32*first-.58*closer+.36*want,anim:stepping?'creep':'idle',distance:stepping?closer*.38+reach*.39+retreat*1.14:undefined,face:stiff>.10||retreat>.4?'fear':first<.8?'wow':'smile',motion:-bounce,
-      pose:{...(stepping?gait:getPose('idle',t)),bodyPitch:.03+.24*closer-.22*drift+.14*reach-.35*stiff,
-        armR:[-.17-.44*first+.46*closer-.53*remember-.96*reach+.34*stiff+bounce*.18,0,-.10-.28*stiff],
-        armL:[-.12-.41*first+.57*closer-.84*remember-.36*stiff,0,.14+.16*stiff],legL:[(stepping?gait.legL[0]:0)-.21*reach+.28*heel,0,0]}})}
-    <Warden at={mix(homeSide,dadEnd,dadWalk)} yaw={.55+2.51*turn} yawHead={-.48-.41*turn+.68*dadWalk} bib="#b38a52" stride={dadWalk*3.6} crouch={.12+.13*kick(t,hit.ear,.59)}
-      alert={kick(t,hit.ear-.04,.70)} hear={t-hit.ear}/>
-  </>;
+const songAge = cue('3.music') - cue('2.slide') + at('2.slide') - hit.song;
+export const dadEnd: Vec3 = [0.59, 0.04, 2.2];
+
+function Listen(t: number) {
+  const first = smooth(t, 0, 0.85);
+  const closer = smooth(t, at('3.wait'), 1.25);
+  const swayStep = Math.sin(t * 3.4) * smooth(t, at('3.hope'), 0.6) * (1 - smooth(t, at('3.reach'), 0.5));
+  const bounce =
+    (kick(t, hit.beat1, 0.22) + kick(t, hit.beat2, 0.22) + kick(t, hit.beat3, 0.52)) * 0.95 +
+    Math.sin(Math.PI * 2 * (t + songAge) * 1.8) * 0.14;
+  const remember = smooth(t, at('3.beat'), 0.9) * (1 - smooth(t, at('3.share'), 0.85));
+  const want = smooth(t, at('3.share'), 0.9);
+  const reach = smooth(t, at('3.reach'), 1.1);
+  const heel = smooth(t, hit.heel - 0.28, 0.3);
+  const stiff = kick(t, hit.heel, 0.45);
+  const retreat = smooth(t, hit.heel + 0.45, 1.85);
+  const turn = pop(t, hit.ear, 0.24);
+  const dadWalk = smooth(t, hit.ear + 0.45, 1.25);
+
+  const pos = mix(boyFar, [-0.34, 0.036, -2.9], 0.58 * closer + 0.55 * reach);
+  pos[0] += 0.18 * heel + 0.1 * swayStep;
+  pos[1] += 0.05 * Math.abs(bounce);
+  const final = mix(pos, boyEdge, retreat);
+  const stepping = (closer > 0 && closer < 1) || (reach > 0 && reach < 1) || (retreat > 0 && retreat < 1);
+  const gait = gaitPose('creep', closer * 0.42 + reach * 0.42 + retreat * 1.18);
+  final[1] += 0.05 * kick(t, hit.heel + 0.48, 0.58);
+
+  // Clean front-3/4 orientation facing +Z/+X camera with zero backward head twist!
+  const kidYaw = retreat > 0 ? 0.22 : 0.42 - 0.12 * first + 0.14 * want;
+
+  return (
+    <>
+      <Chest open={1.5} />
+      <Loose key="loose" position={danger} />
+      <Signal age={t - hit.heel} />
+      <group key="juke" position={recordMark}>
+        <Juke t={t + songAge} play />
+      </group>
+      <TapPulse
+        at={add(recordMark, [0, 0.72, 0])}
+        t={t}
+        hits={[hit.beat1, hit.beat2, hit.beat3]}
+        color="#9ef27e"
+        reach={0.85}
+      />
+      <TapPulse
+        at={add(final, [0.16, 0.92, 0.14])}
+        t={t}
+        hits={[at('3.want') + 0.2, at('3.want') + 0.48, at('3.want') + 0.92]}
+        color="#ffe38a"
+        reach={0.48}
+      />
+      {Kid({
+        at: final,
+        t,
+        yaw: kidYaw,
+        anim: stepping ? 'creep' : 'idle',
+        distance: stepping ? closer * 0.42 + reach * 0.42 + retreat * 1.18 : undefined,
+        face: stiff > 0.1 || retreat > 0.4 ? 'fear' : first < 0.75 ? 'wow' : 'smile',
+        motion: -bounce,
+        pose: {
+          ...(stepping ? gait : getPose('idle', t)),
+          bodyRoll: 0.12 * swayStep,
+          bodyPitch: 0.04 + 0.22 * closer + 0.16 * reach - 0.34 * stiff,
+          armR: [-0.22 - 0.45 * first + 0.4 * closer - 0.6 * remember - 0.96 * reach + 0.34 * stiff + bounce * 0.26, 0, -0.14 - 0.28 * stiff],
+          armL: [-0.18 - 0.4 * first + 0.5 * closer - 0.85 * remember - 0.36 * stiff, 0, 0.16 + 0.16 * stiff],
+          legL: [(stepping ? gait.legL[0] : 0) - 0.21 * reach + 0.28 * heel, 0, 0],
+        },
+      })}
+      <Warden
+        key="dad"
+        position={mix(homeSide, dadEnd, dadWalk)}
+        yaw={0.55 + 2.51 * turn}
+        yawHead={-0.48 - 0.41 * turn + 0.68 * dadWalk + 0.14 * Math.sin(t * 1.6)}
+        bib="#c4975c"
+        stride={dadWalk * 3.8 + 0.4 * Math.sin(t * 1.5)}
+        crouch={0.12 + 0.13 * kick(t, hit.ear, 0.59)}
+        alert={kick(t, hit.ear - 0.04, 0.75)}
+        hear={t - hit.ear}
+      />
+    </>
+  );
 }
-export const scene3=storyScene(timing,{
-  id:'scene3',title:'A song loud enough to hear',shots:[
-    {cue:'3.music',zone:'bridge',...cam.orbit({on:[-.32,1.21,-2.65],dist:2.50,distTo:2.24,yaw:104,yawTo:128,pitch:5,fov:38}),
-      note:'Orbit toward his eyes as his shoulders move back from the first note and the fear turns into a smile.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.still',zone:'bridge',...cam.crane({on:[.36,.74,-3.04],onTo:[.19,1.10,-2.88],dist:2.53,toDist:2.82,yaw:67,fromPitch:22,toPitch:9,fov:44}),
-      note:'Put the rising notes beside the face as he inches closer, with the box remaining planted on the wool.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.still',
-      cut:1.86,zone:'bridge',...cam.orbit({on:[-.32,1.18,-2.86],dist:2.57,distTo:2.39,yaw:155,yawTo:133,pitch:3,fov:39}),
-      note:'Stay at face height when the wait becomes delight; catch the lean back and the first nod on the beat.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.beat',zone:'bridge',...cam.hold({on:[-.27,.96,-2.83],dist:2.44,yaw:115,pitch:19,fov:37}),
-      note:'His hand involuntarily plays the rhythm against the cuff; the camera sits close enough to see the gesture.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.beat',
-      cut:2.14,zone:'bridge',...cam.orbit({on:[.03,1.04,-2.92],dist:3.30,distTo:3.09,yaw:131,yawTo:83,pitch:6,fov:43}),
-      note:'Swing across the music to his listening face and carry his rising eyeline to Dad’s side of the bridge.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.want',zone:'bridge',...cam.pan({from:[-1.27,1.91,-3.85],on:[.44,.76,-3.17],onTo:[.39,1.79,2.01],fov:54}),
-      note:'Over his shoulder toward the other bank. Dad is small here because the space separating them is the point.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.heel',zone:'bridge',...cam.crane({on:[.19,.92,-2.99],onTo:[-.19,.27,-2.81],dist:2.55,toDist:2.10,yaw:62,fromPitch:6,toPitch:24,fov:42}),
-      note:'Start following the hand, then leave that target for the foot crossing the wool seam.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.heel',
-      cut:2.27,zone:'bridge',...cam.hold({on:[-.24,.20,-2.81],dist:1.68,yaw:10,pitch:14,fov:40}),
-      note:'Low floor insert from behind the heel: the heel lands outside the wool and the first sculk patch lights at contact.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.answer',zone:'bridge',...cam.truck({on:[.06,.24,-2.56],by:[.62,.18,4.67],dist:4.58,yaw:59,pitch:39,fov:48}),
-      note:'Chase the signal on the floor around the missing stones; it leads the eye to the far bank before the reverse.',stage:(_,{sceneTime})=>Listen(sceneTime)},
-    {cue:'3.other',zone:'bridge',...cam.orbit({on:[.38,2.12,2.47],onTo:[.59,2.02,2.2],dist:3.17,distTo:2.82,yaw:125,yawTo:153,pitch:6,fov:43}),
-      note:'The effect fires from the ears during the turn. His whole weight follows his head and starts toward the box.',stage:(_,{sceneTime})=>Listen(sceneTime)},
+
+export const scene3 = storyScene(timing, {
+  id: 'scene3',
+  title: 'A song loud enough to hear',
+  shots: [
+    {
+      cue: '3.music',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [JUKE_BOX, KID_FACE],
+      ...cam.orbit({ on: [0.06, 0.85, -2.74], dist: 5.2, distTo: 4.6, yaw: 18, yawTo: 34, pitch: 10, fov: 48 }),
+      note: 'Front-3/4 orbit across glowing green music notes into the kid’s amazed face as fear gives way to wonder.',
+      stage: (t) => Listen(at('3.music') + t),
+    },
+    {
+      cue: '3.wait',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, JUKE_BOX],
+      ...cam.crane({ on: [0.06, 0.78, -2.86], onTo: [0.04, 0.88, -2.86], dist: 4.8, toDist: 4.4, yaw: 20, fromPitch: 18, toPitch: 10, fov: 46 }),
+      note: 'Crane up while the kid creeps closer and scans the silent bridge, bracing for someone to hear.',
+      stage: (t) => Listen(at('3.wait') + t),
+    },
+    {
+      cue: '3.hope',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [KID_FACE],
+      ...cam.front({ actor: [-0.38, 0.04, -2.8], facing: 0.35, height: 1.22, dist: 3.0, to: 2.6, side: 10, pitch: 6, fov: 42 }),
+      note: 'Front portrait catches the kid swaying happily into a bright smile on the beat.',
+      stage: (t) => Listen(at('3.hope') + t),
+    },
+    {
+      cue: '3.beat',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [JUKE_BOX, KID_FULL],
+      ...cam.push({ on: [0.08, 0.75, -2.95], dist: 4.9, to: 4.3, yaw: 30, pitch: 14, fov: 46 }),
+      note: 'Push in on the jukebox pulsing green notes as the kid recognizes the familiar rhythm inside the melody.',
+      stage: (t) => Listen(at('3.beat') + t),
+    },
+    {
+      cue: '3.same',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [JUKE_BOX, KID_FACE],
+      ...cam.orbit({ on: [0.08, 0.82, -2.96], dist: 4.6, distTo: 4.1, yaw: 38, yawTo: 18, pitch: 12, fov: 46 }),
+      note: 'Front orbit around the jukebox as two quick green pulses and one slow gold ring mirror Dad’s wrist tap.',
+      stage: (t) => Listen(at('3.same') + t),
+    },
+    {
+      cue: '3.want',
+      zone: 'bridge',
+      grade: 'lantern-story',
+      subjects: [KID_FACE],
+      ...cam.push({ on: [-0.34, 0.98, -2.72], dist: 2.55, to: 2.15, yaw: 34, pitch: 14, fov: 38 }),
+      note: 'Tight front push-in shows the kid’s own fingers tapping two-quick-one-slow against his yellow sleeve.',
+      stage: (t) => Listen(at('3.want') + t),
+    },
+    {
+      cue: '3.share',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, WARDEN_FULL('dad')],
+      ...cam.orbit({ on: [0.05, 1.15, -0.25], dist: 11.4, distTo: 10.4, yaw: 16, yawTo: 6, pitch: 28, fov: 50 }),
+      note: 'Wide environment pan carries the kid’s eyeline across the broken gap to Dad standing on the far bank.',
+      stage: (t) => Listen(at('3.share') + t),
+    },
+    {
+      cue: '3.reach',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL, JUKE_BOX],
+      ...cam.crane({ on: [0.08, 0.78, -2.96], onTo: [0.06, 0.65, -2.96], dist: 4.9, toDist: 4.3, yaw: 28, fromPitch: 10, toPitch: 22, fov: 46 }),
+      note: 'Crane down from the reaching hand to the kid’s boots shifting right beside the edge of the wool square.',
+      stage: (t) => Listen(at('3.reach') + t),
+    },
+    {
+      cue: '3.heel',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [KID_FULL],
+      ...cam.push({ on: [-0.36, 0.76, -2.75], dist: 4.1, to: 3.5, yaw: 18, pitch: 14, fov: 46 }),
+      note: 'Low floor-level angle catches the heel slipping off the wool onto bare stone as the first sculk vein ignites.',
+      stage: (t) => Listen(at('3.heel') + t),
+    },
+    {
+      cue: '3.answer',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [WARDEN_FULL('dad')],
+      ...cam.truck({ on: [0.36, 1.25, 2.45], by: [0.1, 0, -0.2], dist: 6.4, yaw: 42, pitch: 24, fov: 48 }),
+      note: 'Travelling high truck chases the flashing cyan sculk signal around the missing bridge stones straight to Dad.',
+      stage: (t) => Listen(at('3.answer') + t),
+    },
+    {
+      cue: '3.other',
+      zone: 'bridge',
+      grade: 'moonlight',
+      subjects: [WARDEN_UPPER('dad')],
+      ...cam.orbit({ on: [0.48, 1.92, 2.34], dist: 4.8, distTo: 4.2, yaw: 132, yawTo: 154, pitch: 6, fov: 46 }),
+      note: 'Orbit into Dad’s eyeless face as cyan sonic rings fire from his horns and he spins straight toward the bridge.',
+      stage: (t) => Listen(at('3.other') + t),
+    },
   ],
 });
