@@ -1,9 +1,16 @@
 # In This Town, We Couldn't Make a Sound
 
-Full vertical film, 30 fps. Render composition `in-this-town-we-couldnt-make-a-sound` in **Render short** on GitHub Actions. At the owner's explicit request this version goes straight to a complete render; the old opening study is not approval evidence.
+Middle-cut vertical film (68 shots, 515 words, ~127.2s at 244 WPM, 30 fps) with `pictureCheck: true`.
+Render composition `in-this-town-we-couldnt-make-a-sound` in **Render short** (`.github/workflows/render-code.yml`) on GitHub Actions. **Never render locally.**
 
-- `narration.md` and `timing.json`: aligned voice, including an uninterrupted first statement of the record motif.
-- `staging.ts`: cue-relative timings for contact, the traveling signal, the pivot, and the reprise. `scene2` through `scene6` share the bridge coordinates. The intact side crossing, the unstable approach, and the lower step are distinct routes.
-- `sound.json`: the town bed, original Python-synthesized jukebox tune, and screen-timed Foley. The same short-short-long rhythm goes from Dad's hand to the record, to stone, and finally back to Dad.
+- `narration.md` & `timing.json`: revised middle-cut script (currently `--estimate` timing until voice is recorded/aligned on CI or with `edge-tts`). Frame 0 shows the kid and Warden Dad catching the slipping spoon mid-air; the short-short-long motif is planted 4 times and reframed at the payoff.
+- `staging.ts`: `wordAt()` word-locked timings, shared `SetSolid[]` obstacles, and `blockedRoute()` paths for every walk.
+- `world.tsx` & `kit.tsx`: `<SolidBox>` collision proxies in all 3 zones (`market`, `bridge`, `room`), 3-job lighting setups, per-act grades (`lantern-story`, `moonlight`, `warm-sunset`), `Topics/InThisTown` pack helpers (`wordClock`, `SoundRings`), and `TapPulse` visual rings for the short-short-long motif.
+- `scene1.tsx`–`scene6.tsx`: 68 shots, all keyed with `subjects` for strict `pictureCheck: true`, zero `cam.hold`, front-facing 9:16-safe cameras, and no two consecutive shots alike.
+- `sound.json`: `InThisTownMusic.aac` at `-12` dB with 10 story sections, 3 beds, and 82 valid `scripts/sound.py` SFX entries synced to every physical beat.
 
-Rebuild narration with `python scripts/narration.py build in-this-town-we-couldnt-make-a-sound --tempo 1.10 --gap .14 --tail 1.10 --require-alignment`, and the mix with `python scripts/sound.py build in-this-town-we-couldnt-make-a-sound`. When retiming, check the three record durations in `sound.json` against the slot, disc pull, and replay timings in the scenes.
+## Next steps on a machine / CI with `node_modules` & internet
+1. Record/align voice: `python3 scripts/tts.py in-this-town-we-couldnt-make-a-sound` then `python3 scripts/narration.py build in-this-town-we-couldnt-make-a-sound --wpm 244 --gap 0.35 --tail 0.8 --require-alignment`
+2. Build mix: `python3 scripts/sound.py build in-this-town-we-couldnt-make-a-sound`
+3. Run all gates: `npm run typecheck && npm run check && npm run test:direction && npm run rehearse -- in-this-town-we-couldnt-make-a-sound --pre-render`
+4. Run a 10–15s cloud preview from frame 0 (then the payoff) via `.github/workflows/render-code.yml` and review muted first, then with sound.

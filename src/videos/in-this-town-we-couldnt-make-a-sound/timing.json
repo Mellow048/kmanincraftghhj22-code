@@ -1,47 +1,47 @@
 {
  "film": "in-this-town-we-couldnt-make-a-sound",
  "fps": 30,
- "duration": 153.7333,
+ "duration": 179.6667,
  "estimated": false,
  "wordTiming": "aligned",
  "tempo": 1.1,
- "wordsPerMinute": 199.3,
+ "wordsPerMinute": 173.1,
  "audio": "audio/in-this-town-we-couldnt-make-a-sound/narration.mp3",
  "clips": [
   {
    "name": "01-silent-town",
    "at": 0.0,
-   "seconds": 18.799,
+   "seconds": 25.905,
    "timing": "aligned"
   },
   {
    "name": "02-the-chest",
-   "at": 18.939,
-   "seconds": 22.651,
+   "at": 26.045,
+   "seconds": 27.808,
    "timing": "aligned"
   },
   {
    "name": "03-first-song",
-   "at": 44.23,
-   "seconds": 22.149,
+   "at": 55.193,
+   "seconds": 27.865,
    "timing": "aligned"
   },
   {
    "name": "04-the-bridge",
-   "at": 66.52,
-   "seconds": 26.439,
+   "at": 83.198,
+   "seconds": 32.001,
    "timing": "aligned"
   },
   {
    "name": "05-my-first-sound",
-   "at": 93.099,
-   "seconds": 26.831,
+   "at": 115.339,
+   "seconds": 31.692,
    "timing": "aligned"
   },
   {
    "name": "06-the-listening-room",
-   "at": 120.07,
-   "seconds": 32.589,
+   "at": 147.17,
+   "seconds": 31.407,
    "timing": "aligned"
   }
  ],
@@ -49,2851 +49,2987 @@
   {
    "id": "1.rule",
    "start": 0.0,
-   "end": 2.5667,
-   "text": "In this town, we couldn't make a sound."
+   "end": 2.6,
+   "text": "In this town, nobody could make a sound."
   },
   {
    "id": "1.dad",
-   "start": 2.5667,
-   "end": 6.9,
-   "text": "My dad's a Warden. So is my mum. So is everybody on our street."
+   "start": 2.6,
+   "end": 5.9,
+   "text": "My dad was a Warden. So was Mum."
   },
   {
-   "id": "1.move",
-   "start": 6.9,
-   "end": 9.8667,
-   "text": "One noise and every head turns. They can't help it."
+   "id": "1.street",
+   "start": 5.9,
+   "end": 8.3667,
+   "text": "Every neighbour on our wool street was too."
   },
   {
-   "id": "1.catch",
-   "start": 9.8667,
-   "end": 12.2333,
-   "text": "Dad won't even let my spoon hit the floor."
+   "id": "1.drop",
+   "start": 8.3667,
+   "end": 11.0667,
+   "text": "One dropped parcel, and every head snapped."
   },
   {
-   "id": "1.quiet",
-   "start": 12.2333,
-   "end": 14.2667,
-   "text": "I'd never made a sound in my life."
+   "id": "1.horns",
+   "start": 11.0667,
+   "end": 13.6667,
+   "text": "Their horns lit cyan and locked onto noise."
+  },
+  {
+   "id": "1.spoon",
+   "start": 13.6667,
+   "end": 16.1667,
+   "text": "Dad wouldn't let my spoon hit stone."
+  },
+  {
+   "id": "1.never",
+   "start": 16.1667,
+   "end": 18.5,
+   "text": "I'd never made one sound in my life."
   },
   {
    "id": "1.tap",
-   "start": 14.2667,
-   "end": 16.7333,
-   "text": "Dad always tapped my wrist before I left."
+   "start": 18.5,
+   "end": 21.0333,
+   "text": "Before I left, Dad tapped my wrist."
   },
   {
    "id": "1.pattern",
-   "start": 16.7333,
-   "end": 18.9,
-   "text": "Two quick taps. One slow one."
+   "start": 21.0333,
+   "end": 24.4333,
+   "text": "Two quick taps. Then one slow one."
+  },
+  {
+   "id": "1.mean",
+   "start": 24.4333,
+   "end": 26.0,
+   "text": "I thought it just meant stay quiet."
   },
   {
    "id": "2.route",
-   "start": 18.9,
-   "end": 20.3667,
-   "text": "I delivered packages."
+   "start": 26.0,
+   "end": 28.5333,
+   "text": "I delivered parcels along the wool road."
   },
   {
    "id": "2.promise",
-   "start": 20.3667,
-   "end": 23.6,
-   "text": "Dad made me promise to turn around where the wool road ended."
+   "start": 28.5333,
+   "end": 30.9,
+   "text": "Dad made me stop where the wool ended."
+  },
+  {
+   "id": "2.bridge",
+   "start": 30.9,
+   "end": 33.3,
+   "text": "Past that edge sat a broken bridge."
   },
   {
    "id": "2.glint",
-   "start": 23.6,
-   "end": 28.6333,
-   "text": "Then one day, I saw something green sticking out of a chest across the old bridge."
+   "start": 33.3,
+   "end": 35.6667,
+   "text": "One day, I saw green in a chest."
   },
   {
    "id": "2.latch",
-   "start": 28.6333,
-   "end": 30.1667,
-   "text": "I put my parcel down"
+   "start": 35.6667,
+   "end": 38.2333,
+   "text": "It sat across the missing bridge stones."
+  },
+  {
+   "id": "2.down",
+   "start": 38.2333,
+   "end": 40.3667,
+   "text": "I put my parcel down on wool."
   },
   {
    "id": "2.cross",
-   "start": 30.1667,
-   "end": 32.8333,
-   "text": "and crossed on the bits of wool that were still there."
+   "start": 40.3667,
+   "end": 42.7667,
+   "text": "Six wool stones still hugged the side."
   },
   {
-   "id": "2.disc",
-   "start": 32.8333,
-   "end": 34.8333,
-   "text": "Inside was a black disc."
+   "id": "2.step",
+   "start": 42.7667,
+   "end": 45.3,
+   "text": "I crept across without a single sound."
+  },
+  {
+   "id": "2.chest",
+   "start": 45.3,
+   "end": 47.7,
+   "text": "Inside the chest sat a black disc."
   },
   {
    "id": "2.box",
-   "start": 34.8333,
-   "end": 38.1667,
-   "text": "Under it was a block with a slot exactly the right size."
+   "start": 47.7,
+   "end": 49.9333,
+   "text": "Under it sat a block with a slot."
   },
   {
    "id": "2.place",
-   "start": 38.1667,
-   "end": 40.1333,
-   "text": "I set the block down on some wool."
+   "start": 49.9333,
+   "end": 52.2333,
+   "text": "I set the jukebox down on wool."
   },
   {
    "id": "2.slide",
-   "start": 40.1333,
-   "end": 44.1667,
-   "text": "Then I slid the disc in."
+   "start": 52.2333,
+   "end": 55.1333,
+   "text": "Then I slid the green disc inside."
   },
   {
    "id": "3.music",
-   "start": 44.1667,
-   "end": 45.3,
-   "text": "It was amazing."
+   "start": 55.1333,
+   "end": 57.6667,
+   "text": "Music floated out in bright green notes."
   },
   {
-   "id": "3.still",
-   "start": 45.3,
-   "end": 49.1667,
-   "text": "I stood there waiting for it to stop. Then I stood there hoping it wouldn't."
+   "id": "3.wait",
+   "start": 57.6667,
+   "end": 60.2333,
+   "text": "I froze, waiting for someone to run."
+  },
+  {
+   "id": "3.hope",
+   "start": 60.2333,
+   "end": 63.6667,
+   "text": "Nobody came. I hoped it wouldn't stop."
   },
   {
    "id": "3.beat",
-   "start": 49.1667,
-   "end": 54.7,
-   "text": "And there it was. Two quick notes. One slow one. Just like Dad's hand on my wrist."
+   "start": 63.6667,
+   "end": 65.7,
+   "text": "Then I heard the beat inside it."
+  },
+  {
+   "id": "3.same",
+   "start": 65.7,
+   "end": 69.1,
+   "text": "Two quick notes. Then one slow one."
   },
   {
    "id": "3.want",
-   "start": 54.7,
-   "end": 57.4333,
-   "text": "I wanted Dad to hear it. Just him."
+   "start": 69.1,
+   "end": 71.7,
+   "text": "My fingers tapped my sleeve just like Dad."
+  },
+  {
+   "id": "3.share",
+   "start": 71.7,
+   "end": 73.9667,
+   "text": "I looked across and wished he heard it."
+  },
+  {
+   "id": "3.reach",
+   "start": 73.9667,
+   "end": 76.0667,
+   "text": "I reached down to pull the disc."
   },
   {
    "id": "3.heel",
-   "start": 57.4333,
-   "end": 61.2667,
-   "text": "I reached for the disc, and my heel came down on bare stone."
+   "start": 76.0667,
+   "end": 78.5,
+   "text": "My heel slipped onto bare cold stone."
   },
   {
    "id": "3.answer",
-   "start": 61.2667,
-   "end": 64.2,
-   "text": "The sculk flashed all the way across the bridge."
+   "start": 78.5,
+   "end": 81.1667,
+   "text": "Cyan sculk flashed all across the bridge."
   },
   {
    "id": "3.other",
-   "start": 64.2,
-   "end": 66.4667,
-   "text": "Something on the other side turned around."
+   "start": 81.1667,
+   "end": 83.1667,
+   "text": "On the far bank, Dad turned around."
   },
   {
    "id": "4.stop",
-   "start": 66.4667,
-   "end": 69.3667,
-   "text": "I pulled out the disc. My dad was still coming."
+   "start": 83.1667,
+   "end": 85.2333,
+   "text": "I yanked the disc out at once."
+  },
+  {
+   "id": "4.coming",
+   "start": 85.2333,
+   "end": 88.6667,
+   "text": "Too late. Dad was already marching over."
   },
   {
    "id": "4.lost",
-   "start": 69.3667,
-   "end": 72.8667,
-   "text": "He had heard where I'd been standing. He hadn't heard me back away."
+   "start": 88.6667,
+   "end": 91.1667,
+   "text": "He heard my heel, not my step back."
+  },
+  {
+   "id": "4.blind",
+   "start": 91.1667,
+   "end": 94.7,
+   "text": "Wardens are blind. He couldn't see the hole."
   },
   {
    "id": "4.gap",
-   "start": 72.8667,
-   "end": 74.7,
-   "text": "Dad couldn't see the hole between us."
+   "start": 94.7,
+   "end": 97.1,
+   "text": "The whole middle bridge was open air."
   },
   {
    "id": "4.crack",
-   "start": 74.7,
-   "end": 77.5667,
-   "text": "The stone under his next foot was already moving."
+   "start": 97.1,
+   "end": 99.8667,
+   "text": "The cracked block under him was already tilting."
   },
   {
    "id": "4.try",
-   "start": 77.5667,
-   "end": 81.4,
-   "text": "I waved both arms. Then I remembered who I was waving at."
+   "start": 99.8667,
+   "end": 102.5,
+   "text": "I waved both arms as hard as possible."
   },
   {
-   "id": "4.jump",
-   "start": 81.4,
-   "end": 85.1,
-   "text": "There was a stone step on his side of the gap, under the bridge."
+   "id": "4.realize",
+   "start": 102.5,
+   "end": 106.0667,
+   "text": "Then my hands dropped. He couldn't see waving."
+  },
+  {
+   "id": "4.ledge",
+   "start": 106.0667,
+   "end": 108.5333,
+   "text": "Below his side stuck one narrow step."
   },
   {
    "id": "4.plan",
-   "start": 85.1,
-   "end": 87.8,
-   "text": "If I could land on it, I could get him to turn."
+   "start": 108.5333,
+   "end": 110.8333,
+   "text": "If I landed there, I could turn him."
   },
   {
    "id": "4.cost",
-   "start": 87.8,
-   "end": 90.3333,
-   "text": "I couldn't make that jump holding the jukebox."
+   "start": 110.8333,
+   "end": 113.4333,
+   "text": "The jukebox was way too heavy to jump."
   },
   {
    "id": "4.leave",
-   "start": 90.3333,
-   "end": 93.0333,
-   "text": "So I left it. I almost left the disc, too."
+   "start": 113.4333,
+   "end": 115.3,
+   "text": "I left it and pocketed the green disc."
   },
   {
-   "id": "5.land",
-   "start": 93.0333,
-   "end": 96.7,
-   "text": "I jumped. My fingers caught the step. My feet didn't."
+   "id": "5.leap",
+   "start": 115.3,
+   "end": 117.5,
+   "text": "I ran and jumped across the drop."
+  },
+  {
+   "id": "5.grip",
+   "start": 117.5,
+   "end": 120.9333,
+   "text": "My fingers caught the step. My feet swung."
   },
   {
    "id": "5.brace",
-   "start": 96.7,
-   "end": 98.0,
-   "text": "I got one knee up."
+   "start": 120.9333,
+   "end": 123.1333,
+   "text": "I pulled one knee onto the stone."
   },
   {
    "id": "5.fall",
-   "start": 98.0,
-   "end": 101.7,
-   "text": "Dad took another step. A piece of the bridge fell past my shoe."
+   "start": 123.1333,
+   "end": 126.7,
+   "text": "Dad stepped closer. A chip fell past me."
   },
   {
    "id": "5.choice",
-   "start": 101.7,
-   "end": 104.3333,
-   "text": "I'd spent my whole life trying not to make a sound."
+   "start": 126.7,
+   "end": 129.3667,
+   "text": "My whole life, the rule was stay silent."
   },
   {
    "id": "5.need",
-   "start": 104.3333,
-   "end": 107.4333,
-   "text": "Now I needed him to hear exactly where I was."
+   "start": 129.3667,
+   "end": 131.7,
+   "text": "Now one sound was all that saved him."
   },
   {
    "id": "5.knock",
-   "start": 107.4333,
-   "end": 108.7667,
-   "text": "I knocked on the step."
+   "start": 131.7,
+   "end": 134.1,
+   "text": "I slammed my knuckles onto the stone."
   },
   {
    "id": "5.pattern",
-   "start": 108.7667,
-   "end": 111.2667,
-   "text": "Two quick knocks. One slow one."
+   "start": 134.1,
+   "end": 137.5333,
+   "text": "Two quick knocks. Then one slow one."
+  },
+  {
+   "id": "5.ears",
+   "start": 137.5333,
+   "end": 140.3,
+   "text": "Dad's horns flared cyan and he spun around."
   },
   {
    "id": "5.turn",
-   "start": 111.2667,
-   "end": 115.2333,
-   "text": "Dad turned. The block he'd been about to stand on went straight down."
+   "start": 140.3,
+   "end": 142.9,
+   "text": "The cracked block dropped straight into the dark."
   },
   {
    "id": "5.catch",
-   "start": 115.2333,
-   "end": 116.9333,
-   "text": "His hand came over the edge."
+   "start": 142.9,
+   "end": 145.3,
+   "text": "His giant hand reached over the edge."
   },
   {
    "id": "5.arm",
-   "start": 116.9333,
-   "end": 120.0333,
-   "text": "I thought he was going to grab my wrist. He got my whole arm."
+   "start": 145.3,
+   "end": 147.1333,
+   "text": "He grabbed my whole arm and pulled me up."
   },
   {
    "id": "6.reply",
-   "start": 120.0333,
-   "end": 123.7,
-   "text": "When he put me down, he tapped my wrist. Same as always."
+   "start": 147.1333,
+   "end": 149.9,
+   "text": "On safe wool, Dad tapped my wrist again."
   },
   {
    "id": "6.tap",
-   "start": 123.7,
-   "end": 126.1333,
-   "text": "Only this time, I tapped back."
+   "start": 149.9,
+   "end": 153.6,
+   "text": "Two quick taps, one slow. I tapped back."
+  },
+  {
+   "id": "6.mean",
+   "start": 153.6,
+   "end": 157.3,
+   "text": "It never meant stay quiet. It meant I'm here."
   },
   {
    "id": "6.back",
-   "start": 126.1333,
-   "end": 129.7333,
-   "text": "We went back for the jukebox together, the long way round."
+   "start": 157.3,
+   "end": 159.7333,
+   "text": "Together we took the side planks back."
   },
   {
    "id": "6.carry",
-   "start": 129.7333,
-   "end": 133.1333,
-   "text": "Dad carried it. I carried every bit of wool I could find."
+   "start": 159.7333,
+   "end": 163.3333,
+   "text": "Dad carried the jukebox. I carried the wool."
   },
   {
    "id": "6.room",
-   "start": 133.1333,
-   "end": 135.4,
-   "text": "We made a little room at the end of my route."
+   "start": 163.3333,
+   "end": 165.6,
+   "text": "We built a little room off my route."
   },
   {
    "id": "6.wool",
-   "start": 135.4,
-   "end": 138.3667,
-   "text": "Wool on the walls. Wool under every chair."
+   "start": 165.6,
+   "end": 168.2,
+   "text": "Thick wool on walls and under every chair."
   },
   {
    "id": "6.listen",
-   "start": 138.3667,
-   "end": 141.2333,
-   "text": "That was the one place where you didn't have to hold still."
+   "start": 168.2,
+   "end": 170.9333,
+   "text": "One safe room where sound was finally allowed."
   },
   {
    "id": "6.mum",
-   "start": 141.2333,
-   "end": 146.1333,
-   "text": "Mum came first. She said she was only there to make sure nobody broke anything."
+   "start": 170.9333,
+   "end": 173.6333,
+   "text": "Mum walked in, pretending to check the locks."
   },
   {
    "id": "6.end",
-   "start": 146.1333,
-   "end": 148.9,
-   "text": "When the song ended, she put it back on."
+   "start": 173.6333,
+   "end": 176.1,
+   "text": "When the disc stopped, she put it back."
   },
   {
    "id": "6.sub",
-   "start": 148.9,
-   "end": 153.7333,
-   "text": "Subscribe, but don't tell Mum where the volume knob is."
+   "start": 176.1,
+   "end": 179.6667,
+   "text": "Dad tapped my wrist, so subscribe for the next track."
   }
  ],
  "words": [
   {
    "w": "In",
    "s": 0.009,
-   "e": 0.136
+   "e": 0.155
   },
   {
    "w": "this",
-   "s": 0.136,
-   "e": 0.318
+   "s": 0.155,
+   "e": 0.3
   },
   {
    "w": "town,",
-   "s": 0.318,
-   "e": 0.728
-  },
-  {
-   "w": "we",
-   "s": 1.119,
-   "e": 1.219
-  },
-  {
-   "w": "couldn't",
-   "s": 1.219,
-   "e": 1.51
-  },
-  {
-   "w": "make",
-   "s": 1.51,
-   "e": 1.683
-  },
-  {
-   "w": "a",
-   "s": 1.683,
-   "e": 1.719
-  },
-  {
-   "w": "sound.",
-   "s": 1.719,
-   "e": 2.237
-  },
-  {
-   "w": "My",
-   "s": 2.61,
-   "e": 2.738
-  },
-  {
-   "w": "dad's",
-   "s": 2.738,
-   "e": 3.029
-  },
-  {
-   "w": "a",
-   "s": 3.029,
-   "e": 3.065
-  },
-  {
-   "w": "Warden.",
-   "s": 3.065,
-   "e": 3.511
-  },
-  {
-   "w": "So",
-   "s": 3.865,
-   "e": 4.084
-  },
-  {
-   "w": "is",
-   "s": 4.084,
-   "e": 4.184
-  },
-  {
-   "w": "my",
-   "s": 4.184,
-   "e": 4.311
-  },
-  {
-   "w": "mum.",
-   "s": 4.311,
-   "e": 4.757
-  },
-  {
-   "w": "So",
-   "s": 5.102,
-   "e": 5.275
-  },
-  {
-   "w": "is",
-   "s": 5.275,
-   "e": 5.402
-  },
-  {
-   "w": "everybody",
-   "s": 5.402,
-   "e": 5.893
-  },
-  {
-   "w": "on",
-   "s": 5.893,
-   "e": 6.003
-  },
-  {
-   "w": "our",
-   "s": 6.003,
-   "e": 6.13
-  },
-  {
-   "w": "street.",
-   "s": 6.13,
-   "e": 6.621
-  },
-  {
-   "w": "One",
-   "s": 6.948,
-   "e": 7.139
-  },
-  {
-   "w": "noise",
-   "s": 7.139,
-   "e": 7.476
-  },
-  {
-   "w": "and",
-   "s": 7.476,
-   "e": 7.612
-  },
-  {
-   "w": "every",
-   "s": 7.612,
-   "e": 7.84
-  },
-  {
-   "w": "head",
-   "s": 7.84,
-   "e": 8.067
-  },
-  {
-   "w": "turns.",
-   "s": 8.067,
-   "e": 8.54
-  },
-  {
-   "w": "They",
-   "s": 8.877,
-   "e": 8.986
-  },
-  {
-   "w": "can't",
-   "s": 8.986,
-   "e": 9.222
-  },
-  {
-   "w": "help",
-   "s": 9.222,
-   "e": 9.44
-  },
-  {
-   "w": "it.",
-   "s": 9.44,
-   "e": 9.54
-  },
-  {
-   "w": "Dad",
-   "s": 9.913,
-   "e": 10.241
-  },
-  {
-   "w": "won't",
-   "s": 10.241,
-   "e": 10.468
-  },
-  {
-   "w": "even",
-   "s": 10.468,
-   "e": 10.668
-  },
-  {
-   "w": "let",
-   "s": 10.668,
-   "e": 10.814
-  },
-  {
-   "w": "my",
-   "s": 10.814,
-   "e": 10.941
-  },
-  {
-   "w": "spoon",
-   "s": 10.941,
-   "e": 11.323
-  },
-  {
-   "w": "hit",
-   "s": 11.323,
-   "e": 11.459
-  },
-  {
-   "w": "the",
-   "s": 11.459,
-   "e": 11.532
-  },
-  {
-   "w": "floor.",
-   "s": 11.532,
-   "e": 12.032
-  },
-  {
-   "w": "I'd",
-   "s": 12.305,
-   "e": 12.496
-  },
-  {
-   "w": "never",
-   "s": 12.496,
-   "e": 12.76
-  },
-  {
-   "w": "made",
-   "s": 12.76,
-   "e": 12.924
-  },
-  {
-   "w": "a",
-   "s": 12.924,
-   "e": 12.96
-  },
-  {
-   "w": "sound",
-   "s": 12.96,
-   "e": 13.324
-  },
-  {
-   "w": "in",
-   "s": 13.324,
-   "e": 13.415
-  },
-  {
-   "w": "my",
-   "s": 13.415,
-   "e": 13.551
-  },
-  {
-   "w": "life.",
-   "s": 13.551,
-   "e": 13.924
-  },
-  {
-   "w": "Dad",
-   "s": 14.343,
-   "e": 14.57
-  },
-  {
-   "w": "always",
-   "s": 14.57,
-   "e": 14.925
-  },
-  {
-   "w": "tapped",
-   "s": 14.925,
-   "e": 15.207
-  },
-  {
-   "w": "my",
-   "s": 15.207,
-   "e": 15.352
-  },
-  {
-   "w": "wrist",
-   "s": 15.352,
-   "e": 15.634
-  },
-  {
-   "w": "before",
-   "s": 15.634,
-   "e": 15.961
-  },
-  {
-   "w": "I",
-   "s": 15.961,
-   "e": 16.016
-  },
-  {
-   "w": "left.",
-   "s": 16.016,
-   "e": 16.416
-  },
-  {
-   "w": "Two",
-   "s": 16.78,
-   "e": 16.953
-  },
-  {
-   "w": "quick",
-   "s": 16.953,
-   "e": 17.207
-  },
-  {
-   "w": "taps.",
-   "s": 17.207,
-   "e": 17.699
-  },
-  {
-   "w": "One",
-   "s": 17.999,
-   "e": 18.199
-  },
-  {
-   "w": "slow",
-   "s": 18.199,
-   "e": 18.49
-  },
-  {
-   "w": "one.",
-   "s": 18.49,
-   "e": 18.763
-  },
-  {
-   "w": "I",
-   "s": 18.948,
-   "e": 19.039
-  },
-  {
-   "w": "delivered",
-   "s": 19.039,
-   "e": 19.439
-  },
-  {
-   "w": "packages.",
-   "s": 19.439,
-   "e": 20.022
-  },
-  {
-   "w": "Dad",
-   "s": 20.413,
-   "e": 20.74
-  },
-  {
-   "w": "made",
-   "s": 20.74,
-   "e": 20.931
-  },
-  {
-   "w": "me",
-   "s": 20.931,
-   "e": 21.049
-  },
-  {
-   "w": "promise",
-   "s": 21.049,
-   "e": 21.441
-  },
-  {
-   "w": "to",
-   "s": 21.441,
-   "e": 21.559
-  },
-  {
-   "w": "turn",
-   "s": 21.559,
-   "e": 21.805
-  },
-  {
-   "w": "around",
-   "s": 21.805,
-   "e": 22.15
-  },
-  {
-   "w": "where",
-   "s": 22.15,
-   "e": 22.268
-  },
-  {
-   "w": "the",
-   "s": 22.268,
-   "e": 22.35
-  },
-  {
-   "w": "wool",
-   "s": 22.35,
-   "e": 22.623
-  },
-  {
-   "w": "road",
-   "s": 22.623,
-   "e": 22.951
-  },
-  {
-   "w": "ended.",
-   "s": 22.951,
-   "e": 23.306
-  },
-  {
-   "w": "Then",
-   "s": 23.669,
-   "e": 23.824
-  },
-  {
-   "w": "one",
-   "s": 23.824,
-   "e": 24.061
-  },
-  {
-   "w": "day,",
-   "s": 24.061,
-   "e": 24.352
-  },
-  {
-   "w": "I",
-   "s": 24.652,
-   "e": 24.761
-  },
-  {
-   "w": "saw",
-   "s": 24.761,
-   "e": 24.961
-  },
-  {
-   "w": "something",
-   "s": 24.961,
-   "e": 25.334
-  },
-  {
-   "w": "green",
-   "s": 25.334,
-   "e": 25.789
-  },
-  {
-   "w": "sticking",
-   "s": 25.789,
-   "e": 26.18
-  },
-  {
-   "w": "out",
-   "s": 26.18,
-   "e": 26.289
-  },
-  {
-   "w": "of",
-   "s": 26.289,
-   "e": 26.371
-  },
-  {
-   "w": "a",
-   "s": 26.371,
-   "e": 26.435
-  },
-  {
-   "w": "chest",
-   "s": 26.435,
-   "e": 26.89
-  },
-  {
-   "w": "across",
-   "s": 27.081,
-   "e": 27.445
-  },
-  {
-   "w": "the",
-   "s": 27.445,
-   "e": 27.563
-  },
-  {
-   "w": "old",
-   "s": 27.563,
-   "e": 27.745
-  },
-  {
-   "w": "bridge.",
-   "s": 27.745,
-   "e": 28.172
-  },
-  {
-   "w": "I",
-   "s": 28.709,
-   "e": 28.836
-  },
-  {
-   "w": "put",
-   "s": 28.836,
-   "e": 29.037
-  },
-  {
-   "w": "my",
-   "s": 29.037,
-   "e": 29.173
-  },
-  {
-   "w": "parcel",
-   "s": 29.173,
-   "e": 29.582
-  },
-  {
-   "w": "down",
-   "s": 29.582,
-   "e": 29.974
-  },
-  {
-   "w": "and",
-   "s": 30.21,
-   "e": 30.356
-  },
-  {
-   "w": "crossed",
-   "s": 30.356,
-   "e": 30.765
-  },
-  {
-   "w": "on",
-   "s": 30.765,
-   "e": 30.865
-  },
-  {
-   "w": "the",
-   "s": 30.865,
-   "e": 30.938
-  },
-  {
-   "w": "bits",
-   "s": 30.938,
-   "e": 31.22
-  },
-  {
-   "w": "of",
-   "s": 31.22,
-   "e": 31.356
-  },
-  {
-   "w": "wool",
-   "s": 31.356,
-   "e": 31.638
-  },
-  {
-   "w": "that",
-   "s": 31.638,
-   "e": 31.747
-  },
-  {
-   "w": "were",
-   "s": 31.747,
-   "e": 31.875
-  },
-  {
-   "w": "still",
-   "s": 31.875,
-   "e": 32.184
-  },
-  {
-   "w": "there.",
-   "s": 32.184,
-   "e": 32.53
-  },
-  {
-   "w": "Inside",
-   "s": 32.894,
-   "e": 33.412
-  },
-  {
-   "w": "was",
-   "s": 33.412,
-   "e": 33.585
-  },
-  {
-   "w": "a",
-   "s": 33.585,
-   "e": 33.631
-  },
-  {
-   "w": "black",
-   "s": 33.631,
-   "e": 34.004
-  },
-  {
-   "w": "disc.",
-   "s": 34.004,
-   "e": 34.44
-  },
-  {
-   "w": "Under",
-   "s": 34.895,
-   "e": 35.168
-  },
-  {
-   "w": "it",
-   "s": 35.168,
-   "e": 35.268
-  },
-  {
-   "w": "was",
-   "s": 35.268,
-   "e": 35.495
-  },
-  {
-   "w": "a",
-   "s": 35.495,
-   "e": 35.541
-  },
-  {
-   "w": "block",
-   "s": 35.541,
-   "e": 35.923
-  },
-  {
-   "w": "with",
-   "s": 35.923,
-   "e": 36.059
-  },
-  {
-   "w": "a",
-   "s": 36.059,
-   "e": 36.087
-  },
-  {
-   "w": "slot",
-   "s": 36.087,
-   "e": 36.478
-  },
-  {
-   "w": "exactly",
-   "s": 36.478,
-   "e": 37.069
-  },
-  {
-   "w": "the",
-   "s": 37.069,
-   "e": 37.142
-  },
-  {
-   "w": "right",
-   "s": 37.142,
-   "e": 37.369
-  },
-  {
-   "w": "size.",
-   "s": 37.369,
-   "e": 37.833
-  },
-  {
-   "w": "I",
-   "s": 38.224,
-   "e": 38.334
-  },
-  {
-   "w": "set",
-   "s": 38.334,
-   "e": 38.552
-  },
-  {
-   "w": "the",
-   "s": 38.552,
-   "e": 38.643
-  },
-  {
-   "w": "block",
-   "s": 38.643,
-   "e": 38.898
-  },
-  {
-   "w": "down",
-   "s": 38.898,
-   "e": 39.161
-  },
-  {
-   "w": "on",
-   "s": 39.161,
-   "e": 39.28
-  },
-  {
-   "w": "some",
-   "s": 39.28,
-   "e": 39.48
-  },
-  {
-   "w": "wool.",
-   "s": 39.48,
-   "e": 39.826
-  },
-  {
-   "w": "Then",
-   "s": 40.208,
-   "e": 40.508
-  },
-  {
-   "w": "I",
-   "s": 40.508,
-   "e": 40.635
-  },
-  {
-   "w": "slid",
-   "s": 40.635,
-   "e": 40.999
-  },
-  {
-   "w": "the",
-   "s": 40.999,
-   "e": 41.072
-  },
-  {
-   "w": "disc",
-   "s": 41.072,
-   "e": 41.354
-  },
-  {
-   "w": "in.",
-   "s": 41.354,
-   "e": 41.572
-  },
-  {
-   "w": "It",
-   "s": 44.23,
-   "e": 44.321
-  },
-  {
-   "w": "was",
-   "s": 44.321,
-   "e": 44.476
-  },
-  {
-   "w": "amazing.",
-   "s": 44.476,
-   "e": 45.004
-  },
-  {
-   "w": "I",
-   "s": 45.367,
-   "e": 45.449
-  },
-  {
-   "w": "stood",
-   "s": 45.449,
-   "e": 45.749
-  },
-  {
-   "w": "there",
-   "s": 45.749,
-   "e": 45.895
-  },
-  {
-   "w": "waiting",
-   "s": 45.895,
-   "e": 46.277
-  },
-  {
-   "w": "for",
-   "s": 46.277,
-   "e": 46.477
-  },
-  {
-   "w": "it",
-   "s": 46.477,
-   "e": 46.541
-  },
-  {
-   "w": "to",
-   "s": 46.541,
-   "e": 46.632
-  },
-  {
-   "w": "stop.",
-   "s": 46.632,
-   "e": 47.05
-  },
-  {
-   "w": "Then",
-   "s": 47.369,
-   "e": 47.532
-  },
-  {
-   "w": "I",
-   "s": 47.532,
-   "e": 47.605
-  },
-  {
-   "w": "stood",
-   "s": 47.605,
-   "e": 47.887
-  },
-  {
-   "w": "there",
-   "s": 47.887,
-   "e": 48.042
-  },
-  {
-   "w": "hoping",
-   "s": 48.042,
-   "e": 48.405
-  },
-  {
-   "w": "it",
-   "s": 48.405,
-   "e": 48.515
-  },
-  {
-   "w": "wouldn't.",
-   "s": 48.515,
-   "e": 48.897
-  },
-  {
-   "w": "And",
-   "s": 49.233,
-   "e": 49.397
-  },
-  {
-   "w": "there",
-   "s": 49.397,
-   "e": 49.588
-  },
-  {
-   "w": "it",
-   "s": 49.588,
-   "e": 49.652
-  },
-  {
-   "w": "was.",
-   "s": 49.652,
-   "e": 50.088
-  },
-  {
-   "w": "Two",
-   "s": 50.425,
-   "e": 50.643
-  },
-  {
-   "w": "quick",
-   "s": 50.643,
-   "e": 50.898
-  },
-  {
-   "w": "notes.",
-   "s": 50.898,
-   "e": 51.289
-  },
-  {
-   "w": "One",
-   "s": 51.662,
-   "e": 51.853
-  },
-  {
-   "w": "slow",
-   "s": 51.853,
-   "e": 52.144
-  },
-  {
-   "w": "one.",
-   "s": 52.144,
-   "e": 52.453
-  },
-  {
-   "w": "Just",
-   "s": 52.717,
-   "e": 52.963
-  },
-  {
-   "w": "like",
-   "s": 52.963,
-   "e": 53.181
-  },
-  {
-   "w": "Dad's",
-   "s": 53.181,
-   "e": 53.499
-  },
-  {
-   "w": "hand",
-   "s": 53.499,
-   "e": 53.763
-  },
-  {
-   "w": "on",
-   "s": 53.763,
-   "e": 53.863
-  },
-  {
-   "w": "my",
-   "s": 53.863,
-   "e": 54.0
-  },
-  {
-   "w": "wrist.",
-   "s": 54.0,
-   "e": 54.436
-  },
-  {
-   "w": "I",
-   "s": 54.773,
-   "e": 54.937
-  },
-  {
-   "w": "wanted",
-   "s": 54.937,
-   "e": 55.328
-  },
-  {
-   "w": "Dad",
-   "s": 55.328,
-   "e": 55.61
-  },
-  {
-   "w": "to",
-   "s": 55.61,
-   "e": 55.71
-  },
-  {
-   "w": "hear",
-   "s": 55.71,
-   "e": 56.001
-  },
-  {
-   "w": "it.",
-   "s": 56.001,
-   "e": 56.174
-  },
-  {
-   "w": "Just",
-   "s": 56.574,
-   "e": 56.829
-  },
-  {
-   "w": "him.",
-   "s": 56.829,
-   "e": 57.174
-  },
-  {
-   "w": "I",
-   "s": 57.502,
-   "e": 57.584
-  },
-  {
-   "w": "reached",
-   "s": 57.584,
-   "e": 57.884
-  },
-  {
-   "w": "for",
-   "s": 57.884,
-   "e": 57.975
-  },
-  {
-   "w": "the",
-   "s": 57.975,
-   "e": 58.075
-  },
-  {
-   "w": "disc,",
-   "s": 58.075,
-   "e": 58.493
-  },
-  {
-   "w": "and",
-   "s": 58.893,
-   "e": 59.039
-  },
-  {
-   "w": "my",
-   "s": 59.039,
-   "e": 59.166
-  },
-  {
-   "w": "heel",
-   "s": 59.166,
-   "e": 59.457
-  },
-  {
-   "w": "came",
-   "s": 59.457,
-   "e": 59.748
-  },
-  {
-   "w": "down",
-   "s": 59.748,
-   "e": 60.049
-  },
-  {
-   "w": "on",
-   "s": 60.049,
-   "e": 60.221
-  },
-  {
-   "w": "bare",
-   "s": 60.221,
-   "e": 60.431
-  },
-  {
-   "w": "stone.",
-   "s": 60.431,
-   "e": 60.904
-  },
-  {
-   "w": "The",
-   "s": 61.331,
-   "e": 61.413
-  },
-  {
-   "w": "sculk",
-   "s": 61.413,
-   "e": 61.877
-  },
-  {
-   "w": "flashed",
-   "s": 61.877,
-   "e": 62.332
-  },
-  {
-   "w": "all",
-   "s": 62.332,
-   "e": 62.677
-  },
-  {
-   "w": "the",
-   "s": 62.677,
-   "e": 62.741
-  },
-  {
-   "w": "way",
-   "s": 62.741,
-   "e": 62.95
-  },
-  {
-   "w": "across",
-   "s": 62.95,
-   "e": 63.314
-  },
-  {
-   "w": "the",
-   "s": 63.314,
-   "e": 63.387
-  },
-  {
-   "w": "bridge.",
-   "s": 63.387,
-   "e": 63.86
-  },
-  {
-   "w": "Something",
-   "s": 64.26,
-   "e": 64.697
-  },
-  {
-   "w": "on",
-   "s": 64.697,
-   "e": 64.897
-  },
-  {
-   "w": "the",
-   "s": 64.897,
-   "e": 64.997
-  },
-  {
-   "w": "other",
-   "s": 64.997,
-   "e": 65.224
-  },
-  {
-   "w": "side",
-   "s": 65.224,
-   "e": 65.606
-  },
-  {
-   "w": "turned",
-   "s": 65.606,
-   "e": 65.852
-  },
-  {
-   "w": "around.",
-   "s": 65.852,
-   "e": 66.361
-  },
-  {
-   "w": "I",
-   "s": 66.529,
-   "e": 66.601
-  },
-  {
-   "w": "pulled",
-   "s": 66.601,
-   "e": 66.883
-  },
-  {
-   "w": "out",
-   "s": 66.883,
-   "e": 67.002
-  },
-  {
-   "w": "the",
-   "s": 67.002,
-   "e": 67.093
-  },
-  {
-   "w": "disc.",
-   "s": 67.093,
-   "e": 67.547
-  },
-  {
-   "w": "My",
-   "s": 67.884,
-   "e": 68.038
-  },
-  {
-   "w": "dad",
-   "s": 68.038,
-   "e": 68.284
-  },
-  {
-   "w": "was",
-   "s": 68.284,
-   "e": 68.375
-  },
-  {
-   "w": "still",
-   "s": 68.375,
-   "e": 68.611
-  },
-  {
-   "w": "coming.",
-   "s": 68.611,
-   "e": 68.975
-  },
-  {
-   "w": "He",
-   "s": 69.421,
-   "e": 69.539
-  },
-  {
-   "w": "had",
-   "s": 69.539,
-   "e": 69.657
-  },
-  {
-   "w": "heard",
-   "s": 69.657,
-   "e": 69.93
-  },
-  {
-   "w": "where",
-   "s": 69.93,
-   "e": 70.085
-  },
-  {
-   "w": "I'd",
-   "s": 70.085,
-   "e": 70.212
-  },
-  {
-   "w": "been",
-   "s": 70.212,
-   "e": 70.358
-  },
-  {
-   "w": "standing.",
-   "s": 70.358,
-   "e": 70.885
-  },
-  {
-   "w": "He",
-   "s": 71.258,
-   "e": 71.395
-  },
-  {
-   "w": "hadn't",
-   "s": 71.395,
-   "e": 71.658
-  },
-  {
-   "w": "heard",
-   "s": 71.658,
-   "e": 71.849
-  },
-  {
-   "w": "me",
-   "s": 71.849,
-   "e": 71.958
-  },
-  {
-   "w": "back",
-   "s": 71.958,
-   "e": 72.195
-  },
-  {
-   "w": "away.",
-   "s": 72.195,
-   "e": 72.559
-  },
-  {
-   "w": "Dad",
-   "s": 72.922,
-   "e": 73.168
-  },
-  {
-   "w": "couldn't",
-   "s": 73.168,
-   "e": 73.395
-  },
-  {
-   "w": "see",
-   "s": 73.395,
-   "e": 73.614
-  },
-  {
-   "w": "the",
-   "s": 73.614,
-   "e": 73.696
-  },
-  {
-   "w": "hole",
-   "s": 73.696,
-   "e": 73.914
-  },
-  {
-   "w": "between",
-   "s": 73.914,
-   "e": 74.259
-  },
-  {
-   "w": "us.",
-   "s": 74.259,
-   "e": 74.523
-  },
-  {
-   "w": "The",
-   "s": 74.751,
-   "e": 74.951
-  },
-  {
-   "w": "stone",
-   "s": 74.951,
-   "e": 75.378
-  },
-  {
-   "w": "under",
-   "s": 75.378,
-   "e": 75.578
-  },
-  {
-   "w": "his",
-   "s": 75.578,
-   "e": 75.76
-  },
-  {
-   "w": "next",
-   "s": 75.76,
-   "e": 76.015
-  },
-  {
-   "w": "foot",
-   "s": 76.015,
-   "e": 76.251
-  },
-  {
-   "w": "was",
-   "s": 76.251,
-   "e": 76.433
-  },
-  {
-   "w": "already",
-   "s": 76.433,
-   "e": 76.797
-  },
-  {
-   "w": "moving.",
-   "s": 76.797,
-   "e": 77.197
-  },
-  {
-   "w": "I",
-   "s": 77.625,
-   "e": 77.734
-  },
-  {
-   "w": "waved",
-   "s": 77.734,
-   "e": 78.189
-  },
-  {
-   "w": "both",
-   "s": 78.189,
-   "e": 78.552
-  },
-  {
-   "w": "arms.",
-   "s": 78.552,
-   "e": 79.025
-  },
-  {
-   "w": "Then",
-   "s": 79.362,
-   "e": 79.525
-  },
-  {
-   "w": "I",
-   "s": 79.525,
-   "e": 79.589
-  },
-  {
-   "w": "remembered",
-   "s": 79.589,
-   "e": 80.062
-  },
-  {
-   "w": "who",
-   "s": 80.062,
-   "e": 80.208
-  },
-  {
-   "w": "I",
-   "s": 80.208,
-   "e": 80.271
-  },
-  {
-   "w": "was",
-   "s": 80.271,
-   "e": 80.462
-  },
-  {
-   "w": "waving",
-   "s": 80.462,
-   "e": 80.817
-  },
-  {
-   "w": "at.",
-   "s": 80.817,
-   "e": 81.063
-  },
-  {
-   "w": "There",
-   "s": 81.463,
-   "e": 81.581
-  },
-  {
-   "w": "was",
-   "s": 81.581,
-   "e": 81.745
-  },
-  {
-   "w": "a",
-   "s": 81.745,
-   "e": 81.772
-  },
-  {
-   "w": "stone",
-   "s": 81.772,
-   "e": 82.19
-  },
-  {
-   "w": "step",
-   "s": 82.19,
-   "e": 82.536
-  },
-  {
-   "w": "on",
-   "s": 82.536,
-   "e": 82.663
-  },
-  {
-   "w": "his",
-   "s": 82.663,
-   "e": 82.827
-  },
-  {
-   "w": "side",
-   "s": 82.827,
-   "e": 83.091
-  },
-  {
-   "w": "of",
-   "s": 83.091,
-   "e": 83.182
-  },
-  {
-   "w": "the",
-   "s": 83.182,
-   "e": 83.254
-  },
-  {
-   "w": "gap,",
-   "s": 83.254,
-   "e": 83.691
-  },
-  {
-   "w": "under",
-   "s": 84.037,
-   "e": 84.237
-  },
-  {
-   "w": "the",
-   "s": 84.237,
-   "e": 84.319
-  },
-  {
-   "w": "bridge.",
-   "s": 84.319,
-   "e": 84.791
-  },
-  {
-   "w": "If",
-   "s": 85.164,
-   "e": 85.319
-  },
-  {
-   "w": "I",
-   "s": 85.319,
-   "e": 85.401
-  },
-  {
-   "w": "could",
-   "s": 85.401,
-   "e": 85.546
-  },
-  {
-   "w": "land",
-   "s": 85.546,
-   "e": 85.847
-  },
-  {
-   "w": "on",
-   "s": 85.847,
-   "e": 85.983
-  },
-  {
-   "w": "it,",
-   "s": 85.983,
-   "e": 86.138
-  },
-  {
-   "w": "I",
-   "s": 86.538,
-   "e": 86.62
-  },
-  {
-   "w": "could",
-   "s": 86.62,
-   "e": 86.756
-  },
-  {
-   "w": "get",
-   "s": 86.756,
-   "e": 86.883
-  },
-  {
-   "w": "him",
-   "s": 86.883,
-   "e": 86.974
-  },
-  {
-   "w": "to",
-   "s": 86.974,
-   "e": 87.065
-  },
-  {
-   "w": "turn.",
-   "s": 87.065,
-   "e": 87.52
-  },
-  {
-   "w": "I",
-   "s": 87.866,
-   "e": 87.938
-  },
-  {
-   "w": "couldn't",
-   "s": 87.938,
-   "e": 88.202
-  },
-  {
-   "w": "make",
-   "s": 88.202,
-   "e": 88.448
-  },
-  {
-   "w": "that",
-   "s": 88.448,
-   "e": 88.666
-  },
-  {
-   "w": "jump",
-   "s": 88.666,
-   "e": 88.966
-  },
-  {
-   "w": "holding",
-   "s": 88.966,
-   "e": 89.284
-  },
-  {
-   "w": "the",
-   "s": 89.284,
-   "e": 89.348
-  },
-  {
-   "w": "jukebox.",
-   "s": 89.348,
-   "e": 90.039
-  },
-  {
-   "w": "So",
-   "s": 90.385,
-   "e": 90.549
-  },
-  {
-   "w": "I",
-   "s": 90.549,
-   "e": 90.576
-  },
-  {
-   "w": "left",
-   "s": 90.576,
-   "e": 90.867
-  },
-  {
-   "w": "it.",
-   "s": 90.867,
-   "e": 90.994
-  },
-  {
-   "w": "I",
-   "s": 91.34,
-   "e": 91.485
-  },
-  {
-   "w": "almost",
-   "s": 91.485,
-   "e": 91.822
-  },
-  {
-   "w": "left",
-   "s": 91.822,
-   "e": 92.04
-  },
-  {
-   "w": "the",
-   "s": 92.04,
-   "e": 92.122
-  },
-  {
-   "w": "disc,",
-   "s": 92.122,
-   "e": 92.531
-  },
-  {
-   "w": "too.",
-   "s": 92.531,
-   "e": 92.904
-  },
-  {
-   "w": "I",
-   "s": 93.108,
-   "e": 93.217
-  },
-  {
-   "w": "jumped.",
-   "s": 93.217,
-   "e": 93.708
-  },
-  {
-   "w": "My",
-   "s": 94.036,
-   "e": 94.145
-  },
-  {
-   "w": "fingers",
-   "s": 94.145,
-   "e": 94.572
-  },
-  {
-   "w": "caught",
-   "s": 94.572,
-   "e": 94.827
-  },
-  {
-   "w": "the",
-   "s": 94.827,
-   "e": 94.909
-  },
-  {
-   "w": "step.",
-   "s": 94.909,
-   "e": 95.354
-  },
-  {
-   "w": "My",
-   "s": 95.636,
-   "e": 95.764
-  },
-  {
-   "w": "feet",
-   "s": 95.764,
-   "e": 96.082
-  },
-  {
-   "w": "didn't.",
-   "s": 96.082,
-   "e": 96.473
-  },
-  {
-   "w": "I",
-   "s": 96.773,
-   "e": 96.846
-  },
-  {
-   "w": "got",
-   "s": 96.846,
-   "e": 97.028
-  },
-  {
-   "w": "one",
-   "s": 97.028,
-   "e": 97.237
-  },
-  {
-   "w": "knee",
-   "s": 97.237,
-   "e": 97.455
-  },
-  {
-   "w": "up.",
-   "s": 97.455,
-   "e": 97.756
-  },
-  {
-   "w": "Dad",
-   "s": 98.074,
-   "e": 98.374
-  },
-  {
-   "w": "took",
-   "s": 98.374,
-   "e": 98.529
-  },
-  {
-   "w": "another",
-   "s": 98.529,
-   "e": 98.774
-  },
-  {
-   "w": "step.",
-   "s": 98.774,
-   "e": 99.193
-  },
-  {
-   "w": "A",
-   "s": 99.511,
-   "e": 99.566
-  },
-  {
-   "w": "piece",
-   "s": 99.566,
-   "e": 99.902
-  },
-  {
-   "w": "of",
-   "s": 99.902,
-   "e": 99.984
-  },
-  {
-   "w": "the",
-   "s": 99.984,
-   "e": 100.066
-  },
-  {
-   "w": "bridge",
-   "s": 100.066,
-   "e": 100.375
-  },
-  {
-   "w": "fell",
-   "s": 100.375,
-   "e": 100.63
-  },
-  {
-   "w": "past",
-   "s": 100.63,
-   "e": 100.93
-  },
-  {
-   "w": "my",
-   "s": 100.93,
-   "e": 101.057
-  },
-  {
-   "w": "shoe.",
-   "s": 101.057,
-   "e": 101.448
-  },
-  {
-   "w": "I'd",
-   "s": 101.757,
-   "e": 101.894
-  },
-  {
-   "w": "spent",
-   "s": 101.894,
-   "e": 102.176
-  },
-  {
-   "w": "my",
-   "s": 102.176,
-   "e": 102.285
-  },
-  {
-   "w": "whole",
-   "s": 102.285,
-   "e": 102.549
-  },
-  {
-   "w": "life",
-   "s": 102.549,
-   "e": 102.812
-  },
-  {
-   "w": "trying",
-   "s": 102.812,
-   "e": 103.113
-  },
-  {
-   "w": "not",
-   "s": 103.113,
-   "e": 103.276
-  },
-  {
-   "w": "to",
-   "s": 103.276,
-   "e": 103.367
-  },
-  {
-   "w": "make",
-   "s": 103.367,
-   "e": 103.54
-  },
-  {
-   "w": "a",
-   "s": 103.54,
-   "e": 103.586
-  },
-  {
-   "w": "sound.",
-   "s": 103.586,
-   "e": 104.049
-  },
-  {
-   "w": "Now",
-   "s": 104.404,
-   "e": 104.768
-  },
-  {
-   "w": "I",
-   "s": 104.768,
-   "e": 104.877
-  },
-  {
-   "w": "needed",
-   "s": 104.877,
-   "e": 105.223
-  },
-  {
-   "w": "him",
-   "s": 105.223,
-   "e": 105.386
-  },
-  {
-   "w": "to",
-   "s": 105.386,
-   "e": 105.486
-  },
-  {
-   "w": "hear",
-   "s": 105.486,
-   "e": 105.823
-  },
-  {
-   "w": "exactly",
-   "s": 105.823,
-   "e": 106.441
-  },
-  {
-   "w": "where",
-   "s": 106.441,
-   "e": 106.651
-  },
-  {
-   "w": "I",
-   "s": 106.651,
-   "e": 106.723
-  },
-  {
-   "w": "was.",
-   "s": 106.723,
-   "e": 107.178
-  },
-  {
-   "w": "I",
-   "s": 107.497,
-   "e": 107.597
-  },
-  {
-   "w": "knocked",
-   "s": 107.597,
-   "e": 107.933
-  },
-  {
-   "w": "on",
-   "s": 107.933,
-   "e": 108.024
-  },
-  {
-   "w": "the",
-   "s": 108.024,
-   "e": 108.088
-  },
-  {
-   "w": "step.",
-   "s": 108.088,
-   "e": 108.461
-  },
-  {
-   "w": "Two",
-   "s": 108.843,
-   "e": 109.07
-  },
-  {
-   "w": "quick",
-   "s": 109.07,
-   "e": 109.388
-  },
-  {
-   "w": "knocks.",
-   "s": 109.388,
-   "e": 109.807
-  },
-  {
-   "w": "One",
-   "s": 110.052,
-   "e": 110.298
-  },
-  {
-   "w": "slow",
-   "s": 110.298,
-   "e": 110.598
-  },
-  {
-   "w": "one.",
-   "s": 110.598,
-   "e": 110.971
-  },
-  {
-   "w": "Dad",
-   "s": 111.335,
-   "e": 111.617
-  },
-  {
-   "w": "turned.",
-   "s": 111.617,
-   "e": 112.081
-  },
-  {
-   "w": "The",
-   "s": 112.481,
-   "e": 112.553
-  },
-  {
-   "w": "block",
-   "s": 112.553,
-   "e": 112.89
-  },
-  {
-   "w": "he'd",
-   "s": 112.89,
-   "e": 113.035
-  },
-  {
-   "w": "been",
-   "s": 113.035,
-   "e": 113.19
-  },
-  {
-   "w": "about",
-   "s": 113.19,
-   "e": 113.454
-  },
-  {
-   "w": "to",
-   "s": 113.454,
-   "e": 113.536
-  },
-  {
-   "w": "stand",
-   "s": 113.536,
-   "e": 113.872
-  },
-  {
-   "w": "on",
-   "s": 113.872,
-   "e": 114.045
-  },
-  {
-   "w": "went",
-   "s": 114.045,
-   "e": 114.2
-  },
-  {
-   "w": "straight",
-   "s": 114.2,
-   "e": 114.518
-  },
-  {
-   "w": "down.",
-   "s": 114.518,
-   "e": 114.882
-  },
-  {
-   "w": "His",
-   "s": 115.309,
-   "e": 115.473
-  },
-  {
-   "w": "hand",
-   "s": 115.473,
-   "e": 115.728
-  },
-  {
-   "w": "came",
-   "s": 115.728,
-   "e": 115.973
-  },
-  {
-   "w": "over",
-   "s": 115.973,
-   "e": 116.119
-  },
-  {
-   "w": "the",
-   "s": 116.119,
-   "e": 116.282
-  },
-  {
-   "w": "edge.",
-   "s": 116.282,
-   "e": 116.592
-  },
-  {
-   "w": "I",
-   "s": 116.983,
-   "e": 117.083
-  },
-  {
-   "w": "thought",
-   "s": 117.083,
-   "e": 117.301
-  },
-  {
-   "w": "he",
-   "s": 117.301,
-   "e": 117.356
-  },
-  {
-   "w": "was",
-   "s": 117.356,
-   "e": 117.483
-  },
-  {
-   "w": "going",
-   "s": 117.483,
-   "e": 117.674
-  },
-  {
-   "w": "to",
-   "s": 117.674,
-   "e": 117.729
-  },
-  {
-   "w": "grab",
-   "s": 117.729,
-   "e": 117.992
-  },
-  {
-   "w": "my",
-   "s": 117.992,
-   "e": 118.12
-  },
-  {
-   "w": "wrist.",
-   "s": 118.12,
-   "e": 118.565
-  },
-  {
-   "w": "He",
-   "s": 118.802,
-   "e": 118.92
-  },
-  {
-   "w": "got",
-   "s": 118.92,
-   "e": 119.102
-  },
-  {
-   "w": "my",
-   "s": 119.102,
-   "e": 119.248
-  },
-  {
-   "w": "whole",
-   "s": 119.248,
-   "e": 119.529
-  },
-  {
-   "w": "arm.",
-   "s": 119.529,
-   "e": 119.866
-  },
-  {
-   "w": "When",
-   "s": 120.079,
-   "e": 120.197
-  },
-  {
-   "w": "he",
-   "s": 120.197,
-   "e": 120.27
-  },
-  {
-   "w": "put",
-   "s": 120.27,
-   "e": 120.442
-  },
-  {
-   "w": "me",
-   "s": 120.442,
-   "e": 120.551
-  },
-  {
-   "w": "down,",
-   "s": 120.551,
-   "e": 120.879
-  },
-  {
-   "w": "he",
-   "s": 121.061,
-   "e": 121.17
-  },
-  {
-   "w": "tapped",
-   "s": 121.17,
-   "e": 121.451
-  },
-  {
-   "w": "my",
-   "s": 121.451,
-   "e": 121.579
-  },
-  {
-   "w": "wrist.",
-   "s": 121.579,
-   "e": 122.033
-  },
-  {
-   "w": "Same",
-   "s": 122.46,
-   "e": 122.751
-  },
-  {
-   "w": "as",
-   "s": 122.751,
-   "e": 122.879
-  },
-  {
-   "w": "always.",
-   "s": 122.879,
-   "e": 123.397
-  },
-  {
-   "w": "Only",
-   "s": 123.769,
-   "e": 124.06
-  },
-  {
-   "w": "this",
-   "s": 124.06,
-   "e": 124.26
-  },
-  {
-   "w": "time,",
-   "s": 124.26,
-   "e": 124.615
-  },
-  {
-   "w": "I",
-   "s": 124.988,
-   "e": 125.097
-  },
-  {
-   "w": "tapped",
-   "s": 125.097,
-   "e": 125.451
-  },
-  {
-   "w": "back.",
-   "s": 125.451,
-   "e": 125.833
-  },
-  {
-   "w": "We",
-   "s": 126.206,
-   "e": 126.315
-  },
-  {
-   "w": "went",
-   "s": 126.315,
-   "e": 126.542
-  },
-  {
-   "w": "back",
-   "s": 126.542,
-   "e": 126.751
-  },
-  {
-   "w": "for",
-   "s": 126.751,
-   "e": 126.842
-  },
-  {
-   "w": "the",
-   "s": 126.842,
-   "e": 126.933
-  },
-  {
-   "w": "jukebox",
-   "s": 126.933,
-   "e": 127.451
-  },
-  {
-   "w": "together,",
-   "s": 127.451,
-   "e": 127.933
-  },
-  {
-   "w": "the",
-   "s": 128.333,
-   "e": 128.415
-  },
-  {
-   "w": "long",
-   "s": 128.415,
-   "e": 128.796
-  },
-  {
-   "w": "way",
-   "s": 128.796,
-   "e": 128.987
-  },
-  {
-   "w": "round.",
-   "s": 128.987,
-   "e": 129.387
-  },
-  {
-   "w": "Dad",
-   "s": 129.806,
-   "e": 130.105
-  },
-  {
-   "w": "carried",
-   "s": 130.105,
-   "e": 130.424
-  },
-  {
-   "w": "it.",
-   "s": 130.424,
-   "e": 130.551
-  },
-  {
-   "w": "I",
-   "s": 130.96,
-   "e": 131.06
-  },
-  {
-   "w": "carried",
-   "s": 131.06,
-   "e": 131.487
-  },
-  {
-   "w": "every",
-   "s": 131.487,
-   "e": 131.714
-  },
-  {
-   "w": "bit",
-   "s": 131.714,
-   "e": 131.887
-  },
-  {
-   "w": "of",
-   "s": 131.887,
-   "e": 132.024
-  },
-  {
-   "w": "wool",
-   "s": 132.024,
-   "e": 132.287
-  },
-  {
-   "w": "I",
-   "s": 132.287,
-   "e": 132.333
-  },
-  {
-   "w": "could",
-   "s": 132.333,
-   "e": 132.478
-  },
-  {
-   "w": "find.",
-   "s": 132.478,
-   "e": 132.933
-  },
-  {
-   "w": "We",
-   "s": 133.205,
-   "e": 133.324
-  },
-  {
-   "w": "made",
-   "s": 133.324,
-   "e": 133.514
-  },
-  {
-   "w": "a",
-   "s": 133.514,
-   "e": 133.551
-  },
-  {
-   "w": "little",
-   "s": 133.551,
-   "e": 133.823
-  },
-  {
-   "w": "room",
-   "s": 133.823,
-   "e": 134.151
-  },
-  {
-   "w": "at",
-   "s": 134.151,
-   "e": 134.233
-  },
-  {
-   "w": "the",
-   "s": 134.233,
-   "e": 134.36
-  },
-  {
-   "w": "end",
-   "s": 134.36,
-   "e": 134.478
-  },
-  {
-   "w": "of",
-   "s": 134.478,
-   "e": 134.551
-  },
-  {
-   "w": "my",
-   "s": 134.551,
-   "e": 134.696
-  },
-  {
-   "w": "route.",
-   "s": 134.696,
-   "e": 135.051
-  },
-  {
-   "w": "Wool",
-   "s": 135.451,
-   "e": 135.742
-  },
-  {
-   "w": "on",
-   "s": 135.742,
-   "e": 135.842
-  },
-  {
-   "w": "the",
-   "s": 135.842,
-   "e": 135.905
-  },
-  {
-   "w": "walls.",
-   "s": 135.905,
-   "e": 136.423
-  },
-  {
-   "w": "Wool",
-   "s": 136.796,
-   "e": 137.105
-  },
-  {
-   "w": "under",
-   "s": 137.105,
-   "e": 137.305
-  },
-  {
-   "w": "every",
-   "s": 137.305,
-   "e": 137.587
-  },
-  {
-   "w": "chair.",
-   "s": 137.587,
-   "e": 138.078
-  },
-  {
-   "w": "That",
-   "s": 138.414,
-   "e": 138.569
-  },
-  {
-   "w": "was",
-   "s": 138.569,
-   "e": 138.705
-  },
-  {
-   "w": "the",
-   "s": 138.705,
-   "e": 138.769
-  },
-  {
-   "w": "one",
-   "s": 138.769,
-   "e": 139.078
-  },
-  {
-   "w": "place",
-   "s": 139.078,
-   "e": 139.414
-  },
-  {
-   "w": "where",
-   "s": 139.414,
-   "e": 139.523
-  },
-  {
-   "w": "you",
-   "s": 139.523,
-   "e": 139.66
-  },
-  {
-   "w": "didn't",
-   "s": 139.66,
-   "e": 139.923
-  },
-  {
-   "w": "have",
-   "s": 139.923,
-   "e": 140.096
-  },
-  {
-   "w": "to",
-   "s": 140.096,
-   "e": 140.196
-  },
-  {
-   "w": "hold",
-   "s": 140.196,
-   "e": 140.441
-  },
-  {
-   "w": "still.",
-   "s": 140.441,
-   "e": 140.887
-  },
-  {
-   "w": "Mum",
-   "s": 141.296,
-   "e": 141.523
-  },
-  {
-   "w": "came",
-   "s": 141.523,
-   "e": 141.75
-  },
-  {
-   "w": "first.",
-   "s": 141.75,
-   "e": 142.205
-  },
-  {
-   "w": "She",
-   "s": 142.505,
-   "e": 142.668
-  },
-  {
-   "w": "said",
-   "s": 142.668,
-   "e": 142.878
-  },
-  {
-   "w": "she",
-   "s": 142.878,
-   "e": 143.032
-  },
-  {
-   "w": "was",
-   "s": 143.032,
-   "e": 143.223
-  },
-  {
-   "w": "only",
-   "s": 143.223,
-   "e": 143.541
-  },
-  {
-   "w": "there",
-   "s": 143.541,
-   "e": 143.768
-  },
-  {
-   "w": "to",
-   "s": 143.768,
-   "e": 143.877
-  },
-  {
-   "w": "make",
-   "s": 143.877,
-   "e": 144.068
-  },
-  {
-   "w": "sure",
-   "s": 144.068,
-   "e": 144.459
+   "s": 0.3,
+   "e": 0.618
   },
   {
    "w": "nobody",
-   "s": 144.596,
-   "e": 145.087
+   "s": 0.736,
+   "e": 1.073
   },
   {
-   "w": "broke",
-   "s": 145.087,
-   "e": 145.45
+   "w": "could",
+   "s": 1.073,
+   "e": 1.227
   },
   {
-   "w": "anything.",
-   "s": 145.45,
-   "e": 145.968
+   "w": "make",
+   "s": 1.227,
+   "e": 1.418
   },
   {
-   "w": "When",
-   "s": 146.177,
-   "e": 146.305
+   "w": "a",
+   "s": 1.418,
+   "e": 1.455
   },
   {
-   "w": "the",
-   "s": 146.305,
-   "e": 146.368
+   "w": "sound.",
+   "s": 1.455,
+   "e": 1.855
   },
   {
-   "w": "song",
-   "s": 146.368,
-   "e": 146.705
+   "w": "My",
+   "s": 2.646,
+   "e": 2.791
   },
   {
-   "w": "ended,",
-   "s": 146.705,
-   "e": 147.096
+   "w": "dad",
+   "s": 2.791,
+   "e": 3.055
   },
   {
-   "w": "she",
-   "s": 147.495,
-   "e": 147.668
+   "w": "was",
+   "s": 3.055,
+   "e": 3.246
   },
   {
-   "w": "put",
-   "s": 147.668,
-   "e": 147.85
+   "w": "a",
+   "s": 3.246,
+   "e": 3.282
+  },
+  {
+   "w": "Warden.",
+   "s": 3.282,
+   "e": 3.71
+  },
+  {
+   "w": "So",
+   "s": 4.474,
+   "e": 4.692
+  },
+  {
+   "w": "was",
+   "s": 4.692,
+   "e": 4.864
+  },
+  {
+   "w": "Mum.",
+   "s": 4.864,
+   "e": 5.21
+  },
+  {
+   "w": "Every",
+   "s": 5.965,
+   "e": 6.201
+  },
+  {
+   "w": "neighbour",
+   "s": 6.201,
+   "e": 6.501
+  },
+  {
+   "w": "on",
+   "s": 6.501,
+   "e": 6.61
+  },
+  {
+   "w": "our",
+   "s": 6.61,
+   "e": 6.747
+  },
+  {
+   "w": "wool",
+   "s": 6.747,
+   "e": 6.892
+  },
+  {
+   "w": "street",
+   "s": 6.892,
+   "e": 7.165
+  },
+  {
+   "w": "was",
+   "s": 7.165,
+   "e": 7.356
+  },
+  {
+   "w": "too.",
+   "s": 7.356,
+   "e": 7.656
+  },
+  {
+   "w": "One",
+   "s": 8.429,
+   "e": 8.638
+  },
+  {
+   "w": "dropped",
+   "s": 8.638,
+   "e": 8.911
+  },
+  {
+   "w": "parcel,",
+   "s": 8.911,
+   "e": 9.393
+  },
+  {
+   "w": "and",
+   "s": 9.393,
+   "e": 9.529
+  },
+  {
+   "w": "every",
+   "s": 9.529,
+   "e": 9.747
+  },
+  {
+   "w": "head",
+   "s": 9.747,
+   "e": 9.938
+  },
+  {
+   "w": "snapped.",
+   "s": 9.938,
+   "e": 10.356
+  },
+  {
+   "w": "Their",
+   "s": 11.12,
+   "e": 11.266
+  },
+  {
+   "w": "horns",
+   "s": 11.266,
+   "e": 11.52
+  },
+  {
+   "w": "lit",
+   "s": 11.52,
+   "e": 11.702
+  },
+  {
+   "w": "cyan",
+   "s": 11.702,
+   "e": 12.057
+  },
+  {
+   "w": "and",
+   "s": 12.057,
+   "e": 12.148
+  },
+  {
+   "w": "locked",
+   "s": 12.148,
+   "e": 12.411
+  },
+  {
+   "w": "onto",
+   "s": 12.411,
+   "e": 12.593
+  },
+  {
+   "w": "noise.",
+   "s": 12.593,
+   "e": 12.975
+  },
+  {
+   "w": "Dad",
+   "s": 13.73,
+   "e": 13.957
+  },
+  {
+   "w": "wouldn't",
+   "s": 13.957,
+   "e": 14.212
+  },
+  {
+   "w": "let",
+   "s": 14.212,
+   "e": 14.384
+  },
+  {
+   "w": "my",
+   "s": 14.384,
+   "e": 14.512
+  },
+  {
+   "w": "spoon",
+   "s": 14.512,
+   "e": 14.848
+  },
+  {
+   "w": "hit",
+   "s": 14.848,
+   "e": 15.021
+  },
+  {
+   "w": "stone.",
+   "s": 15.021,
+   "e": 15.439
+  },
+  {
+   "w": "I'd",
+   "s": 16.212,
+   "e": 16.357
+  },
+  {
+   "w": "never",
+   "s": 16.357,
+   "e": 16.576
+  },
+  {
+   "w": "made",
+   "s": 16.576,
+   "e": 16.767
+  },
+  {
+   "w": "one",
+   "s": 16.767,
+   "e": 16.994
+  },
+  {
+   "w": "sound",
+   "s": 16.994,
+   "e": 17.267
+  },
+  {
+   "w": "in",
+   "s": 17.267,
+   "e": 17.339
+  },
+  {
+   "w": "my",
+   "s": 17.339,
+   "e": 17.467
+  },
+  {
+   "w": "life.",
+   "s": 17.467,
+   "e": 17.785
+  },
+  {
+   "w": "Before",
+   "s": 18.558,
+   "e": 18.858
+  },
+  {
+   "w": "I",
+   "s": 18.858,
+   "e": 18.912
+  },
+  {
+   "w": "left,",
+   "s": 18.912,
+   "e": 19.358
+  },
+  {
+   "w": "Dad",
+   "s": 19.358,
+   "e": 19.585
+  },
+  {
+   "w": "tapped",
+   "s": 19.585,
+   "e": 19.84
+  },
+  {
+   "w": "my",
+   "s": 19.84,
+   "e": 19.967
+  },
+  {
+   "w": "wrist.",
+   "s": 19.967,
+   "e": 20.349
+  },
+  {
+   "w": "Two",
+   "s": 21.104,
+   "e": 21.276
+  },
+  {
+   "w": "quick",
+   "s": 21.276,
+   "e": 21.504
+  },
+  {
+   "w": "taps.",
+   "s": 21.504,
+   "e": 21.913
+  },
+  {
+   "w": "Then",
+   "s": 22.695,
+   "e": 22.868
+  },
+  {
+   "w": "one",
+   "s": 22.868,
+   "e": 23.086
+  },
+  {
+   "w": "slow",
+   "s": 23.086,
+   "e": 23.359
+  },
+  {
+   "w": "one.",
+   "s": 23.359,
+   "e": 23.704
+  },
+  {
+   "w": "I",
+   "s": 24.486,
+   "e": 24.568
+  },
+  {
+   "w": "thought",
+   "s": 24.568,
+   "e": 24.768
   },
   {
    "w": "it",
-   "s": 147.85,
-   "e": 147.968
+   "s": 24.768,
+   "e": 24.85
   },
   {
-   "w": "back",
-   "s": 147.968,
-   "e": 148.232
+   "w": "just",
+   "s": 24.85,
+   "e": 25.068
   },
   {
-   "w": "on.",
-   "s": 148.232,
-   "e": 148.541
+   "w": "meant",
+   "s": 25.068,
+   "e": 25.25
   },
   {
-   "w": "Subscribe,",
-   "s": 148.968,
-   "e": 149.714
+   "w": "stay",
+   "s": 25.25,
+   "e": 25.468
   },
   {
-   "w": "but",
-   "s": 150.077,
-   "e": 150.232
+   "w": "quiet.",
+   "s": 25.468,
+   "e": 25.868
   },
   {
-   "w": "don't",
-   "s": 150.232,
-   "e": 150.432
+   "w": "I",
+   "s": 26.063,
+   "e": 26.163
   },
   {
-   "w": "tell",
-   "s": 150.432,
-   "e": 150.641
+   "w": "delivered",
+   "s": 26.163,
+   "e": 26.554
   },
   {
-   "w": "Mum",
-   "s": 150.641,
-   "e": 151.023
+   "w": "parcels",
+   "s": 26.554,
+   "e": 26.963
   },
   {
-   "w": "where",
-   "s": 151.404,
-   "e": 151.523
+   "w": "along",
+   "s": 26.963,
+   "e": 27.245
   },
   {
    "w": "the",
-   "s": 151.523,
-   "e": 151.613
+   "s": 27.245,
+   "e": 27.309
   },
   {
-   "w": "volume",
-   "s": 151.613,
-   "e": 152.032
+   "w": "wool",
+   "s": 27.309,
+   "e": 27.518
   },
   {
-   "w": "knob",
-   "s": 152.032,
-   "e": 152.295
+   "w": "road.",
+   "s": 27.518,
+   "e": 27.854
   },
   {
-   "w": "is.",
-   "s": 152.295,
-   "e": 152.622
+   "w": "Dad",
+   "s": 28.609,
+   "e": 28.845
+  },
+  {
+   "w": "made",
+   "s": 28.845,
+   "e": 29.027
+  },
+  {
+   "w": "me",
+   "s": 29.027,
+   "e": 29.127
+  },
+  {
+   "w": "stop",
+   "s": 29.127,
+   "e": 29.446
+  },
+  {
+   "w": "where",
+   "s": 29.446,
+   "e": 29.582
+  },
+  {
+   "w": "the",
+   "s": 29.582,
+   "e": 29.664
+  },
+  {
+   "w": "wool",
+   "s": 29.664,
+   "e": 29.882
+  },
+  {
+   "w": "ended.",
+   "s": 29.882,
+   "e": 30.209
+  },
+  {
+   "w": "Past",
+   "s": 30.964,
+   "e": 31.228
+  },
+  {
+   "w": "that",
+   "s": 31.228,
+   "e": 31.364
+  },
+  {
+   "w": "edge",
+   "s": 31.364,
+   "e": 31.564
+  },
+  {
+   "w": "sat",
+   "s": 31.564,
+   "e": 31.792
+  },
+  {
+   "w": "a",
+   "s": 31.792,
+   "e": 31.837
+  },
+  {
+   "w": "broken",
+   "s": 31.837,
+   "e": 32.21
+  },
+  {
+   "w": "bridge.",
+   "s": 32.21,
+   "e": 32.565
+  },
+  {
+   "w": "One",
+   "s": 33.356,
+   "e": 33.538
+  },
+  {
+   "w": "day,",
+   "s": 33.538,
+   "e": 33.756
+  },
+  {
+   "w": "I",
+   "s": 33.901,
+   "e": 33.992
+  },
+  {
+   "w": "saw",
+   "s": 33.992,
+   "e": 34.165
+  },
+  {
+   "w": "green",
+   "s": 34.165,
+   "e": 34.411
+  },
+  {
+   "w": "in",
+   "s": 34.411,
+   "e": 34.502
+  },
+  {
+   "w": "a",
+   "s": 34.502,
+   "e": 34.538
+  },
+  {
+   "w": "chest.",
+   "s": 34.538,
+   "e": 34.965
+  },
+  {
+   "w": "It",
+   "s": 35.738,
+   "e": 35.866
+  },
+  {
+   "w": "sat",
+   "s": 35.866,
+   "e": 36.093
+  },
+  {
+   "w": "across",
+   "s": 36.093,
+   "e": 36.411
+  },
+  {
+   "w": "the",
+   "s": 36.411,
+   "e": 36.484
+  },
+  {
+   "w": "missing",
+   "s": 36.484,
+   "e": 36.793
+  },
+  {
+   "w": "bridge",
+   "s": 36.793,
+   "e": 37.02
+  },
+  {
+   "w": "stones.",
+   "s": 37.02,
+   "e": 37.484
+  },
+  {
+   "w": "I",
+   "s": 38.284,
+   "e": 38.366
+  },
+  {
+   "w": "put",
+   "s": 38.366,
+   "e": 38.548
+  },
+  {
+   "w": "my",
+   "s": 38.548,
+   "e": 38.694
+  },
+  {
+   "w": "parcel",
+   "s": 38.694,
+   "e": 39.039
+  },
+  {
+   "w": "down",
+   "s": 39.039,
+   "e": 39.239
+  },
+  {
+   "w": "on",
+   "s": 39.239,
+   "e": 39.367
+  },
+  {
+   "w": "wool.",
+   "s": 39.367,
+   "e": 39.612
+  },
+  {
+   "w": "Six",
+   "s": 40.431,
+   "e": 40.667
+  },
+  {
+   "w": "wool",
+   "s": 40.667,
+   "e": 40.812
+  },
+  {
+   "w": "stones",
+   "s": 40.812,
+   "e": 41.149
+  },
+  {
+   "w": "still",
+   "s": 41.149,
+   "e": 41.394
+  },
+  {
+   "w": "hugged",
+   "s": 41.394,
+   "e": 41.613
+  },
+  {
+   "w": "the",
+   "s": 41.613,
+   "e": 41.685
+  },
+  {
+   "w": "side.",
+   "s": 41.685,
+   "e": 42.049
+  },
+  {
+   "w": "I",
+   "s": 42.822,
+   "e": 42.931
+  },
+  {
+   "w": "crept",
+   "s": 42.931,
+   "e": 43.177
+  },
+  {
+   "w": "across",
+   "s": 43.177,
+   "e": 43.495
+  },
+  {
+   "w": "without",
+   "s": 43.495,
+   "e": 43.777
+  },
+  {
+   "w": "a",
+   "s": 43.777,
+   "e": 43.832
+  },
+  {
+   "w": "single",
+   "s": 43.832,
+   "e": 44.168
+  },
+  {
+   "w": "sound.",
+   "s": 44.168,
+   "e": 44.577
+  },
+  {
+   "w": "Inside",
+   "s": 45.359,
+   "e": 45.705
+  },
+  {
+   "w": "the",
+   "s": 45.705,
+   "e": 45.778
+  },
+  {
+   "w": "chest",
+   "s": 45.778,
+   "e": 46.105
+  },
+  {
+   "w": "sat",
+   "s": 46.105,
+   "e": 46.296
+  },
+  {
+   "w": "a",
+   "s": 46.296,
+   "e": 46.341
+  },
+  {
+   "w": "black",
+   "s": 46.341,
+   "e": 46.596
+  },
+  {
+   "w": "disc.",
+   "s": 46.596,
+   "e": 46.942
+  },
+  {
+   "w": "Under",
+   "s": 47.751,
+   "e": 47.996
+  },
+  {
+   "w": "it",
+   "s": 47.996,
+   "e": 48.087
+  },
+  {
+   "w": "sat",
+   "s": 48.087,
+   "e": 48.315
+  },
+  {
+   "w": "a",
+   "s": 48.315,
+   "e": 48.369
+  },
+  {
+   "w": "block",
+   "s": 48.369,
+   "e": 48.678
+  },
+  {
+   "w": "with",
+   "s": 48.678,
+   "e": 48.788
+  },
+  {
+   "w": "a",
+   "s": 48.788,
+   "e": 48.824
+  },
+  {
+   "w": "slot.",
+   "s": 48.824,
+   "e": 49.233
+  },
+  {
+   "w": "I",
+   "s": 49.988,
+   "e": 50.088
+  },
+  {
+   "w": "set",
+   "s": 50.088,
+   "e": 50.324
+  },
+  {
+   "w": "the",
+   "s": 50.324,
+   "e": 50.415
+  },
+  {
+   "w": "jukebox",
+   "s": 50.415,
+   "e": 50.915
+  },
+  {
+   "w": "down",
+   "s": 50.915,
+   "e": 51.115
+  },
+  {
+   "w": "on",
+   "s": 51.115,
+   "e": 51.243
+  },
+  {
+   "w": "wool.",
+   "s": 51.243,
+   "e": 51.543
+  },
+  {
+   "w": "Then",
+   "s": 52.307,
+   "e": 52.452
+  },
+  {
+   "w": "I",
+   "s": 52.452,
+   "e": 52.525
+  },
+  {
+   "w": "slid",
+   "s": 52.525,
+   "e": 52.816
+  },
+  {
+   "w": "the",
+   "s": 52.816,
+   "e": 52.889
+  },
+  {
+   "w": "green",
+   "s": 52.889,
+   "e": 53.143
+  },
+  {
+   "w": "disc",
+   "s": 53.143,
+   "e": 53.352
+  },
+  {
+   "w": "inside.",
+   "s": 53.352,
+   "e": 53.816
+  },
+  {
+   "w": "Music",
+   "s": 55.202,
+   "e": 55.511
+  },
+  {
+   "w": "floated",
+   "s": 55.511,
+   "e": 55.856
+  },
+  {
+   "w": "out",
+   "s": 55.856,
+   "e": 56.02
+  },
+  {
+   "w": "in",
+   "s": 56.02,
+   "e": 56.156
+  },
+  {
+   "w": "bright",
+   "s": 56.156,
+   "e": 56.365
+  },
+  {
+   "w": "green",
+   "s": 56.365,
+   "e": 56.602
+  },
+  {
+   "w": "notes.",
+   "s": 56.602,
+   "e": 56.929
+  },
+  {
+   "w": "I",
+   "s": 57.729,
+   "e": 57.811
+  },
+  {
+   "w": "froze,",
+   "s": 57.811,
+   "e": 58.284
+  },
+  {
+   "w": "waiting",
+   "s": 58.402,
+   "e": 58.711
+  },
+  {
+   "w": "for",
+   "s": 58.711,
+   "e": 58.82
+  },
+  {
+   "w": "someone",
+   "s": 58.82,
+   "e": 59.102
+  },
+  {
+   "w": "to",
+   "s": 59.102,
+   "e": 59.166
+  },
+  {
+   "w": "run.",
+   "s": 59.166,
+   "e": 59.475
+  },
+  {
+   "w": "Nobody",
+   "s": 60.284,
+   "e": 60.675
+  },
+  {
+   "w": "came.",
+   "s": 60.675,
+   "e": 61.066
+  },
+  {
+   "w": "I",
+   "s": 61.829,
+   "e": 61.938
+  },
+  {
+   "w": "hoped",
+   "s": 61.938,
+   "e": 62.202
+  },
+  {
+   "w": "it",
+   "s": 62.202,
+   "e": 62.293
+  },
+  {
+   "w": "wouldn't",
+   "s": 62.293,
+   "e": 62.584
+  },
+  {
+   "w": "stop.",
+   "s": 62.584,
+   "e": 62.957
+  },
+  {
+   "w": "Then",
+   "s": 63.711,
+   "e": 63.875
+  },
+  {
+   "w": "I",
+   "s": 63.875,
+   "e": 63.984
+  },
+  {
+   "w": "heard",
+   "s": 63.984,
+   "e": 64.22
+  },
+  {
+   "w": "the",
+   "s": 64.22,
+   "e": 64.311
+  },
+  {
+   "w": "beat",
+   "s": 64.311,
+   "e": 64.529
+  },
+  {
+   "w": "inside",
+   "s": 64.529,
+   "e": 64.866
+  },
+  {
+   "w": "it.",
+   "s": 64.866,
+   "e": 65.029
+  },
+  {
+   "w": "Two",
+   "s": 65.757,
+   "e": 65.939
+  },
+  {
+   "w": "quick",
+   "s": 65.939,
+   "e": 66.175
+  },
+  {
+   "w": "notes.",
+   "s": 66.175,
+   "e": 66.593
+  },
+  {
+   "w": "Then",
+   "s": 67.366,
+   "e": 67.548
+  },
+  {
+   "w": "one",
+   "s": 67.548,
+   "e": 67.775
+  },
+  {
+   "w": "slow",
+   "s": 67.775,
+   "e": 68.048
+  },
+  {
+   "w": "one.",
+   "s": 68.048,
+   "e": 68.384
+  },
+  {
+   "w": "My",
+   "s": 69.148,
+   "e": 69.257
+  },
+  {
+   "w": "fingers",
+   "s": 69.257,
+   "e": 69.611
+  },
+  {
+   "w": "tapped",
+   "s": 69.611,
+   "e": 69.857
+  },
+  {
+   "w": "my",
+   "s": 69.857,
+   "e": 69.984
+  },
+  {
+   "w": "sleeve",
+   "s": 69.984,
+   "e": 70.293
+  },
+  {
+   "w": "just",
+   "s": 70.293,
+   "e": 70.484
+  },
+  {
+   "w": "like",
+   "s": 70.484,
+   "e": 70.648
+  },
+  {
+   "w": "Dad.",
+   "s": 70.648,
+   "e": 70.966
+  },
+  {
+   "w": "I",
+   "s": 71.748,
+   "e": 71.839
+  },
+  {
+   "w": "looked",
+   "s": 71.839,
+   "e": 72.057
+  },
+  {
+   "w": "across",
+   "s": 72.057,
+   "e": 72.43
+  },
+  {
+   "w": "and",
+   "s": 72.43,
+   "e": 72.53
+  },
+  {
+   "w": "wished",
+   "s": 72.53,
+   "e": 72.793
+  },
+  {
+   "w": "he",
+   "s": 72.793,
+   "e": 72.893
+  },
+  {
+   "w": "heard",
+   "s": 72.893,
+   "e": 73.075
+  },
+  {
+   "w": "it.",
+   "s": 73.075,
+   "e": 73.239
+  },
+  {
+   "w": "I",
+   "s": 74.012,
+   "e": 74.112
+  },
+  {
+   "w": "reached",
+   "s": 74.112,
+   "e": 74.403
+  },
+  {
+   "w": "down",
+   "s": 74.403,
+   "e": 74.612
+  },
+  {
+   "w": "to",
+   "s": 74.612,
+   "e": 74.694
+  },
+  {
+   "w": "pull",
+   "s": 74.694,
+   "e": 74.894
+  },
+  {
+   "w": "the",
+   "s": 74.894,
+   "e": 74.966
+  },
+  {
+   "w": "disc.",
+   "s": 74.966,
+   "e": 75.348
+  },
+  {
+   "w": "My",
+   "s": 76.13,
+   "e": 76.248
+  },
+  {
+   "w": "heel",
+   "s": 76.248,
+   "e": 76.485
+  },
+  {
+   "w": "slipped",
+   "s": 76.485,
+   "e": 76.794
+  },
+  {
+   "w": "onto",
+   "s": 76.794,
+   "e": 76.966
+  },
+  {
+   "w": "bare",
+   "s": 76.966,
+   "e": 77.175
+  },
+  {
+   "w": "cold",
+   "s": 77.175,
+   "e": 77.412
+  },
+  {
+   "w": "stone.",
+   "s": 77.412,
+   "e": 77.794
+  },
+  {
+   "w": "Cyan",
+   "s": 78.557,
+   "e": 78.894
+  },
+  {
+   "w": "sculk",
+   "s": 78.894,
+   "e": 79.176
+  },
+  {
+   "w": "flashed",
+   "s": 79.176,
+   "e": 79.53
+  },
+  {
+   "w": "all",
+   "s": 79.53,
+   "e": 79.721
+  },
+  {
+   "w": "across",
+   "s": 79.721,
+   "e": 80.012
+  },
+  {
+   "w": "the",
+   "s": 80.012,
+   "e": 80.094
+  },
+  {
+   "w": "bridge.",
+   "s": 80.094,
+   "e": 80.476
+  },
+  {
+   "w": "On",
+   "s": 81.239,
+   "e": 81.367
+  },
+  {
+   "w": "the",
+   "s": 81.367,
+   "e": 81.439
+  },
+  {
+   "w": "far",
+   "s": 81.439,
+   "e": 81.721
+  },
+  {
+   "w": "bank,",
+   "s": 81.721,
+   "e": 82.167
+  },
+  {
+   "w": "Dad",
+   "s": 82.167,
+   "e": 82.43
+  },
+  {
+   "w": "turned",
+   "s": 82.43,
+   "e": 82.658
+  },
+  {
+   "w": "around.",
+   "s": 82.658,
+   "e": 83.03
+  },
+  {
+   "w": "I",
+   "s": 83.216,
+   "e": 83.298
+  },
+  {
+   "w": "yanked",
+   "s": 83.298,
+   "e": 83.561
+  },
+  {
+   "w": "the",
+   "s": 83.561,
+   "e": 83.652
+  },
+  {
+   "w": "disc",
+   "s": 83.652,
+   "e": 83.916
+  },
+  {
+   "w": "out",
+   "s": 83.916,
+   "e": 84.071
+  },
+  {
+   "w": "at",
+   "s": 84.071,
+   "e": 84.152
+  },
+  {
+   "w": "once.",
+   "s": 84.152,
+   "e": 84.553
+  },
+  {
+   "w": "Too",
+   "s": 85.28,
+   "e": 85.426
+  },
+  {
+   "w": "late.",
+   "s": 85.426,
+   "e": 85.798
+  },
+  {
+   "w": "Dad",
+   "s": 86.544,
+   "e": 86.79
+  },
+  {
+   "w": "was",
+   "s": 86.79,
+   "e": 86.99
+  },
+  {
+   "w": "already",
+   "s": 86.99,
+   "e": 87.344
+  },
+  {
+   "w": "marching",
+   "s": 87.344,
+   "e": 87.663
+  },
+  {
+   "w": "over.",
+   "s": 87.663,
+   "e": 87.954
+  },
+  {
+   "w": "He",
+   "s": 88.727,
+   "e": 88.827
+  },
+  {
+   "w": "heard",
+   "s": 88.827,
+   "e": 89.018
+  },
+  {
+   "w": "my",
+   "s": 89.018,
+   "e": 89.163
+  },
+  {
+   "w": "heel,",
+   "s": 89.163,
+   "e": 89.509
+  },
+  {
+   "w": "not",
+   "s": 89.663,
+   "e": 89.845
+  },
+  {
+   "w": "my",
+   "s": 89.845,
+   "e": 89.954
+  },
+  {
+   "w": "step",
+   "s": 89.954,
+   "e": 90.163
+  },
+  {
+   "w": "back.",
+   "s": 90.163,
+   "e": 90.482
+  },
+  {
+   "w": "Wardens",
+   "s": 91.236,
+   "e": 91.646
+  },
+  {
+   "w": "are",
+   "s": 91.646,
+   "e": 91.709
+  },
+  {
+   "w": "blind.",
+   "s": 91.709,
+   "e": 92.164
+  },
+  {
+   "w": "He",
+   "s": 92.919,
+   "e": 93.037
+  },
+  {
+   "w": "couldn't",
+   "s": 93.037,
+   "e": 93.301
+  },
+  {
+   "w": "see",
+   "s": 93.301,
+   "e": 93.51
+  },
+  {
+   "w": "the",
+   "s": 93.51,
+   "e": 93.637
+  },
+  {
+   "w": "hole.",
+   "s": 93.637,
+   "e": 93.983
+  },
+  {
+   "w": "The",
+   "s": 94.756,
+   "e": 94.856
+  },
+  {
+   "w": "whole",
+   "s": 94.856,
+   "e": 95.11
+  },
+  {
+   "w": "middle",
+   "s": 95.11,
+   "e": 95.383
+  },
+  {
+   "w": "bridge",
+   "s": 95.383,
+   "e": 95.638
+  },
+  {
+   "w": "was",
+   "s": 95.638,
+   "e": 95.829
+  },
+  {
+   "w": "open",
+   "s": 95.829,
+   "e": 96.083
+  },
+  {
+   "w": "air.",
+   "s": 96.083,
+   "e": 96.374
+  },
+  {
+   "w": "The",
+   "s": 97.166,
+   "e": 97.247
+  },
+  {
+   "w": "cracked",
+   "s": 97.247,
+   "e": 97.538
+  },
+  {
+   "w": "block",
+   "s": 97.538,
+   "e": 97.802
+  },
+  {
+   "w": "under",
+   "s": 97.802,
+   "e": 98.039
+  },
+  {
+   "w": "him",
+   "s": 98.039,
+   "e": 98.202
+  },
+  {
+   "w": "was",
+   "s": 98.202,
+   "e": 98.393
+  },
+  {
+   "w": "already",
+   "s": 98.393,
+   "e": 98.784
+  },
+  {
+   "w": "tilting.",
+   "s": 98.784,
+   "e": 99.203
+  },
+  {
+   "w": "I",
+   "s": 99.93,
+   "e": 100.012
+  },
+  {
+   "w": "waved",
+   "s": 100.012,
+   "e": 100.321
+  },
+  {
+   "w": "both",
+   "s": 100.321,
+   "e": 100.558
+  },
+  {
+   "w": "arms",
+   "s": 100.558,
+   "e": 100.858
+  },
+  {
+   "w": "as",
+   "s": 100.858,
+   "e": 100.976
+  },
+  {
+   "w": "hard",
+   "s": 100.976,
+   "e": 101.176
+  },
+  {
+   "w": "as",
+   "s": 101.176,
+   "e": 101.303
+  },
+  {
+   "w": "possible.",
+   "s": 101.303,
+   "e": 101.758
+  },
+  {
+   "w": "Then",
+   "s": 102.558,
+   "e": 102.704
+  },
+  {
+   "w": "my",
+   "s": 102.704,
+   "e": 102.867
+  },
+  {
+   "w": "hands",
+   "s": 102.867,
+   "e": 103.168
+  },
+  {
+   "w": "dropped.",
+   "s": 103.168,
+   "e": 103.522
+  },
+  {
+   "w": "He",
+   "s": 104.286,
+   "e": 104.422
+  },
+  {
+   "w": "couldn't",
+   "s": 104.422,
+   "e": 104.713
+  },
+  {
+   "w": "see",
+   "s": 104.713,
+   "e": 104.914
+  },
+  {
+   "w": "waving.",
+   "s": 104.914,
+   "e": 105.368
+  },
+  {
+   "w": "Below",
+   "s": 106.114,
+   "e": 106.405
+  },
+  {
+   "w": "his",
+   "s": 106.405,
+   "e": 106.505
+  },
+  {
+   "w": "side",
+   "s": 106.505,
+   "e": 106.76
+  },
+  {
+   "w": "stuck",
+   "s": 106.76,
+   "e": 107.032
+  },
+  {
+   "w": "one",
+   "s": 107.032,
+   "e": 107.196
+  },
+  {
+   "w": "narrow",
+   "s": 107.196,
+   "e": 107.478
+  },
+  {
+   "w": "step.",
+   "s": 107.478,
+   "e": 107.805
+  },
+  {
+   "w": "If",
+   "s": 108.587,
+   "e": 108.724
+  },
+  {
+   "w": "I",
+   "s": 108.724,
+   "e": 108.797
+  },
+  {
+   "w": "landed",
+   "s": 108.797,
+   "e": 109.142
+  },
+  {
+   "w": "there,",
+   "s": 109.142,
+   "e": 109.369
+  },
+  {
+   "w": "I",
+   "s": 109.488,
+   "e": 109.588
+  },
+  {
+   "w": "could",
+   "s": 109.588,
+   "e": 109.751
+  },
+  {
+   "w": "turn",
+   "s": 109.751,
+   "e": 109.961
+  },
+  {
+   "w": "him.",
+   "s": 109.961,
+   "e": 110.124
+  },
+  {
+   "w": "The",
+   "s": 110.879,
+   "e": 110.961
+  },
+  {
+   "w": "jukebox",
+   "s": 110.961,
+   "e": 111.452
+  },
+  {
+   "w": "was",
+   "s": 111.452,
+   "e": 111.616
+  },
+  {
+   "w": "way",
+   "s": 111.616,
+   "e": 111.797
+  },
+  {
+   "w": "too",
+   "s": 111.797,
+   "e": 112.007
+  },
+  {
+   "w": "heavy",
+   "s": 112.007,
+   "e": 112.261
+  },
+  {
+   "w": "to",
+   "s": 112.261,
+   "e": 112.361
+  },
+  {
+   "w": "jump.",
+   "s": 112.361,
+   "e": 112.698
+  },
+  {
+   "w": "I",
+   "s": 113.489,
+   "e": 113.58
+  },
+  {
+   "w": "left",
+   "s": 113.58,
+   "e": 113.825
+  },
+  {
+   "w": "it",
+   "s": 113.825,
+   "e": 113.944
+  },
+  {
+   "w": "and",
+   "s": 113.944,
+   "e": 114.098
+  },
+  {
+   "w": "pocketed",
+   "s": 114.098,
+   "e": 114.498
+  },
+  {
+   "w": "the",
+   "s": 114.498,
+   "e": 114.571
+  },
+  {
+   "w": "green",
+   "s": 114.571,
+   "e": 114.808
+  },
+  {
+   "w": "disc.",
+   "s": 114.808,
+   "e": 115.18
+  },
+  {
+   "w": "I",
+   "s": 115.348,
+   "e": 115.42
+  },
+  {
+   "w": "ran",
+   "s": 115.42,
+   "e": 115.702
+  },
+  {
+   "w": "and",
+   "s": 115.702,
+   "e": 115.802
+  },
+  {
+   "w": "jumped",
+   "s": 115.802,
+   "e": 116.021
+  },
+  {
+   "w": "across",
+   "s": 116.021,
+   "e": 116.321
+  },
+  {
+   "w": "the",
+   "s": 116.321,
+   "e": 116.393
+  },
+  {
+   "w": "drop.",
+   "s": 116.393,
+   "e": 116.757
+  },
+  {
+   "w": "My",
+   "s": 117.557,
+   "e": 117.676
+  },
+  {
+   "w": "fingers",
+   "s": 117.676,
+   "e": 118.085
+  },
+  {
+   "w": "caught",
+   "s": 118.085,
+   "e": 118.276
+  },
+  {
+   "w": "the",
+   "s": 118.276,
+   "e": 118.358
+  },
+  {
+   "w": "step.",
+   "s": 118.358,
+   "e": 118.676
+  },
+  {
+   "w": "My",
+   "s": 119.476,
+   "e": 119.585
+  },
+  {
+   "w": "feet",
+   "s": 119.585,
+   "e": 119.849
+  },
+  {
+   "w": "swung.",
+   "s": 119.849,
+   "e": 120.231
+  },
+  {
+   "w": "I",
+   "s": 121.004,
+   "e": 121.086
+  },
+  {
+   "w": "pulled",
+   "s": 121.086,
+   "e": 121.368
+  },
+  {
+   "w": "one",
+   "s": 121.368,
+   "e": 121.559
+  },
+  {
+   "w": "knee",
+   "s": 121.559,
+   "e": 121.768
+  },
+  {
+   "w": "onto",
+   "s": 121.768,
+   "e": 121.977
+  },
+  {
+   "w": "the",
+   "s": 121.977,
+   "e": 122.05
+  },
+  {
+   "w": "stone.",
+   "s": 122.05,
+   "e": 122.468
+  },
+  {
+   "w": "Dad",
+   "s": 123.205,
+   "e": 123.468
+  },
+  {
+   "w": "stepped",
+   "s": 123.468,
+   "e": 123.741
+  },
+  {
+   "w": "closer.",
+   "s": 123.741,
+   "e": 124.241
+  },
+  {
+   "w": "A",
+   "s": 124.987,
+   "e": 125.051
+  },
+  {
+   "w": "chip",
+   "s": 125.051,
+   "e": 125.287
+  },
+  {
+   "w": "fell",
+   "s": 125.287,
+   "e": 125.515
+  },
+  {
+   "w": "past",
+   "s": 125.515,
+   "e": 125.796
+  },
+  {
+   "w": "me.",
+   "s": 125.796,
+   "e": 125.987
+  },
+  {
+   "w": "My",
+   "s": 126.769,
+   "e": 126.897
+  },
+  {
+   "w": "whole",
+   "s": 126.897,
+   "e": 127.106
+  },
+  {
+   "w": "life,",
+   "s": 127.106,
+   "e": 127.333
+  },
+  {
+   "w": "the",
+   "s": 127.515,
+   "e": 127.597
+  },
+  {
+   "w": "rule",
+   "s": 127.597,
+   "e": 127.852
+  },
+  {
+   "w": "was",
+   "s": 127.852,
+   "e": 127.988
+  },
+  {
+   "w": "stay",
+   "s": 127.988,
+   "e": 128.188
+  },
+  {
+   "w": "silent.",
+   "s": 128.188,
+   "e": 128.616
+  },
+  {
+   "w": "Now",
+   "s": 129.416,
+   "e": 129.57
+  },
+  {
+   "w": "one",
+   "s": 129.57,
+   "e": 129.798
+  },
+  {
+   "w": "sound",
+   "s": 129.798,
+   "e": 130.116
+  },
+  {
+   "w": "was",
+   "s": 130.116,
+   "e": 130.261
+  },
+  {
+   "w": "all",
+   "s": 130.261,
+   "e": 130.443
+  },
+  {
+   "w": "that",
+   "s": 130.443,
+   "e": 130.571
+  },
+  {
+   "w": "saved",
+   "s": 130.571,
+   "e": 130.853
+  },
+  {
+   "w": "him.",
+   "s": 130.853,
+   "e": 130.998
+  },
+  {
+   "w": "I",
+   "s": 131.744,
+   "e": 131.862
+  },
+  {
+   "w": "slammed",
+   "s": 131.862,
+   "e": 132.235
+  },
+  {
+   "w": "my",
+   "s": 132.235,
+   "e": 132.389
+  },
+  {
+   "w": "knuckles",
+   "s": 132.389,
+   "e": 132.744
+  },
+  {
+   "w": "onto",
+   "s": 132.744,
+   "e": 132.926
+  },
+  {
+   "w": "the",
+   "s": 132.926,
+   "e": 133.008
+  },
+  {
+   "w": "stone.",
+   "s": 133.008,
+   "e": 133.417
+  },
+  {
+   "w": "Two",
+   "s": 134.172,
+   "e": 134.345
+  },
+  {
+   "w": "quick",
+   "s": 134.345,
+   "e": 134.572
+  },
+  {
+   "w": "knocks.",
+   "s": 134.572,
+   "e": 135.045
+  },
+  {
+   "w": "Then",
+   "s": 135.818,
+   "e": 136.009
+  },
+  {
+   "w": "one",
+   "s": 136.009,
+   "e": 136.227
+  },
+  {
+   "w": "slow",
+   "s": 136.227,
+   "e": 136.5
+  },
+  {
+   "w": "one.",
+   "s": 136.5,
+   "e": 136.836
+  },
+  {
+   "w": "Dad's",
+   "s": 137.591,
+   "e": 137.864
+  },
+  {
+   "w": "horns",
+   "s": 137.864,
+   "e": 138.137
+  },
+  {
+   "w": "flared",
+   "s": 138.137,
+   "e": 138.373
+  },
+  {
+   "w": "cyan",
+   "s": 138.373,
+   "e": 138.782
+  },
+  {
+   "w": "and",
+   "s": 138.782,
+   "e": 138.873
+  },
+  {
+   "w": "he",
+   "s": 138.873,
+   "e": 138.964
+  },
+  {
+   "w": "spun",
+   "s": 138.964,
+   "e": 139.183
+  },
+  {
+   "w": "around.",
+   "s": 139.183,
+   "e": 139.583
+  },
+  {
+   "w": "The",
+   "s": 140.356,
+   "e": 140.437
+  },
+  {
+   "w": "cracked",
+   "s": 140.437,
+   "e": 140.728
+  },
+  {
+   "w": "block",
+   "s": 140.728,
+   "e": 140.974
+  },
+  {
+   "w": "dropped",
+   "s": 140.974,
+   "e": 141.238
+  },
+  {
+   "w": "straight",
+   "s": 141.238,
+   "e": 141.538
+  },
+  {
+   "w": "into",
+   "s": 141.538,
+   "e": 141.711
+  },
+  {
+   "w": "the",
+   "s": 141.711,
+   "e": 141.802
+  },
+  {
+   "w": "dark.",
+   "s": 141.802,
+   "e": 142.174
+  },
+  {
+   "w": "His",
+   "s": 142.947,
+   "e": 143.111
+  },
+  {
+   "w": "giant",
+   "s": 143.111,
+   "e": 143.429
+  },
+  {
+   "w": "hand",
+   "s": 143.429,
+   "e": 143.711
+  },
+  {
+   "w": "reached",
+   "s": 143.711,
+   "e": 144.011
+  },
+  {
+   "w": "over",
+   "s": 144.011,
+   "e": 144.175
+  },
+  {
+   "w": "the",
+   "s": 144.175,
+   "e": 144.311
+  },
+  {
+   "w": "edge.",
+   "s": 144.311,
+   "e": 144.612
+  },
+  {
+   "w": "He",
+   "s": 145.375,
+   "e": 145.466
+  },
+  {
+   "w": "grabbed",
+   "s": 145.466,
+   "e": 145.739
+  },
+  {
+   "w": "my",
+   "s": 145.739,
+   "e": 145.921
+  },
+  {
+   "w": "whole",
+   "s": 145.921,
+   "e": 146.157
+  },
+  {
+   "w": "arm",
+   "s": 146.157,
+   "e": 146.367
+  },
+  {
+   "w": "and",
+   "s": 146.367,
+   "e": 146.485
+  },
+  {
+   "w": "pulled",
+   "s": 146.485,
+   "e": 146.685
+  },
+  {
+   "w": "me",
+   "s": 146.685,
+   "e": 146.803
+  },
+  {
+   "w": "up.",
+   "s": 146.803,
+   "e": 146.985
+  },
+  {
+   "w": "On",
+   "s": 147.18,
+   "e": 147.307
+  },
+  {
+   "w": "safe",
+   "s": 147.307,
+   "e": 147.589
+  },
+  {
+   "w": "wool,",
+   "s": 147.589,
+   "e": 147.844
+  },
+  {
+   "w": "Dad",
+   "s": 147.844,
+   "e": 148.235
+  },
+  {
+   "w": "tapped",
+   "s": 148.235,
+   "e": 148.489
+  },
+  {
+   "w": "my",
+   "s": 148.489,
+   "e": 148.626
+  },
+  {
+   "w": "wrist",
+   "s": 148.626,
+   "e": 148.862
+  },
+  {
+   "w": "again.",
+   "s": 148.862,
+   "e": 149.208
+  },
+  {
+   "w": "Two",
+   "s": 149.954,
+   "e": 150.117
+  },
+  {
+   "w": "quick",
+   "s": 150.117,
+   "e": 150.345
+  },
+  {
+   "w": "taps,",
+   "s": 150.345,
+   "e": 150.7
+  },
+  {
+   "w": "one",
+   "s": 150.818,
+   "e": 151.009
+  },
+  {
+   "w": "slow.",
+   "s": 151.009,
+   "e": 151.382
+  },
+  {
+   "w": "I",
+   "s": 152.109,
+   "e": 152.273
+  },
+  {
+   "w": "tapped",
+   "s": 152.273,
+   "e": 152.601
+  },
+  {
+   "w": "back.",
+   "s": 152.601,
+   "e": 152.892
+  },
+  {
+   "w": "It",
+   "s": 153.674,
+   "e": 153.81
+  },
+  {
+   "w": "never",
+   "s": 153.81,
+   "e": 154.083
+  },
+  {
+   "w": "meant",
+   "s": 154.083,
+   "e": 154.301
+  },
+  {
+   "w": "stay",
+   "s": 154.301,
+   "e": 154.529
+  },
+  {
+   "w": "quiet.",
+   "s": 154.529,
+   "e": 154.947
+  },
+  {
+   "w": "It",
+   "s": 155.711,
+   "e": 155.83
+  },
+  {
+   "w": "meant",
+   "s": 155.83,
+   "e": 156.102
+  },
+  {
+   "w": "I'm",
+   "s": 156.102,
+   "e": 156.266
+  },
+  {
+   "w": "here.",
+   "s": 156.266,
+   "e": 156.612
+  },
+  {
+   "w": "Together",
+   "s": 157.358,
+   "e": 157.685
+  },
+  {
+   "w": "we",
+   "s": 157.685,
+   "e": 157.849
+  },
+  {
+   "w": "took",
+   "s": 157.849,
+   "e": 158.012
+  },
+  {
+   "w": "the",
+   "s": 158.012,
+   "e": 158.103
+  },
+  {
+   "w": "side",
+   "s": 158.103,
+   "e": 158.404
+  },
+  {
+   "w": "planks",
+   "s": 158.404,
+   "e": 158.704
+  },
+  {
+   "w": "back.",
+   "s": 158.704,
+   "e": 159.022
+  },
+  {
+   "w": "Dad",
+   "s": 159.777,
+   "e": 160.032
+  },
+  {
+   "w": "carried",
+   "s": 160.032,
+   "e": 160.341
+  },
+  {
+   "w": "the",
+   "s": 160.341,
+   "e": 160.405
+  },
+  {
+   "w": "jukebox.",
+   "s": 160.405,
+   "e": 160.987
+  },
+  {
+   "w": "I",
+   "s": 161.751,
+   "e": 161.869
+  },
+  {
+   "w": "carried",
+   "s": 161.869,
+   "e": 162.206
+  },
+  {
+   "w": "the",
+   "s": 162.206,
+   "e": 162.269
+  },
+  {
+   "w": "wool.",
+   "s": 162.269,
+   "e": 162.624
+  },
+  {
+   "w": "We",
+   "s": 163.406,
+   "e": 163.515
+  },
+  {
+   "w": "built",
+   "s": 163.515,
+   "e": 163.715
+  },
+  {
+   "w": "a",
+   "s": 163.715,
+   "e": 163.743
+  },
+  {
+   "w": "little",
+   "s": 163.743,
+   "e": 163.997
+  },
+  {
+   "w": "room",
+   "s": 163.997,
+   "e": 164.216
+  },
+  {
+   "w": "off",
+   "s": 164.216,
+   "e": 164.37
+  },
+  {
+   "w": "my",
+   "s": 164.37,
+   "e": 164.498
+  },
+  {
+   "w": "route.",
+   "s": 164.498,
+   "e": 164.871
+  },
+  {
+   "w": "Thick",
+   "s": 165.662,
+   "e": 165.898
+  },
+  {
+   "w": "wool",
+   "s": 165.898,
+   "e": 166.089
+  },
+  {
+   "w": "on",
+   "s": 166.089,
+   "e": 166.199
+  },
+  {
+   "w": "walls",
+   "s": 166.199,
+   "e": 166.562
+  },
+  {
+   "w": "and",
+   "s": 166.562,
+   "e": 166.662
+  },
+  {
+   "w": "under",
+   "s": 166.662,
+   "e": 166.89
+  },
+  {
+   "w": "every",
+   "s": 166.89,
+   "e": 167.117
+  },
+  {
+   "w": "chair.",
+   "s": 167.117,
+   "e": 167.481
+  },
+  {
+   "w": "One",
+   "s": 168.263,
+   "e": 168.445
+  },
+  {
+   "w": "safe",
+   "s": 168.445,
+   "e": 168.7
+  },
+  {
+   "w": "room",
+   "s": 168.7,
+   "e": 168.873
+  },
+  {
+   "w": "where",
+   "s": 168.873,
+   "e": 169.009
+  },
+  {
+   "w": "sound",
+   "s": 169.009,
+   "e": 169.3
+  },
+  {
+   "w": "was",
+   "s": 169.3,
+   "e": 169.464
+  },
+  {
+   "w": "finally",
+   "s": 169.464,
+   "e": 169.819
+  },
+  {
+   "w": "allowed.",
+   "s": 169.819,
+   "e": 170.219
+  },
+  {
+   "w": "Mum",
+   "s": 170.983,
+   "e": 171.147
+  },
+  {
+   "w": "walked",
+   "s": 171.147,
+   "e": 171.419
+  },
+  {
+   "w": "in,",
+   "s": 171.419,
+   "e": 171.638
+  },
+  {
+   "w": "pretending",
+   "s": 171.747,
+   "e": 172.156
+  },
+  {
+   "w": "to",
+   "s": 172.156,
+   "e": 172.238
+  },
+  {
+   "w": "check",
+   "s": 172.238,
+   "e": 172.456
+  },
+  {
+   "w": "the",
+   "s": 172.456,
+   "e": 172.511
+  },
+  {
+   "w": "locks.",
+   "s": 172.511,
+   "e": 172.92
+  },
+  {
+   "w": "When",
+   "s": 173.702,
+   "e": 173.83
+  },
+  {
+   "w": "the",
+   "s": 173.83,
+   "e": 173.903
+  },
+  {
+   "w": "disc",
+   "s": 173.903,
+   "e": 174.166
+  },
+  {
+   "w": "stopped,",
+   "s": 174.166,
+   "e": 174.648
+  },
+  {
+   "w": "she",
+   "s": 174.648,
+   "e": 174.812
+  },
+  {
+   "w": "put",
+   "s": 174.812,
+   "e": 174.976
+  },
+  {
+   "w": "it",
+   "s": 174.976,
+   "e": 175.076
+  },
+  {
+   "w": "back.",
+   "s": 175.076,
+   "e": 175.385
+  },
+  {
+   "w": "Dad",
+   "s": 176.167,
+   "e": 176.395
+  },
+  {
+   "w": "tapped",
+   "s": 176.395,
+   "e": 176.649
+  },
+  {
+   "w": "my",
+   "s": 176.649,
+   "e": 176.786
+  },
+  {
+   "w": "wrist,",
+   "s": 176.786,
+   "e": 177.25
+  },
+  {
+   "w": "so",
+   "s": 177.25,
+   "e": 177.404
+  },
+  {
+   "w": "subscribe",
+   "s": 177.404,
+   "e": 177.859
+  },
+  {
+   "w": "for",
+   "s": 177.859,
+   "e": 177.95
+  },
+  {
+   "w": "the",
+   "s": 177.95,
+   "e": 178.023
+  },
+  {
+   "w": "next",
+   "s": 178.023,
+   "e": 178.214
+  },
+  {
+   "w": "track.",
+   "s": 178.214,
+   "e": 178.56
   }
  ]
 }

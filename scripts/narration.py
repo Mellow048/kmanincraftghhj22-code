@@ -197,6 +197,7 @@ SAY = {
     "clocktower": "K L AA K T AW ER",
     "griefer": "G R IY F ER",
     "griefers": "G R IY F ER Z",
+    "sculk": "S K AH L K",
     "shrinkflation": "SH R IH NG K F L EY SH AH N",
     "redeyed": "R EH D AY D",
     "mlg": "EH M EH L JH IY",

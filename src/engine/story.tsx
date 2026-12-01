@@ -30,6 +30,8 @@ export type Timing = {
 };
 
 export type StageInfo = {
+  /** Continuous seconds since the scene began, unchanged by cutting to another camera. */
+  sceneTime: number;
   /** Length of this shot in seconds. */
   dur: number;
   /** 0 at the cut in, 1 at the cut out. */
@@ -106,7 +108,7 @@ export function storyScene(timing: Timing, def: StorySceneDef): SceneDef {
 
   const sampleStage = (index: number, local: number) => {
     const dur = shots[index].dur;
-    return def.shots[index].stage?.(local, { dur, p: clamp01(local / dur) });
+    return def.shots[index].stage?.(local, { sceneTime: shots[index].at + local, dur, p: clamp01(local / dur) });
   };
   const Component: React.FC = () => {
     const t = useTime();

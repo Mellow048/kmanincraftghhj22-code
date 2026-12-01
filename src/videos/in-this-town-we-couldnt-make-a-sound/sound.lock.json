@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "in-this-town-we-couldnt-make-a-sound",
   "mix": "public/audio/in-this-town-we-couldnt-make-a-sound/mix.mp3",
-  "seconds": 153.7333,
+  "seconds": 179.6667,
   "built_from": {
-    "timing.json": "3d5de03e6abf6b564b4cc1dd74ea10deae8fc830",
-    "sound.json": "d7f527743053ac5cc6fa3cd41832d434efea7301",
-    "narration.mp3": "343311ebcf1e4f27f4ca9cff44fe11c96c84ec8d"
+    "timing.json": "e9afab5cf91cb16d93cd460c02aa59bcf9ea7c2e",
+    "sound.json": "921554a2f6e4c0358cc2802a0249ddae3db5739d",
+    "narration.mp3": "b31ccad84a36b8c7b427606ad7d096db34c46005"
   },
-  "mix_sha1": "d389adabfe2c17bd58c4b1a2150d64c7e08312f6",
+  "mix_sha1": "e0cec7ea9a259aaaf6a41decfc4267da5b4fbc4b",
   "music_sections": [
     {
       "from": "1.rule",
@@ -18,42 +18,47 @@
     {
       "from": "2.route",
       "mood": "curious",
-      "at": 18.9
+      "at": 26.0
     },
     {
       "from": "2.slide",
       "mood": "wonder",
-      "at": 40.13
+      "at": 52.23
     },
     {
-      "from": "3.want",
+      "from": "3.reach",
       "mood": "tense",
-      "at": 54.7
+      "at": 73.97
     },
     {
       "from": "4.stop",
       "mood": "drone",
-      "at": 66.47
+      "at": 83.17
     },
     {
-      "from": "5.land",
+      "from": "5.leap",
       "mood": "tense",
-      "at": 93.03
+      "at": 115.3
     },
     {
-      "from": "5.catch",
+      "from": "5.knock",
+      "mood": "none",
+      "at": 131.7
+    },
+    {
+      "from": "5.ears",
       "mood": "hope",
-      "at": 115.23
+      "at": 137.53
     },
     {
       "from": "6.listen",
       "mood": "playful",
-      "at": 138.37
+      "at": 168.2
     },
     {
       "from": "6.end",
       "mood": "hope",
-      "at": 146.13
+      "at": 173.63
     }
   ],
   "music_file": {
@@ -62,72 +67,70 @@
   },
   "beds": 3,
   "measured": {
-    "musicUnderVoiceDb": 17.3,
-    "secondsWithoutMusic": 0.4,
-    "bedsUnderVoiceDb": 31.5,
-    "sfx": 164,
-    "sfxPerMinute": 64.0,
-    "sfxKinds": 22,
-    "longestGapSeconds": 2.8,
-    "longestGapAt": 41.9,
-    "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.5,
-    "voiceOverRestWorstDb": 3.3,
+    "musicUnderVoiceDb": 13.8,
+    "secondsWithoutMusic": 6.0,
+    "bedsUnderVoiceDb": 31.4,
+    "sfx": 110,
+    "sfxPerMinute": 36.7,
+    "sfxKinds": 30,
+    "longestGapSeconds": 3.5,
+    "longestGapAt": 127.0,
+    "sfxBuried": 4,
+    "voiceOverRestMedianDb": 13.1,
+    "voiceOverRestWorstDb": 5.6,
     "voiceOverRestWorst": [
       {
-        "db": 3.3,
-        "t": 151.9,
-        "cue": "6.sub",
+        "db": 5.6,
+        "t": 60.7,
+        "cue": "3.hope",
         "sounding": [
-          "rustle",
-          "warden_record"
+          "chime"
         ]
       },
       {
-        "db": 3.4,
-        "t": 46.8,
-        "cue": "3.still",
+        "db": 5.9,
+        "t": 160.6,
+        "cue": "6.carry",
         "sounding": [
-          "rustle",
-          "warden_record"
+          "rustle"
         ]
       },
       {
-        "db": 3.4,
-        "t": 127.7,
+        "db": 6.0,
+        "t": 111.4,
+        "cue": "4.cost",
+        "sounding": [
+          "scrape"
+        ]
+      },
+      {
+        "db": 6.3,
+        "t": 158.6,
         "cue": "6.back",
         "sounding": [
-          "step_stone"
+          "step_wood"
         ]
       },
       {
-        "db": 3.7,
-        "t": 9.1,
-        "cue": "1.move",
+        "db": 6.6,
+        "t": 151.0,
+        "cue": "6.tap",
         "sounding": [
-          "rustle"
+          "ding"
         ]
       },
       {
-        "db": 4.7,
-        "t": 145.7,
-        "cue": "6.mum",
+        "db": 6.7,
+        "t": 81.6,
+        "cue": "3.other",
         "sounding": [
-          "warden_record"
-        ]
-      },
-      {
-        "db": 4.8,
-        "t": 123.1,
-        "cue": "6.reply",
-        "sounding": [
-          "rustle"
+          "sting"
         ]
       }
     ],
     "lufs": -14.8,
-    "truePeakDb": -0.9,
-    "limiterMaxDb": 1.6
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.9
   },
   "failures": []
 }

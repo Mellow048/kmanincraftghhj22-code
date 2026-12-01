@@ -12,12 +12,18 @@ export const film = defineFilm({
   id: 'in-this-town-we-couldnt-make-a-sound',
   title: "In This Town, We Couldn't Make a Sound",
   topic: 'in-this-town',
-  pictureCheck: 'declared',
-  // The owner requested the full cloud render in place of another opening preview.
-  look: 'ward-night',
-  post: { artStyle: 'classic-voxel' },
+  cut: 'middle',
+  pictureCheck: true,
+  look: 'overworld-night',
+  post: { shaders: 'lantern-story', exposure: 1.08, bloom: 0.72 },
   audio: { src: 'audio/in-this-town-we-couldnt-make-a-sound/mix.mp3' },
-  captions: { words: timing.words, y: .77, motion:'on-beat', highlightWords:['WARDEN','SOUND','MUSIC','TURN'], dangerWords:['HOLE','FELL'] },
+  captions: {
+    words: timing.words,
+    y: 0.67,
+    motion: 'on-beat',
+    highlightWords: ['WARDEN', 'SOUND', 'MUSIC', 'TWO', 'SLOW', 'HERE'],
+    dangerWords: ['HOLE', 'FELL', 'BLIND', 'CRACKED', 'DROP'],
+  },
   World,
   scenes: [scene1, scene2, scene3, scene4, scene5, scene6],
 });
