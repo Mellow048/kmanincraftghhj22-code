@@ -329,3 +329,14 @@ Your objective is to produce original, coherent, entertaining Minecraft stories 
 Monster Village Part 1.
 
 **Understand the reference. Learn its principles. Create something better without destroying what made it work.**
+
+---
+
+## HARD OWNER RULE: ZERO "BELIEVE ME BRO" STORYTELLING & PHYSICAL PROP FIDELITY
+
+Every future edit or new film MUST obey these non-negotiable visual rules before any render is approved:
+1. **Show, never "believe me bro"**: Every action, object, and emotional shift spoken by the narrator MUST be visibly enacted in the frame. Never narrate an event while showing an unrelated or static shot.
+2. **Actors face their props**: Never turn an actor away from a chest, table, or doorway just to look at the camera. Keep the actor facing and physically touching the prop while the camera shoots from a 3/4 side angle.
+3. **Zero floating or teleporting props**: Every held tool, spoon, parcel, disc, or jukebox must attach to the actor's actual hand coordinates and move physically from A to B — never spawn on the floor or fly through air.
+4. **Real kid story faces only**: Use `smile`, `grin`, `laugh`, `frown`, `uneasy`, `wow`, `fear`, `ouch` directly from `src/engine/face.ts`. Never remap kid emotions onto the flat-mouth generic `happy`/`neutral` faces.
+5. **Kinetic framing, zero PowerPoint slideshows**: Every climax/action beat must alternate dynamic low-angle pushes, macro inserts, tracking trucks, and clear physical wind-up/impact motion.
