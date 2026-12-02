@@ -47,3 +47,10 @@ Start by passing `World` to `defineFilm`. Rehearsal rejects a checked shot if it
 ### What the source check cannot see
 
 It projects explicit boxes with the render camera, checks cut-local time on each actual output frame, and sweeps camera/body coordinates between adjacent samples against inspectable static solids. Animated `SolidBox` geometry is tested at the sampled poses. It **does not** render GLSL, inspect arbitrary hooked child meshes, guarantee limb/hand clearance, read UI, or judge a joke or a story. Body volumes are proxies; declare compound scenery and review contact beats in the preview. Older cuts without `pictureCheck` use the previous rehearsal and camera behavior.
+
+### Owner Visual Storytelling Audit (Mandatory Before Render)
+Even when `rehearse` prints 0 errors, every film MUST pass a manual visual audit checking:
+- **Zero "believe me bro" shots**: Every narrated prop/action (torches, medical papers, brightness slider, broken blocks, dropped parcels) literally appears, illuminates the scene accurately (night torches light up the night — no random day snap), and animates physically on screen.
+- **Zero floating/flying props**: Tools and carried items stay locked to the actor's hand.
+- **Zero back-of-monitor chat dumps**: Explanation beats use front-facing acting and visual flashbacks, not static chat logs behind a monitor.
+- **Zero dead expressions**: Characters show real `smile`/`grin`/`laugh`/`frown`/`ouch` faces matching the beat.

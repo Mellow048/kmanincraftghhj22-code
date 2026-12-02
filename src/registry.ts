@@ -62,7 +62,7 @@ import { film as pyramidSchemesExplainedUsingMinecraft } from "./videos/pyramid-
 import { film as inThisTownNobodyStepsOffTheCarpet } from "./videos/in-this-town-nobody-steps-off-the-carpet/film";
 import { film as thePlayerWhoOnlyWalkedInStraightLines } from "./videos/the-player-who-only-walked-in-straight-lines/film";
 import { film as thePrisonersDilemmaExplainedUsingMinecraft } from "./videos/the-prisoners-dilemma-explained-using-minecraft/film";
-import { film as wardenTown } from "./videos/in-this-town-we-couldnt-make-a-sound/film";
+import { film as thePlayerWhoMinedInTheDark } from "./videos/the-player-who-mined-in-the-dark/film";
 
 /**
  * Every film in the project, registered for Remotion.
@@ -133,5 +133,5 @@ export const FILMS = [
   inThisTownNobodyStepsOffTheCarpet,
   thePlayerWhoOnlyWalkedInStraightLines,
   thePrisonersDilemmaExplainedUsingMinecraft,
-  wardenTown,
+  thePlayerWhoMinedInTheDark,
 ];

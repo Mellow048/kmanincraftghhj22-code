@@ -38,3 +38,20 @@ Use `shot.hud` for crisp viewer-facing chat or timers. For diegetic signs and pr
 - **Above Heads:** `<ServerPlayer nameTag="Anna" badge={hit ? "!" : undefined} />` — stays crisp at ~`2.25m` above feet with `nameTagYaw` angled toward the camera!
 - **Bottom/Side Chat:** `<ServerChatBox lines={...} position={...} />` placed in world space or offset cleanly in the upper 55% so it **NEVER collides with bottom captions (`y: 0.67`)**.
 - **In-World Readables:** `<Clock3AM time="3:00 AM" />` or a sign, if physically present in the world.
+
+---
+
+## 4. HARD OWNER RULE: ZERO "BELIEVE ME BRO" STORYTELLING (SHOW EVERYTHING ON SCREEN)
+
+This is a **visual medium**, not a podcast. If the narrator claims something happened and the viewer cannot literally see it happening on screen in that exact shot, the shot is a **REJECT**.
+
+1. **Every narrated object MUST exist in the shot and actually work.**
+   - If the narrator says *"fifty blazing torches"* or *"smashed every prank torch"* → those torches MUST visibly cover the walls, **dynamically light up the night scene** (never stay dark at night and randomly snap to daylight), and **visibly shatter with particles** when smashed.
+   - If the narrator says *"never placed a torch"* or *"broke torches"* → literally show the player **holding the pickaxe IN their hand** (never floating beside them!) smashing a torch off a cave wall or mining in darkness.
+2. **Never force sadness with empty narration — PROVE the human truth visually.**
+   - If a character has a medical condition, **show the doctor handing them readable diagnosis papers** (`clinic` zone), **show them physically dimming their monitor brightness slider** (`100% -> 15%`), and **show the real consequence** (e.g., bumping into their own doorframe in the dark!).
+3. **Never make the viewer stare at the back of a monitor reading chat logs.**
+   - During explanation beats ("he told the owner everything"), cut to **expressive front-3/4 portraits and visual flashbacks** of what is being explained — never a static back-of-monitor shot with text.
+4. **Props MUST be attached to hands & actors MUST face what they interact with.**
+   - Pickaxes, torches, papers, discs, and blocks must move rigidly with the actor's hand — never float in mid-air or fly across the room.
+   - Never turn an actor away from a chest, door, or desk just to face the camera; keep them facing the prop and put the camera at a 3/4 side angle.
