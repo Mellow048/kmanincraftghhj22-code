@@ -37,7 +37,7 @@ seconds. Rebuild the narration and one `build` moves every sound with it.
 The music is made here too, one mood for each stretch of the story. Or it is ONE RECORDED TRACK, when the
 owner has chosen one: the sheet names the file in `music.track`, and it plays instead of the written moods.
 
-    "music": { "track": "Topics/InThisTown/InThisTownMusic.aac", "gain": -16, "sections": [
+    "music": { "track": "assets/music/InThisTownMusic.aac", "gain": -16, "sections": [
         { "from": "1.wake", "mood": "town" },                   the track, from the first frame
         { "from": "11.moon", "mood": "none" },                  silence: the held breath before the reveal
         { "from": "11.eye", "mood": "dark", "gain": -3 } ] }    back, 3 dB lower
@@ -52,7 +52,7 @@ sheet that does not play it, and `draft` writes it in.
 Every level is in dB AGAINST THE VOICE, as a phone speaker plays it: 0 is as loud as the
 voice, -10 is clear, under -18 nobody hears it. `build` measures the result and prints it,
 because whoever runs this may not be able to listen. The guide for a topic's films is in
-the topic's folder (Topics/InThisTown/SOUND.md).
+the topic's folder (e.g. `topics/in-this-town/SOUND.md`, `topics/server-lore/SOUND.md`, `topics/explainer/SOUND.md`).
 
 Needs Python 3.9+, numpy, and ffmpeg (system ffmpeg, or `pip install imageio-ffmpeg`).
 `pip install pillow` adds the timeline picture. Rendering a film needs none of this:
@@ -1825,6 +1825,18 @@ def file_hash(path: str) -> str:
 
 
 def paths(film: str) -> dict:
+    proj = os.path.join(ROOT, "projects", film)
+    if os.path.isdir(proj):
+        audio = os.path.join(proj, "audio")
+        return {
+            "video": proj,
+            "timing": os.path.join(audio, "timing.json"),
+            "sheet": os.path.join(proj, "sound.json"),
+            "lock": os.path.join(proj, "sound.lock.json"),
+            "voice": os.path.join(audio, "narration.mp3"),
+            "mix": os.path.join(audio, "mix.mp3"),
+            "out": os.path.join(ROOT, "out", "sound", film),
+        }
     video = os.path.join(ROOT, "src", "videos", film)
     audio = os.path.join(ROOT, "public", "audio", film)
     return {

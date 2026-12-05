@@ -45,9 +45,18 @@ SR_ALIGN = 16000
 SR_OUT = 44100
 
 
+def project_dir(slug: str) -> str:
+    p = os.path.join(ROOT, "projects", slug)
+    return p if os.path.isdir(p) else os.path.join(ROOT, "src", "videos", slug)
+
+
+def is_mc_project(slug: str) -> bool:
+    return os.path.isdir(os.path.join(ROOT, "projects", slug))
+
+
 # ----------------------------------------------------------------------------- script
 def read_script(slug: str):
-    path = os.path.join(ROOT, "src", "videos", slug, "narration.md")
+    path = os.path.join(project_dir(slug), "narration.md")
     if not os.path.exists(path):
         sys.exit(f"No script at {os.path.relpath(path, ROOT)}")
     raw = open(path, encoding="utf8").read()
@@ -156,12 +165,80 @@ def speech_span(x, rate: int):
     return int(a), int(b)
 
 
+def keep_intervals(x, rate: int, a: int, b: int, max_pause: float):
+    """Return [(s_sec, e_sec), ...] inside [a, b] with internal dead silences capped to max_pause natural sec."""
+    if max_pause <= 0 or b <= a:
+        return [(a / rate, b / rate)], 0
+    hop = rate // 100
+    xa = x[a:b]
+    n = len(xa) // hop
+    if n == 0:
+        return [(a / rate, b / rate)], 0
+    rms = np.sqrt(np.mean(xa[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    floor = max(rms.max() * 10 ** (-38 / 20), 10 ** (-52 / 20))
+    quiet = rms <= floor
+    base_sec = a / rate
+    half_keep = max(0.08, max_pause * 0.5)
+    keeps = []
+    cur = 0.0
+    trimmed = 0
+    i = 0
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j < len(quiet) and quiet[j]:
+                j += 1
+            q0, q1 = i * 0.01, j * 0.01
+            if q1 - q0 > max_pause:
+                cut_start = q0 + half_keep
+                cut_end = q1 - half_keep
+                if cut_end > cut_start + 0.02:
+                    if cut_start > cur:
+                        keeps.append((base_sec + cur, base_sec + cut_start))
+                    cur = cut_end
+                    trimmed += 1
+            i = j
+        else:
+            i += 1
+    end_sec = (b - a) / rate
+    if end_sec > cur:
+        keeps.append((base_sec + cur, base_sec + end_sec))
+    return (keeps or [(a / rate, b / rate)]), trimmed
+
+
+def concat_intervals(x, rate: int, intervals):
+    """Splice selected [s, e] second spans from waveform x with a 4 ms clickless taper."""
+    fade = max(1, int(0.004 * rate))
+    parts = []
+    for s, e in intervals:
+        piece = x[int(round(s * rate)) : int(round(e * rate))].copy()
+        if len(piece) > 2 * fade:
+            piece[:fade] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)
+            piece[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+        if len(piece):
+            parts.append(piece)
+    return np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)
+
+
+def atempo_pcm(x, rate: int, tempo: float):
+    """Apply ffmpeg pitch-preserving atempo to an in-memory mono float32 array."""
+    if abs(tempo - 1.0) <= 1e-3:
+        return x.astype(np.float32, copy=True)
+    out = subprocess.run(
+        [ffmpeg_exe(), "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
+         "-af", f"atempo={tempo:.4f}", "-f", "f32le", "-"],
+        input=x.astype(np.float32).tobytes(), check=True, capture_output=True,
+    ).stdout
+    return np.frombuffer(out, dtype=np.float32).copy()
+
+
 def find_raw(slug: str, clip: str):
-    base = os.path.join(ROOT, "public", "audio", slug, "raw")
-    for ext in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
-        p = os.path.join(base, clip + ext)
-        if os.path.exists(p):
-            return p
+    bases = [os.path.join(ROOT, "projects", slug, "audio", "raw"), os.path.join(ROOT, "public", "audio", slug, "raw")]
+    for base in bases:
+        for ext in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
+            p = os.path.join(base, clip + ext)
+            if os.path.exists(p):
+                return p
     return None
 
 
@@ -197,7 +274,6 @@ SAY = {
     "clocktower": "K L AA K T AW ER",
     "griefer": "G R IY F ER",
     "griefers": "G R IY F ER Z",
-    "sculk": "S K AH L K",
     "shrinkflation": "SH R IH NG K F L EY SH AH N",
     "redeyed": "R EH D AY D",
     "mlg": "EH M EH L JH IY",
@@ -271,6 +347,9 @@ SAY = {
     "despawned": "D IH S P AO N D",
     "despawning": "D IH S P AO N IH NG",
     "nametag": "N EY M T AE G",
+    "zombified": "Z AA M B AH F AY D",
+    "highfive": "HH AY F AY V",
+    "sixblock": "S IH K S B L AA K",
 }
 
 def assembled_spans(raw, count, length):
@@ -396,7 +475,7 @@ def spread(words, start: float, end: float):
 
 
 # ----------------------------------------------------------------------------- build
-def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps: int, tail: float, lead: float, require_alignment: bool = False):
+def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps: int, tail: float, lead: float, require_alignment: bool = False, max_pause: float = 0.43):
     if estimate and require_alignment:
         sys.exit("--estimate is a draft; --require-alignment needs recordings.")
     if not estimate and np is None:
@@ -407,6 +486,8 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
 
     words_out, cue_first_word, clip_info = [], [], []
     measured = False
+    clip_starts_word = set()
+    total_trimmed = 0
 
     if estimate:
         t = 0.0
@@ -414,6 +495,7 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         total_weight = sum(weight(w) for c in all_cues for w in spoken_words(c["text"]))
         per_weight = (n_words / wpm * 60.0) / total_weight
         for clip in clips:
+            clip_starts_word.add(len(words_out))
             for cue in clip["cues"]:
                 cue_first_word.append(len(words_out))
                 for w in spoken_words(cue["text"]):
@@ -430,33 +512,55 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
             if not p:
                 sys.exit(f"Missing recording for clip {clip['name']}: public/audio/{slug}/raw/{clip['name']}.mp3")
             raws.append(p)
-        # Pass 1: natural pace, to choose one tempo for the whole film.
+        # Pass 1: natural pace (excluding dead TTS gaps > max_pause * 1.4), to choose one tempo for the whole film.
         natural = 0.0
+        pass1_cap = max_pause * 1.4 if max_pause > 0 else 0.0
         for p in raws:
             x = decode(p, SR_ALIGN)
             a, b = speech_span(x, SR_ALIGN)
-            natural += (b - a) / SR_ALIGN
+            has_pre = os.path.exists(os.path.splitext(p)[0] + ".words.json")
+            if pass1_cap > 0 and not has_pre:
+                ivs, _ = keep_intervals(x, SR_ALIGN, a, b, pass1_cap)
+                natural += sum(e - s for s, e in ivs)
+            else:
+                natural += (b - a) / SR_ALIGN
         natural_wpm = n_words / natural * 60.0
         tempo = 1.0 if tempo_arg == "1" else (float(tempo_arg) if tempo_arg != "auto" else min(1.6, max(1.0, wpm / natural_wpm)))
         print(f"  voice as recorded: {natural_wpm:.0f} words/min over {natural:.1f}s  ->  tempo x{tempo:.3f}")
 
-        # Pass 2: find each word at the pace it was recorded (the aligner was trained on natural speech),
-        # then speed the clip up. A tempo change moves every word time by the same factor.
+        # Pass 2: cap internal dead pauses so Edge-TTS sentence breaks never stall 0.8s+, align on compacted audio,
+        # then apply pitch-preserving tempo change.
         track, t = [], 0.0
+        total_trimmed = 0
         for clip, p in zip(clips, raws):
-            # `# clip 10-sub wait 1.0` holds a second of silence before the clip: breathing room.
+            # `# clip 10-sub wait 1.0` holds silence intentionally before the clip: breathing room.
             if clip.get("wait"):
                 track.append(np.zeros(int(clip["wait"] * SR_OUT), dtype=np.float32))
                 t += clip["wait"]
             xn = decode(p, SR_ALIGN)
             a, b = speech_span(xn, SR_ALIGN)
-            natural_dur = (b - a) / SR_ALIGN
+            raw_dur = (b - a) / SR_ALIGN
             clip_words = [w for cue in clip["cues"] for w in spoken_words(cue["text"])]
             interpolated = []
-            spans = assembled_spans(p, len(clip_words), natural_dur)
+            spans = assembled_spans(p, len(clip_words), raw_dur)
+            n_trim = 0
+            if spans is None and max_pause > 0:
+                nat_cap = max(0.25, max_pause * tempo)
+                intervals, n_trim = keep_intervals(xn, SR_ALIGN, a, b, nat_cap)
+                total_trimmed += n_trim
+                if n_trim > 0:
+                    xn_use = concat_intervals(xn, SR_ALIGN, intervals)
+                    x44 = decode(p, SR_OUT)
+                    xo = atempo_pcm(concat_intervals(x44, SR_OUT, intervals), SR_OUT, tempo)
+                else:
+                    xn_use = xn[a:b]
+                    xo = decode(p, SR_OUT, tempo, start=a / SR_ALIGN, end=b / SR_ALIGN)
+            else:
+                xn_use = xn[a:b]
+                xo = decode(p, SR_OUT, tempo, start=a / SR_ALIGN, end=b / SR_ALIGN)
+            natural_dur = len(xn_use) / SR_ALIGN
             if spans is None:
-                spans = align(xn[a:b], clip_words, strict=require_alignment, interpolated=interpolated)
-            xo = decode(p, SR_OUT, tempo, start=a / SR_ALIGN, end=b / SR_ALIGN)
+                spans = align(xn_use, clip_words, strict=require_alignment, interpolated=interpolated)
             dur = len(xo) / SR_OUT
             how = "interpolated" if interpolated else "aligned"
             if spans is not None:
@@ -471,6 +575,7 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
                 how = "estimated"
             else:
                 measured = True
+            clip_starts_word.add(len(words_out))
             i = 0
             for cue in clip["cues"]:
                 cue_first_word.append(len(words_out))
@@ -482,7 +587,8 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
             if how == "interpolated":
                 info["interpolatedWords"] = interpolated
             clip_info.append(info)
-            print(f"  {clip['name']:<14} {dur:6.2f}s  {len(clip_words):3d} words  {how}")
+            trim_note = f"  (-{n_trim} pauses)" if n_trim else ""
+            print(f"  {clip['name']:<14} {dur:6.2f}s  {len(clip_words):3d} words  {how}{trim_note}")
             fade = int(0.004 * SR_OUT)
             xo[:fade] *= np.linspace(0, 1, fade)
             xo[-fade:] *= np.linspace(1, 0, fade)
@@ -492,15 +598,31 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         audio = np.concatenate(track[:-1])
         peak = float(np.max(np.abs(audio))) or 1.0
         audio = audio / peak * 0.89
-        out_dir = os.path.join(ROOT, "public", "audio", slug)
-        os.makedirs(out_dir, exist_ok=True)
-        out_path = os.path.join(out_dir, "narration.mp3")
-        subprocess.run(
-            [ffmpeg_exe(), "-v", "error", "-y", "-f", "f32le", "-ar", str(SR_OUT), "-ac", "1", "-i", "-",
-             "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", str(SR_OUT), "-b:a", "160k", out_path],
-            input=audio.astype(np.float32).tobytes(), check=True,
-        )
-        audio_rel = f"audio/{slug}/narration.mp3"
+        if is_mc_project(slug):
+            out_dir = os.path.join(ROOT, "projects", slug, "audio")
+            os.makedirs(out_dir, exist_ok=True)
+            out_path = os.path.join(out_dir, "narration.mp3")
+            wav_path = os.path.join(out_dir, "vo.wav")
+            subprocess.run(
+                [ffmpeg_exe(), "-v", "error", "-y", "-f", "f32le", "-ar", str(SR_OUT), "-ac", "1", "-i", "-",
+                 "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", str(SR_OUT), "-b:a", "160k", out_path],
+                input=audio.astype(np.float32).tobytes(), check=True,
+            )
+            subprocess.run(
+                [ffmpeg_exe(), "-v", "error", "-y", "-i", out_path, "-ar", str(SR_OUT), "-ac", "1", wav_path],
+                check=True,
+            )
+            audio_rel = f"projects/{slug}/audio/narration.mp3"
+        else:
+            out_dir = os.path.join(ROOT, "public", "audio", slug)
+            os.makedirs(out_dir, exist_ok=True)
+            out_path = os.path.join(out_dir, "narration.mp3")
+            subprocess.run(
+                [ffmpeg_exe(), "-v", "error", "-y", "-f", "f32le", "-ar", str(SR_OUT), "-ac", "1", "-i", "-",
+                 "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", str(SR_OUT), "-b:a", "160k", out_path],
+                input=audio.astype(np.float32).tobytes(), check=True,
+            )
+            audio_rel = f"audio/{slug}/narration.mp3"
 
     # Cuts land a hair before the first word of each line, on a frame boundary.
     q = lambda x: round(x * fps) / fps
@@ -531,15 +653,47 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         "cues": cues,
         "words": [{"w": w["w"], "s": round(w["s"], 3), "e": round(w["e"], 3)} for w in words_out],
     }
-    out = os.path.join(ROOT, "src", "videos", slug, "timing.json")
+    if is_mc_project(slug):
+        adir = os.path.join(ROOT, "projects", slug, "audio")
+        os.makedirs(adir, exist_ok=True)
+        out = os.path.join(adir, "timing.json")
+        with open(os.path.join(adir, "words.json"), "w", encoding="utf8") as f:
+            json.dump(timing["words"], f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        # Also write frame-aligned anim/shots.json for mcshort
+        anim_dir = os.path.join(ROOT, "projects", slug, "anim")
+        os.makedirs(anim_dir, exist_ok=True)
+        shots_out = []
+        for idx, c in enumerate(cues):
+            a_f = 0 if idx == 0 else int(round(c["start"] * fps))
+            b_f = int(round(c["end"] * fps)) - 1
+            if shots_out and a_f <= shots_out[-1]["b"]:
+                a_f = shots_out[-1]["b"] + 1
+            b_f = max(a_f + 1, b_f)
+            shots_out.append({"id": f"{idx + 1:02d}", "a": a_f, "b": b_f, "trans": "cut", "cam": "wide", "cues": []})
+        with open(os.path.join(anim_dir, "shots.json"), "w", encoding="utf8") as f:
+            json.dump({"fps": fps, "shots": shots_out}, f, indent=1)
+            f.write("\n")
+    else:
+        out = os.path.join(ROOT, "src", "videos", slug, "timing.json")
     with open(out, "w", encoding="utf8") as f:
         json.dump(timing, f, indent=1, ensure_ascii=False)
         f.write("\n")
 
     durs = sorted(c["end"] - c["start"] for c in cues)
+    int_gaps = [
+        (words_out[k]["s"] - words_out[k - 1]["e"], words_out[k - 1]["w"], words_out[k]["w"], round(words_out[k]["s"], 2))
+        for k in range(1, len(words_out))
+        if k not in clip_starts_word
+    ]
+    max_int = max((g[0] for g in int_gaps), default=0.0)
     print(f"\n  {len(cues)} shots, {n_words} words, {end:.1f}s, {timing['wordsPerMinute']:.0f} words/min"
           f" (word times: {timing['wordTiming']})")
     print(f"  shot length: shortest {durs[0]:.2f}s, median {durs[len(durs)//2]:.2f}s, longest {durs[-1]:.2f}s")
+    print(f"  pauses: max internal {max_int:.2f}s" + (f" (trimmed {total_trimmed} TTS dead gaps > {max_pause:.2f}s)" if max_pause > 0 else ""))
+    over = [g for g in int_gaps if max_pause > 0 and g[0] > max(0.55, max_pause + 0.15)]
+    for g, w0, w1, at_s in over:
+        print(f"  ! long internal pause {g:.2f}s at {at_s:.2f}s ({w0} -> {w1})")
     long = [c for c in cues if c["end"] - c["start"] > 6.0]
     for c in long:
         print(f"  ! {c['id']} runs {c['end']-c['start']:.1f}s — split the line into two shots")
@@ -566,7 +720,8 @@ if __name__ == "__main__":
     b = sub.add_parser("build"); b.add_argument("film")
     b.add_argument("--wpm", type=float, default=255.0, help="target pace; the voice is sped up to reach it (default 255)")
     b.add_argument("--tempo", default="auto", help="'auto' (reach --wpm, at most x1.6), or a number such as 1.3")
-    b.add_argument("--gap", type=float, default=0.42, help="seconds of air between two clips (default 0.42 for natural breath pauses)")
+    b.add_argument("--gap", type=float, default=0.10, help="seconds of air between two clips (default 0.10 for snappy Shorts pacing)")
+    b.add_argument("--max-pause", type=float, default=0.43, help="cap internal dead-air pauses at this many output seconds (0 = off; default 0.43 gives ~0.4-0.5s sentence breaks)")
     b.add_argument("--estimate", action="store_true", help="no recordings yet: time the words from --wpm alone")
     b.add_argument("--require-alignment", action="store_true", help="stop before replacing any output if any recorded word needs an estimate")
     b.add_argument("--fps", type=int, default=30)
@@ -576,4 +731,4 @@ if __name__ == "__main__":
     if args.cmd == "clips":
         list_clips(args.film)
     else:
-        build(args.film, args.wpm, args.tempo, args.gap, args.estimate, args.fps, args.tail, args.lead, args.require_alignment)
+        build(args.film, args.wpm, args.tempo, args.gap, args.estimate, args.fps, args.tail, args.lead, args.require_alignment, args.max_pause)

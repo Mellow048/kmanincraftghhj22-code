@@ -1,0 +1,800 @@
+"""mcshort.autokey: first-pass keys for every shot from a compact spec, so keying agents only fix what is left.
+
+Spec: projects/<slug>/anim/autokey.json (skeleton: `autokey.py <slug> --skeleton`; MC_LANG -> autokey.<lang>.json)
+{
+  "cast": {"ruby": {"skin": "ruby", "h": 1.8}, "kid": {"skin": "ruby", "h": 1.35, "scale": 0.75}},
+  "shots": {
+    "02": {
+      "set": "<stage set id>",                      optional; default anchors.json shotSets[sid] / defaultSet
+      "cam": {"from": "T1-row" | "02" | {"pos": [..], "look": [..], "fov": 50},
+              "move": <one of MOVES>,  "amt": <see MOVES>,   or "moves": [{move, amt, start, end, ease}, ...],
+              "start": 0, "end": "end", "ease": "inOut", "fov": 50, "fov2": 45, "eye": "<fig id>",
+              "shake": [{"f": "@BOOM", "amp": 0.3, "len": 12}]},   impact shakes (direction `shake`)
+      "figs": {"ruby": {"at": "T1.m0" | [x, y, z], "facing": "cam" | <deg> | "<fig id>",
+                        "look": "cam" | "<fig id>" | null,
+                        "walk": {"via": [[x,y,z], ...] | ["spot", ...], "start": "@word", "speed": 0.12}}},
+      "acts": {"ruby": [{"kind": "point", "f": "@MINED-2", "len": 20, "target": "cam" | "<fig id>" | [x,y,z]}]},
+      "frame": ["ruby"],          figures auto-fit keeps inside the Shorts safe zone (default: every fig)
+      "fit": true,                false = leave the camera exactly as specified
+      "raw": {...}                extra direction fields merged verbatim (waves, mines, rims, grade, fx ...)
+      "compose": {                what the row says the frame SHOWS (gate.py checks it; write it from the SHOTLIST row)
+        "see": [{"id": "<fig id>", "min": 0.25, "f": ["@word", "end"]},     figure on screen, >= 25 % of frame height
+                {"name": "egg", "at": "anchor" | [x, y, z], "f": [72, 95]}], a point (prop, landmark) on screen, unblocked
+        "count": {"min": 4, "f": ["@families", "end"]},   at least 4 figures on screen (a crowd)
+        "open": true}             frame 0 must show a figure or a `see` point (default true)
+    }
+  }
+}
+Frames anywhere: int (shot-local), "@word", "@word+3", "@word#2-4", "mid", "end", "end-6" (core.F).
+A shot with no spec entry gets a placeholder (anchor camera, no cast).
+
+Use from a section module:  env, d, figs = auto("07"); d["acts"]["ruby"].append({...}); S.shot("07", env, d, figs=figs)
+or all at once:             apply(S, ["07", "08"])
+CLI (repo root):
+  python scripts/mcshort/autokey.py <slug> --skeleton          write anim/autokey.json for every shot (camera only)
+  python scripts/mcshort/autokey.py <slug> [sid,sid | 31-39] [--base auto] [--no-gate] [--fresh]
+                                                               build base <slug>/auto: spec shots keyed, rest placeholders,
+                                                               then the safe-zone check and the staging gate. With a sid
+                                                               list, only those are re-keyed: other keyed shots already in
+                                                               the base are kept (--fresh: rebuild them as placeholders)
+"""
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from mcshort import cam_director, core  # noqa: E402
+from mcshort.core import F, N, PLAYER, ZONE, cam, face, fig_box, lerp, named_cam, set_for, spot  # noqa: E402
+from mcshort.motion import T, route, still  # noqa: E402
+
+SPEC = {}
+_PREV_CAM = {}
+_PREV_POSE = {}
+EYE = 0.89          # eye height / figure height
+
+# move -> default amount (see ENGINE_API "Camera moves"): push/pull/drift/dolly_zoom/reveal = fraction of the
+# camera-subject distance; orbit/arc/pan/whip/tilt = degrees (+ = left / up); rise/drop/crane/truck = blocks
+# (truck + = right); zoom/crash/punch = fraction the fov narrows (- widens); handheld = wobble in blocks; track = follow
+MOVES = {"hold": 0.0, "drift": 0.04, "push": 0.22, "pull": 0.22, "orbit": 14.0, "pan": 10.0, "rise": 1.0, "drop": 1.0,
+         "track": 1.0, "truck": 1.5, "tilt": 12.0, "zoom": 0.25, "crash": 0.45, "crane": 1.5, "arc": 30.0,
+         "dolly_zoom": 0.6, "whip": 70.0, "reveal": 0.35, "handheld": 0.05, "punch": 0.3,
+         "glide": 0.0, "fly": 0.0, "retarget": 0.0}
+# moves drawn as sampled keys (a curve, or a fov that is not linear in the distance); the rest are one eased key
+SAMPLED = {"arc", "whip", "tilt", "dolly_zoom", "fly", "glide"}
+# short by default: these end `LEN` frames after their start unless the spec gives "end"
+LEN = {"whip": 8, "crash": 6}
+EASES = {"linear": lambda t: t,
+         "inOut": lambda t: 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2,
+         "cubicOut": lambda t: 1 - (1 - t) ** 3,
+         "expoOut": lambda t: 1 if t >= 1 else 1 - 2 ** (-10 * t),
+         "expoIn": lambda t: 0 if t <= 0 else 2 ** (10 * t - 10),
+         "backOut": lambda t: 1 + 2.9 * (t - 1) ** 3 + 1.9 * (t - 1) ** 2}
+
+
+def load(path=None):
+    p = Path(path) if path else core._lang_file(core.P / "anim", "autokey", "json")
+    SPEC.clear()
+    _PREV_CAM.clear()
+    _PREV_POSE.clear()
+    if p.exists():
+        SPEC.update(json.loads(p.read_text(encoding="utf-8")))
+    SPEC.setdefault("cast", {})
+    SPEC.setdefault("shots", {})
+    SPEC.setdefault("world", {})
+    defs = SPEC.get("defaults") or {}
+    cont = SPEC.get("continuous", defs.get("continuous"))
+    d = core.CFG.setdefault("direction", {})
+    if cont:
+        SPEC["continuous"] = True
+        d.setdefault("continuous", True)
+        d.setdefault("maxCuts", SPEC.get("maxCuts", defs.get("maxCuts", 1)))
+    topic = core.CFG.get("topic")
+    topic_defaults = {
+        "explainer": {"shader": "explainer-clean", "cameraStyle": "explainer", "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"}},
+        "server-lore": {"shader": "server-shaders", "cameraStyle": "server-lore", "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"}},
+    }.get(topic or "", {})
+    for k in ("shader", "cameraStyle", "captions"):
+        val = SPEC.get(k, defs.get(k, topic_defaults.get(k)))
+        if val is not None:
+            d.setdefault(k, val)
+    if not path:                                     # one file per keying agent: anim/autokey/sec<n>.json (its own shots)
+        lang = os.environ.get("MC_LANG")
+        for f in sorted((core.P / os.environ.get("MC_AUTOKEY_DIR", "anim/autokey")).glob("*.json")):
+            if f.stem.count(".") and lang and not f.stem.endswith("." + lang):
+                continue
+            part = json.loads(f.read_text(encoding="utf-8"))
+            SPEC["cast"].update(part.get("cast", {}))
+            SPEC["shots"].update(part.get("shots", {}))
+            if part.get("prefix"):
+                SPEC.setdefault("prefix", part["prefix"])
+    return SPEC
+
+
+def _pt(v):
+    return spot(v) if isinstance(v, str) else list(v)
+
+
+def _cam_pt(v):
+    if isinstance(v, str):
+        nc = named_cam(v)
+        return list(nc[0]) if nc else spot(v)
+    return list(v)
+
+
+def _compose(sid, c):
+    """compose spec -> shot-local frames and points for gate.py (COMPOSE rules)"""
+    def rng(r):
+        r = r or [0, "end"]
+        return [F(sid, r[0]), F(sid, r[1], N(sid) - 1)]
+    out = {"open": c.get("open", True), "see": []}
+    for it in c.get("see") or []:
+        q = {k: v for k, v in it.items() if k not in ("f", "at")}
+        q["f"] = rng(it.get("f"))
+        if "at" in it:
+            q["at"] = _pt(it["at"])
+        out["see"].append(q)
+    if c.get("count"):
+        out["count"] = {"min": int(c["count"]["min"]), "f": rng(c["count"].get("f"))}
+    return out
+
+
+def _rot_y(v, deg):
+    a = math.radians(deg)
+    return [v[0] * math.cos(a) - v[2] * math.sin(a), v[1], v[0] * math.sin(a) + v[2] * math.cos(a)]
+
+
+def _base_cam(sid, c, allow_prev=True):
+    src = c.get("from", "prev" if allow_prev and SPEC.get("continuous") and not c.get("cut") and core.prv(sid) in _PREV_CAM else sid)
+    if src == "prev":
+        ps = core.prv(sid)
+        if ps in _PREV_CAM:
+            p0, l0, f0 = _PREV_CAM[ps]
+            return list(p0), list(l0), c.get("fov", f0)
+    if isinstance(src, dict):
+        return list(src["pos"]), list(src["look"]), src.get("fov", 50)
+    if "pos" in c and "look" in c:
+        return list(c["pos"]), list(c["look"]), c.get("fov", 50)
+    got = named_cam(src) or named_cam(sid)
+    if got:
+        p, l, f = got
+        return list(p), list(l), c.get("fov", f)
+    if cam_director.is_director_cam(c) or SPEC.get("cameraEngine") == "sketch":
+        return [0.0, 1.8, 4.0], [0.0, 1.2, 0.0], c.get("fov", 44)
+    assert got, f"{sid}: camera {src!r} is not in anchors.json cameras (and the shot has no camera of its own)"
+
+
+def _merged_figs(sid, s, base):
+    """Put shot-local `s['figs']` first so cast[0] is always the shot lead, then merge remaining `world` extras."""
+    hide = set(s.get("hide") or [])
+    w = (SPEC.get("world") or {}).get(base, {}).get("figs") or {}
+    out = {}
+    for fid, fs in (s.get("figs") or {}).items():
+        if fid not in hide:
+            out[fid] = {**w.get(fid, {}), **fs}
+    for fid, fs in w.items():
+        if fid not in hide and fid not in out:
+            out[fid] = dict(fs)
+    return out
+
+
+def _figs(sid, s, base=None):
+    """{id: keys}, {id: height}, mobs for the set copy"""
+    keys, heights, mobs = {}, {}, []
+    n = N(sid)
+    cast = SPEC["cast"]
+    fmap = _merged_figs(sid, s, base) if base else (s.get("figs") or {})
+    pos0 = {}
+    for fid, fs in fmap.items():
+        pos0[fid] = _pt(fs["walk"]["via"][0]) if fs.get("walk") else _pt(fs["at"])
+    camp = _base_cam(sid, s.get("cam") or {}, allow_prev=not s.get("cut"))[0]
+    for fid, fs in fmap.items():
+        cf = cast.get(fid, {})
+        h = cf.get("h", 1.8)
+        at = pos0[fid]
+        fc = fs.get("facing", "cam")
+        if fc == "cam":
+            fc = face(at, camp)
+        elif isinstance(fc, str):
+            fc = face(at, pos0[fc])
+        look = fs.get("look")
+        if look == "cam":
+            look = camp
+        elif isinstance(look, str):
+            if look in pos0:
+                o = pos0[look]
+                look = [o[0], o[1] + cast.get(look, {}).get("h", 1.8) * EYE, o[2]]
+            else:
+                look = None
+        if fs.get("walk"):
+            w = fs["walk"]
+            k = route([_pt(p) for p in w["via"]], F(sid, w.get("start", 0)), w.get("speed", 0.12), n + T, facing0=fc)
+        else:
+            k = still(at, fc, n, look=look)
+        if look and fs.get("walk"):
+            for x in k:
+                x["look"] = look
+        if cf.get("scale"):
+            for x in k:
+                x["scale"] = cf["scale"]
+        keys[fid] = k
+        heights[fid] = h
+        if cf.get("mob") and cf["mob"] != "player":     # cast entry {"mob": "witch"} places that mob, not a player
+            m = {"id": fid, "mob": cf["mob"], "at": at, "facing": k[0]["facing"], "action": "idle"}
+            if cf.get("overlays"):
+                m["overlays"] = cf["overlays"]
+        else:
+            m = PLAYER(fid, cf.get("skin", fid), at, k[0]["facing"], baby=cf.get("baby", False))
+        mobs.append(m)
+    return keys, heights, mobs
+
+
+def _right(d):
+    r = [-d[2], 0.0, d[0]]
+    n = math.hypot(r[0], r[2]) or 1.0
+    return [r[0] / n, 0.0, r[2] / n]
+
+
+def _target(mv, amt, k, pos, look, fov, c):
+    """camera state k (0..1) of the way through one move from (pos, look, fov)"""
+    d = [a - b for a, b in zip(look, pos)]
+    a = amt * k
+    p2, l2, f2 = list(pos), list(look), fov
+    if mv in ("push", "drift"):
+        p2 = [p + v * a for p, v in zip(pos, d)]
+    elif mv == "pull":
+        p2 = [p - v * a for p, v in zip(pos, d)]
+    elif mv == "orbit":
+        p2 = [l + r for l, r in zip(look, _rot_y([-x for x in d], a))]
+    elif mv == "arc":                                   # orbit + push in: a spiral onto the subject
+        p2 = [l + r * (1 - c.get("push", 0.2) * k) for l, r in zip(look, _rot_y([-x for x in d], a))]
+    elif mv in ("pan", "whip"):
+        l2 = [p + r for p, r in zip(pos, _rot_y(d, a))]
+    elif mv in ("rise", "drop"):
+        dy = a if mv == "rise" else -a
+        p2 = [pos[0], pos[1] + dy, pos[2]]
+        l2 = [look[0], look[1] + dy * 0.3, look[2]]
+    elif mv == "truck":                                 # slide sideways, the view stays parallel
+        r = _right(d)
+        p2 = [p + v * a for p, v in zip(pos, r)]
+        l2 = [l + v * a for l, v in zip(look, r)]
+    elif mv == "tilt":                                  # the head tips up (+) or down (-), the camera stays put
+        h, L = math.hypot(d[0], d[2]) or 1e-6, math.sqrt(sum(v * v for v in d))
+        pit = math.atan2(d[1], h) + math.radians(a)
+        pit = max(-1.45, min(1.45, pit))
+        l2 = [pos[0] + d[0] / h * L * math.cos(pit), pos[1] + L * math.sin(pit), pos[2] + d[2] / h * L * math.cos(pit)]
+    elif mv in ("zoom", "crash"):
+        f2 = fov * (1 - a)
+    elif mv == "crane":                                 # up (and a little in), still looking at the subject
+        p2 = [p + v * c.get("push", 0.2) * k for p, v in zip(pos, d)]
+        p2[1] += a
+        l2 = [look[0], look[1] + a * 0.25, look[2]]
+    elif mv == "reveal":                                # back and up: the subject shrinks into its world
+        p2 = [p - v * a for p, v in zip(pos, d)]
+        p2[1] += c.get("up", 1.2) * k
+        l2 = [look[0], look[1] + c.get("up", 1.2) * k * 0.3, look[2]]
+    elif mv == "dolly_zoom":                            # back while the fov narrows: the subject stays, the world stretches
+        p2 = [p - v * a for p, v in zip(pos, d)]
+        f2 = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) / (1 + a)))
+    elif mv in ("fly", "glide"):                        # smooth 3D point-A to point-B camera travel (with optional arc lift)
+        if "pos2" in c:
+            p2 = lerp(pos, _cam_pt(c["pos2"]), k)
+        if c.get("lift"):
+            p2[1] += 4.0 * float(c["lift"]) * k * (1.0 - k)
+        if "aim" in c:
+            l2 = lerp(look, _pt(c["aim"]), k)
+    if "fov2" in c and mv not in ("zoom", "crash", "dolly_zoom"):
+        f2 = fov + (c["fov2"] - fov) * k
+    if "pos2" in c and mv not in ("fly", "glide"):
+        p2 = lerp(p2, _cam_pt(c["pos2"]), k)
+    if "aim" in c and mv not in ("fly", "glide"):
+        l2 = lerp(l2, _pt(c["aim"]), k)
+    return p2, l2, round(f2, 2)
+
+
+def _move(sid, c, pos, look, fov, keys, heights):
+    """camera keys for one shot: `move` (one move) or `moves` (a list run one after another, each from where the last
+    ended: e.g. [{"move": "push", "end": "@word"}, {"move": "whip", "start": "@word"}])"""
+    end = N(sid) + T
+    segs = c.get("moves") or [c]
+    if len(segs) == 1 and segs[0].get("move", "drift") == "track" and keys:
+        ks = []
+        for f in range(0, end + 1, 6):
+            cs = [core.at_frame(k, f) for k in keys.values()]
+            cx = [sum(p[i] for p in cs) / len(cs) for i in range(3)]
+            hy = sum(heights.values()) / len(heights) * 0.6
+            tgt = [cx[0], cx[1] + hy, cx[2]]
+            off = [a - b for a, b in zip(pos, look)]
+            ks.append(cam(f, [t + o for t, o in zip(tgt, off)], tgt, fov, "linear"))
+        if ks[-1]["f"] != end:
+            ks.append(dict(ks[-1], f=end))
+        return ks
+    ks = [cam(0, pos, look, fov)]
+    for sg in segs:
+        mv = sg.get("move", "drift")
+        assert mv in MOVES and mv != "track", f"{sid}: camera move {mv!r} unknown (or `track` inside `moves`)"
+        amt = sg.get("amt", MOVES[mv])
+        f0 = max(F(sid, sg.get("start", 0)), ks[-1]["f"])
+        f1 = F(sid, sg["end"], N(sid) - 1) if "end" in sg else (f0 + LEN[mv] if mv in LEN else N(sid) - 1)
+        f1 = max(f1, f0 + 1)
+        ease = sg.get("ease", "linear" if mv in ("drift", "hold", "handheld") else "expoOut" if mv == "crash" else "inOut")
+        if f0 > ks[-1]["f"]:
+            ks.append(cam(f0, pos, look, fov))
+        if mv == "punch":                               # fov snaps in, holds, springs back past its start and settles
+            fi = f0 + sg.get("in", 4)
+            fh = fi + sg.get("hold", 6)
+            fo = max(F(sid, sg["end"]), fh + 1) if "end" in sg else fh + sg.get("out", 12)
+            ks.append(cam(fi, pos, look, round(fov * (1 - amt), 2), "expoOut"))
+            ks.append(cam(fh, pos, look, round(fov * (1 - amt), 2), "linear"))
+            ks.append(cam(fo, pos, look, fov, sg.get("ease", "backOut")))
+            continue
+        if mv == "handheld":                            # a held camera breathing: small offsets every 6 frames
+            for i, f in enumerate(range(f0 + 6, f1 + 1, 6)):
+                w = [math.sin(i * 1.9 + 0.3), math.sin(i * 1.3 + 2.1) * 0.7, math.sin(i * 2.3 + 1.1)]
+                ks.append(cam(f, [p + v * amt for p, v in zip(pos, w)],
+                              [l + v * amt * 1.6 for l, v in zip(look, w[::-1])], fov, "inOut"))
+            ks.append(cam(f1, pos, look, fov, "inOut"))
+            continue
+        if mv in SAMPLED:
+            for f in range(f0 + 3, f1, 3):
+                p, l, fv = _target(mv, amt, EASES[ease]((f - f0) / (f1 - f0)), pos, look, fov, sg)
+                ks.append(cam(f, p, l, fv, "linear"))
+            pos, look, fov = _target(mv, amt, 1.0, pos, look, fov, sg)
+            ks.append(cam(f1, pos, look, fov, "linear"))
+        else:
+            pos, look, fov = _target(mv, amt, 1.0, pos, look, fov, sg)
+            ks.append(cam(f1, pos, look, fov, ease))
+    if end > ks[-1]["f"]:
+        # Extend subtle final motion for standalone shots, OR lock exact N(sid)-1 state when continuous so next shot matches cleanly
+        if SPEC.get("continuous"):
+            ks.append(cam(end, pos, look, fov, "linear"))
+        else:
+            d_tail = [a - b for a, b in zip(look, pos)]
+            last_mv = segs[-1].get("move", "drift") if segs else "drift"
+            pos_end = pos if last_mv == "hold" else [p + v * 0.03 for p, v in zip(pos, d_tail)]
+            ks.append(cam(end, pos_end, look, fov, "linear"))
+    return ks
+
+
+def _solid(env):
+    try:
+        from mcshort.waves import world_cells
+        return world_cells(env)
+    except Exception:
+        return {}
+
+
+def _inside(cells, p):
+    return (math.floor(p[0]), math.floor(p[1]), math.floor(p[2])) in cells
+
+
+def _set_mobs(env):
+    """Static mob specs {id: (at, facing, h)} from the staged/source set so fit() respects compose.see set mobs."""
+    try:
+        from mcshort.waves import set_file
+        v = json.loads(set_file(env).read_text(encoding="utf-8"))
+        out = {}
+        for m in v.get("mobs") or []:
+            h = 0.9 if m.get("baby") else (1.95 if m.get("mob") in ("villager", "zombie_villager", "witch", "pillager", "vindicator", "evoker") else 1.8)
+            out[m["id"]] = (list(m["at"]), m.get("facing", 0), h)
+        return out
+    except Exception:
+        return {}
+
+
+def _near_solid(cells, p, r=0.35):
+    for dx in (-r, 0.0, r):
+        for dy in (-0.25, 0.0, 0.3):
+            for dz in (-r, 0.0, r):
+                if _inside(cells, [p[0] + dx, p[1] + dy, p[2] + dz]):
+                    return True
+    return False
+
+
+def _boxes(ck, keys, heights, who, n, see_pts=()):
+    out = []
+    for f in list(range(0, n, 3)) + [n - 1]:
+        for fid in who:
+            b = fig_box(ck, keys[fid], f, heights[fid])
+            if b != "hidden":
+                out.append(b)
+        for (fa, fb), pt in see_pts:
+            if fa <= f <= fb:
+                p = core.project(ck, f, pt)
+                out.append((p[0] - 0.03, p[0] + 0.03, p[1] - 0.03, p[1] + 0.03) if p else None)
+    return out
+
+
+def _fits(bx):
+    return all(b is not None and b[0] >= ZONE[0] and b[1] <= ZONE[1] and b[2] >= ZONE[2] and b[3] <= ZONE[3] for b in bx)
+
+
+def fit(sid, ck, keys, heights, who, cells, see_pts=()):
+    """Keep `who` (and compose.see landmarks/mobs) inside the Shorts safe zone without plunging look.y underground:
+    nudge only edge overflows (clamped above ground level), then dolly back, then widen fov."""
+    who = [w for w in who if w in keys]
+    n = N(sid)
+    if (not who and not see_pts) or _fits(_boxes(ck, keys, heights, who, n, see_pts)):
+        return "fit ok"
+    orig_look_y = [k["look"][1] for k in ck]
+    min_floor_y = min(heights[w] * 0.25 for w in who) if who else 0.45
+    notes = []
+    for _ in range(4):                                   # re-aim: only fix zone overflow (never yank foreground feet up to cy=0.42 at background depth)
+        bx = _boxes(ck, keys, heights, who, n, see_pts)
+        if any(b is None for b in bx):
+            break
+        if _fits(bx):
+            break
+        bx0, bx1 = min(b[0] for b in bx), max(b[1] for b in bx)
+        by0, by1 = min(b[2] for b in bx), max(b[3] for b in bx)
+        cx = (bx0 + bx1) / 2
+        dx = (bx0 - ZONE[0]) if bx0 < ZONE[0] else ((bx1 - ZONE[1]) if bx1 > ZONE[1] else (cx - 0.44) * 0.5)
+        if by0 < ZONE[2] and by1 > ZONE[3]:
+            dy = 0.0                                     # taller than zone -> needs dolly-back / widen, not pitching into dirt
+        elif by0 < ZONE[2]:
+            dy = by0 - (ZONE[2] + 0.02)
+        elif by1 > ZONE[3]:
+            dy = by1 - (ZONE[3] - 0.02)
+        else:
+            dy = 0.0
+        if abs(dx) < 0.02 and abs(dy) < 0.02:
+            break
+        for i, k in enumerate(ck):
+            d = [l - p for l, p in zip(k["look"], k["pos"])]
+            dist = math.sqrt(sum(v * v for v in d))
+            th = math.tan(math.radians(k["fov"]) / 2)
+            rt = [-d[2], 0, d[0]]
+            rn = math.sqrt(rt[0] ** 2 + rt[2] ** 2) or 1
+            ny = k["look"][1] - dy * 1.4 * th * dist
+            floor_y = min(orig_look_y[i], min_floor_y)
+            k["look"] = [round(k["look"][0] + rt[0] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3),
+                         round(max(floor_y, ny), 3),
+                         round(k["look"][2] + rt[2] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3)]
+        if "re-aim" not in notes:
+            notes.append("re-aim")
+    for i in range(12):                                  # dolly back
+        if _fits(_boxes(ck, keys, heights, who, n, see_pts)):
+            break
+        moved = False
+        for k in ck:
+            p2 = [l + (p - l) * 1.08 for p, l in zip(k["pos"], k["look"])]
+            if not _near_solid(cells, p2) and abs(p2[0]) <= 24 and abs(p2[2]) <= 24:
+                k["pos"] = [round(v, 3) for v in p2]
+                moved = True
+        if not moved:
+            break
+        notes.append("back") if "back" not in notes else None
+    for i in range(6):                                   # widen
+        if _fits(_boxes(ck, keys, heights, who, n, see_pts)):
+            break
+        for k in ck:
+            k["fov"] = min(75, k["fov"] + 3)
+        notes.append("fov+") if "fov+" not in notes else None
+    ok = _fits(_boxes(ck, keys, heights, who, n, see_pts))
+    return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
+
+
+_FRAME_KEYS = {"f", "f0", "f1", "pop", "break", "bite", "start", "out", "until", "burn", "appear"}
+_FRAME_LISTS = {"hits", "press", "front"}
+_KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback", "click", "cycle", "lit", "lid", "flush"}
+
+
+def _fval(sid, v):
+    if isinstance(v, str) and (v.startswith("@") or v in ("mid", "end") or v.startswith("end") or v.startswith("mid")):
+        return F(sid, v)
+    return v
+
+
+def _resolve_raw(sid, obj):
+    """Resolve @word / mid / end frame expressions inside direction `raw` blocks so JS gets clean integers."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k == "tags" and isinstance(v, list):
+                resolved_tags = []
+                for tg in v:
+                    if isinstance(tg, str) and ":" in tg:
+                        name, _, rest = tg.partition(":")
+                        if "@" in rest and ":" not in rest:
+                            who, _, rng = rest.partition("@")
+                            parts = rng.split("-", 1)
+                            if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                                a, b = int(parts[0]), int(parts[1])
+                            elif len(parts) == 2 and parts[1].isdigit():
+                                a = _fval(sid, "@" + rng)
+                                b = N(sid) + 12
+                            elif len(parts) == 2:
+                                if parts[0].isdigit():
+                                    a = int(parts[0])
+                                else:
+                                    p0 = parts[0] if (parts[0].startswith("@") or parts[0] in ("mid", "end")) else ("@" + parts[0])
+                                    a = _fval(sid, p0)
+                                p1 = parts[1] if (parts[1].startswith("@") or parts[1] in ("mid", "end") or parts[1].isdigit()) else ("@" + parts[1])
+                                b = int(p1) if str(p1).isdigit() else _fval(sid, p1)
+                            else:
+                                p0 = rng if (rng.startswith("@") or rng in ("mid", "end") or rng.isdigit()) else ("@" + rng)
+                                a = int(p0) if str(p0).isdigit() else _fval(sid, p0)
+                                b = N(sid) + 12
+                            resolved_tags.append(f"{name}:{who}@{a}-{b}")
+                            continue
+                        elif ":" in rest:
+                            who, _, rng = rest.partition(":")
+                            if "-" in rng and not rng.startswith("@") or (rng.count("-") == 1 and "@" in rng):
+                                a, b = rng.split("-", 1) if rng.count("-") == 1 else (rng, str(N(sid) + 12))
+                                resolved_tags.append(f"{name}:{who}@{_fval(sid, a)}-{_fval(sid, b)}")
+                            else:
+                                resolved_tags.append(f"{name}:{who}@{_fval(sid, rng)}-{N(sid) + 12}")
+                            continue
+                    resolved_tags.append(tg)
+                out[k] = resolved_tags
+            elif k == "cells" and isinstance(v, list):
+                out[k] = [[*row[:3], _fval(sid, row[3]), *row[4:]] if isinstance(row, list) and len(row) >= 4 else row for row in v]
+            elif k in _FRAME_KEYS:
+                out[k] = _fval(sid, v)
+            elif k in _FRAME_LISTS and isinstance(v, list):
+                out[k] = [_fval(sid, x) for x in v]
+            elif k in _KEYPAIR_LISTS and isinstance(v, list):
+                out[k] = [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in v]
+            else:
+                out[k] = _resolve_raw(sid, v)
+        return out
+    if isinstance(obj, list):
+        return [_resolve_raw(sid, x) for x in obj]
+    return obj
+
+
+def _resolve_act(sid, a, keys, heights, ck):
+    a = dict(a)
+    f = F(sid, a.get("f", 0))
+    a["f"] = f
+    if "f2" in a:
+        a["f2"] = F(sid, a["f2"])
+    if isinstance(a.get("len"), str):
+        a["len"] = max(1, F(sid, a["len"]) - f)
+    t = a.get("target")
+    if t == "cam":
+        a["target"] = [round(v, 3) for v in core.at_frame(ck, f, "pos")]
+    elif isinstance(t, str) and t in keys:
+        p = core.at_frame(keys[t], f)
+        a["target"] = [round(p[0], 3), round(p[1] + heights[t] * EYE, 3), round(p[2], 3)]
+    return a
+
+
+def auto(sid, prefix=None):
+    """(env, d, figs) for one shot from its spec; d is a plain direction dict the caller may extend"""
+    if not SPEC:
+        load()
+    s = SPEC["shots"].get(sid)
+    assert s is not None, f"{sid}: no autokey spec"
+    base = s.get("set") or set_for(sid) or core.A.get("defaultSet")
+    assert base, f"{sid}: no stage set (spec 'set', anchors shotSets or defaultSet)"
+    c = s.get("cam") or {}
+    defs = SPEC.get("defaults") or {}
+    use_sketch = cam_director.is_director_cam(c) or bool(s.get("reveal")) or (SPEC.get("cameraEngine") == "sketch") or (defs.get("cameraEngine") == "sketch")
+    from_prev = (c.get("from") == "prev") or (bool(SPEC.get("continuous")) and not s.get("cut") and "from" not in c and core.prv(sid) in _PREV_CAM)
+    keys, heights, mobs = _figs(sid, s, base=base)
+    set_mobs = _set_mobs(base)
+    cells = _solid(base)
+    whips = []
+    if use_sketch and not ("pos" in c and "look" in c and c.get("move") in ("fly", "glide")):
+        ps = core.prv(sid)
+        prev_pose = None
+        if bool(SPEC.get("continuous", True)) and not s.get("cut") and not c.get("cut") and ps in _PREV_CAM:
+            p0, l0, f0 = _PREV_CAM[ps]
+            prev_pose = dict(_PREV_POSE[ps]) if ps in _PREV_POSE else {"pos": list(p0), "look": list(l0), "fov": float(f0)}
+            prev_pose.update({"pos": list(p0), "look": list(l0), "fov": float(f0)})
+        cam_style = str(SPEC.get("cameraStyle") or defs.get("cameraStyle") or (core.CFG.get("direction") or {}).get("cameraStyle") or "in-this-town")
+        ck, end_pose, whips = cam_director.build_cam_keys(
+            sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True)), camera_style=cam_style
+        )
+        _PREV_POSE[sid] = dict(end_pose)
+        # Re-update any "cam" look targets using real solved frame-0 camera position
+        fmap = _merged_figs(sid, s, base)
+        for fid, fs in fmap.items():
+            if fs.get("look") == "cam" and fid in keys:
+                for k in keys[fid]:
+                    k["look"] = [round(v, 3) for v in ck[0]["pos"]]
+    else:
+        pos, look, fov = _base_cam(sid, c, allow_prev=not s.get("cut"))
+        if c.get("eye") in keys:
+            e = keys[c["eye"]][0]["at"]
+            y = e[1] + heights[c["eye"]] * EYE
+            look = [look[0], look[1] + (y - pos[1]), look[2]]
+            pos = [pos[0], y, pos[2]]
+        ck = _move(sid, c, pos, look, fov, keys, heights)
+    env = base
+    w_props = list((SPEC.get("world") or {}).get(base, {}).get("props") or [])
+    props = w_props + list(s.get("props") or [])         # e.g. [{"id": "pick", "item": "netherite_pickaxe", "heldBy": "griefer"}]: a held item
+    if mobs or props:
+        from mcshort.waves import cast_set
+        props = [{"at": None, "facing": 0, **p} for p in props]
+        env = cast_set(base, f"{prefix or SPEC.get('prefix', 'a')}{sid}", mobs=mobs, props=props)
+        cells = _solid(env)
+    note = "sketch ok" if use_sketch else "no fit"
+    if not use_sketch and s.get("fit", not from_prev) and not s.get("pov") and not from_prev:
+        # Include static set mobs referenced in `frame` or `compose.see`, plus `compose.see` point landmarks
+        fit_keys = dict(keys)
+        fit_heights = dict(heights)
+        for mid, (mat, mfc, mh) in set_mobs.items():
+            if mid not in fit_keys:
+                fit_keys[mid] = still(mat, mfc, N(sid))
+                fit_heights[mid] = mh
+        who = list(s.get("frame") or list((s.get("figs") or {}).keys()) or list(keys))
+        see_pts = []
+        for it in (s.get("compose") or {}).get("see") or []:
+            if it.get("id") and it["id"] in fit_keys and it["id"] not in who:
+                who.append(it["id"])
+            if "at" in it:
+                r = it.get("f") or [0, "end"]
+                see_pts.append(((F(sid, r[0]), F(sid, r[1], N(sid) - 1)), _pt(it["at"])))
+        note = fit(sid, ck, fit_keys, fit_heights, who, cells, see_pts=see_pts)
+    _ca, _cb, _ck = core.seg(ck, N(sid) - 1)
+    _fov_end = _ca["fov"] + (_cb["fov"] - _ca["fov"]) * _ck
+    _PREV_CAM[sid] = (core.at_frame(ck, N(sid) - 1, "pos"), core.at_frame(ck, N(sid) - 1, "look"), _fov_end)
+    d = {"cam": ck}
+    if s.get("cut"):
+        d["cut"] = True
+    if s.get("revisit"):
+        d["revisit"] = True
+    if c.get("shake"):                  # impact shakes: [{"f": "@BOOM", "amp": 0.3, "len": 12}]
+        d["shake"] = [{"f": F(sid, x.get("f", 0)), "amp": x.get("amp", 0.3), "len": x.get("len", 12)} for x in c["shake"]]
+    if not use_sketch:
+        cur_f = 0
+        for sg in (c.get("moves") or [c]):
+            f0 = max(F(sid, sg.get("start", 0)), cur_f)
+            mv = sg.get("move", "drift")
+            f1 = max(f0 + 1, F(sid, sg["end"], N(sid) - 1) if "end" in sg else (f0 + LEN[mv] if mv in LEN else N(sid) - 1))
+            if mv == "whip" or sg.get("blur"):
+                whips.append({"f": f0, "len": max(4, f1 - f0), "dir": sg.get("dir", "h"), "amt": sg.get("blur", 1.0) if not isinstance(sg.get("blur"), bool) else 1.0})
+            cur_f = f1
+    if whips:
+        d["whip"] = whips
+    if s.get("pov"):
+        pvs = s["pov"] if isinstance(s["pov"], list) else [s["pov"]]
+        d["pov"] = [_resolve_raw(sid, pv) for pv in pvs]
+    if keys:
+        d["mobs"] = keys
+    acts = {fid: [_resolve_act(sid, a, keys, heights, ck) for a in lst] for fid, lst in (s.get("acts") or {}).items()}
+    if acts:
+        d["acts"] = acts
+    held = {}
+    for p in props:                       # a held prop is in the hand from frame 0 unless the shot keys `held` itself
+        if p.get("heldBy") and p["heldBy"] not in held:
+            held[p["heldBy"]] = [{"f": 0, "item": p["id"]}]
+    if held:
+        d["held"] = held
+    if s.get("raw"):
+        d.update(_resolve_raw(sid, s["raw"]))
+    if use_sketch:
+        tags = list(d.get("tags") or [])
+        if not any(isinstance(t, str) and t.startswith("lead:") for t in tags):
+            subj = (c.get("shots")[0].get("subject") if c.get("shots") else c.get("subject")) or cam_director._default_subject(s, keys)
+            lid = None
+            if isinstance(subj, str):
+                if subj.startswith("face:"):
+                    lid = subj[5:]
+                elif subj.startswith("two:"):
+                    lid = subj[4:].split(",")[0].strip()
+                elif subj in keys:
+                    lid = subj
+            if not lid or lid not in keys:
+                for it in (s.get("compose") or {}).get("see") or []:
+                    if it.get("id") and it["id"] in keys:
+                        lid = it["id"]
+                        break
+            if lid and lid in keys:
+                tags.append(f"lead:{lid}")
+                d["tags"] = tags
+    if s.get("compose"):
+        d["compose"] = _compose(sid, s["compose"])
+    d["autokey"] = note
+    return env, d, heights
+
+
+def check_eases():
+    """every `ease` in the spec (cam, moves, figs, raw ...) must be one the renderer knows: a typo ("in", "out",
+    "easeInOut") used to surface as a KeyError deep in the gate. Stops with every bad one listed."""
+    bad = []
+
+    def walk(v, path):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k == "ease" and isinstance(x, str) and x not in EASES:
+                    bad.append(f"{path}.ease = {x!r}")
+                else:
+                    walk(x, f"{path}.{k}")
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                walk(x, f"{path}[{i}]")
+    for sid, s in SPEC["shots"].items():
+        walk(s, sid)
+    if bad:
+        raise SystemExit("autokey: unknown ease (valid: " + " | ".join(EASES) + ")\n  " + "\n  ".join(bad))
+
+
+def apply(S, sids=None):
+    """keys every spec shot in `sids` (default: all spec shots not yet in S); returns {sid: fit note}"""
+    if not SPEC:
+        load()
+    check_eases()
+    out = {}
+    for sid in sids if sids is not None else [s for s in core.ORDER if s in SPEC["shots"] and s not in S.D]:
+        env, d, figs = auto(sid)
+        S.shot(sid, env, d, figs=figs)
+        out[sid] = d["autokey"]
+    return out
+
+
+def keep_base(S, only):
+    """a subset run (`autokey.py <slug> 39`) re-keys only those shots: every other keyed shot already in the base is
+    kept as it was, instead of turning into a placeholder (proof run _sbtest 2026-12-02: re-keying 39 wiped 31-38
+    on the storyboard board). Returns the kept shot ids. `--fresh` turns this off."""
+    dj, pj = core.OUT / "direction.json", core.OUT / "plan.json"
+    if not (dj.exists() and pj.exists()):
+        return []
+    old = json.loads(dj.read_text(encoding="utf-8")).get("shots", {})
+    env = {s["shotId"]: s["environmentId"] for s in json.loads(pj.read_text(encoding="utf-8")).get("shots", [])}
+    kept = []
+    for sid in core.ORDER:
+        d = old.get(sid)
+        if sid in only or not d or d.get("placeholder") or sid not in env:
+            continue
+        S.D[sid], S.ENV[sid], S.TRANS[sid] = d, env[sid], core.TRANS[sid]   # stored as built: on_shot already ran
+        S.TEXT[sid] = " ".join(t for t, _ in core.words_in(sid))
+        S.figs[sid] = {}
+        kept.append(sid)
+    return kept
+
+
+def skeleton():
+    """anim/autokey.json with a camera entry per shot (named camera from the shot's camera note, else its own)"""
+    load()
+    names = sorted([n for n in core.CAMS if not n[:2].isdigit()], key=len, reverse=True)
+    for sid in core.ORDER:
+        if sid in SPEC["shots"]:
+            continue
+        src = sid if sid in core.CAMS else next((n for n in names if n in core.CAMNOTE.get(sid, "")), sid)
+        SPEC["shots"][sid] = {"cam": {"from": src, "move": "drift"}, "figs": {}, "acts": {}}
+    p = core.P / "anim/autokey.json"
+    p.write_text(json.dumps(SPEC, indent=1), encoding="utf-8")
+    print("wrote", p, len(SPEC["shots"]), "shots")
+
+
+if __name__ == "__main__":
+    import subprocess
+    av = sys.argv[1:]
+    slug = av[0]
+    base = av[av.index("--base") + 1] if "--base" in av else "auto"
+    os.environ["MC_BASE"] = base
+    core.init(slug, base)
+    if "--skeleton" in av:
+        skeleton()
+        raise SystemExit(0)
+    spec = av[av.index("--spec") + 1] if "--spec" in av else None
+    load(spec)
+    only = []
+    for a in av[1:]:
+        if a.startswith("--") or a in (base, spec):
+            continue
+        for t in a.split(","):
+            if "-" in t and all(x.strip().isdigit() for x in t.split("-", 1)):     # "31-39" -> 31..39, width kept
+                lo, hi = t.split("-", 1)
+                only += [str(i).zfill(len(lo)) for i in range(int(lo), int(hi) + 1)]
+            elif t:
+                only.append(t)
+    bad = [t for t in only if t not in SPEC["shots"]]
+    if bad:
+        raise SystemExit(f"autokey: no spec entry for {bad} (spec shots: {', '.join(sorted(SPEC['shots']))})")
+    S = core.Short()
+    kept = keep_base(S, only) if only and "--fresh" not in av else []
+    notes = apply(S, only or None)
+    filled = S.fill()
+    S.write()
+    for sid, nt in notes.items():
+        print(f"  {sid} {S.ENV[sid]:20s} {nt}")
+    print(f"{len(notes)} auto-keyed, {len(kept)} kept from the previous {base}, {len(filled)} placeholders -> {core.OUT}")
+    core.check(S, list(notes))
+    if "--no-gate" not in av and notes:
+        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(notes)], cwd=core.ROOT)
+        raise SystemExit(r.returncode)

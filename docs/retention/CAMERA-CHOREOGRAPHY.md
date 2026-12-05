@@ -1,0 +1,31 @@
+# Engaging Minecraft Shorts — Camera Choreography & Retention Rules (Sketch_Engine + Zack D Style)
+
+> Framework contract for **Engaging Minecraft Shorts**: **The narrator is the baseline. The `Sketch_Engine` target-locked continuous camera (`cam_director.py`) glides in one continuous 3D take (`0–1 cut max`) to zoom right onto the exact face, hand, mob, or prop being spoken now — never zoomed-out specks, never teleporting between unrelated cuts, never locking off, never bending arms backward.**
+
+## 1. The 4-Second "Why You're Here + Welcome" Hook (20k-Hit DNA)
+- **Open inside the living world (Frame 1):** Never start in a dark empty corner box while narrating a town! Start in `0.0s–4.0s` right on the bustling town street introducing *who I am*, *who this town is*, and *the impossible vanilla Minecraft rule breaking our life*.
+- **Zoom into faces on names:** Whenever narration names a character (*Mum*, *Dad*, *merchant*, *raiders*) or emotional beat, target `"face:<id>"` with `face_closeup` / `reaction_closeup` (`SIZE_FRAC.close` / `medium`, `fov: 33–40`) — never leave them 10 blocks away at `fov 70`!
+- **By `8–12s`:** Pay off the origin/family context (*found as a baby*, etc.) using at most **1 cut (`cut: true`)**, keeping every connecting shot seamlessly chained via `mixPose`.
+
+## 2. Main Camera System (`scripts/mcshort/cam_director.py`)
+Ported directly from `Sketch_Engine` (`story_compiler.js`) as the primary camera engine in `autokey.py`:
+- **Portrait Sizing (`SIZE_FRAC`):** `wide (0.40)`, `full (0.58)`, `medium (0.88)`, `close (1.18)`, `ecu (1.45)`. Camera distance is computed automatically from subject height & lens FOV (`d = h / (frac * 2 * tan(fov/2))`), eliminating faraway specks.
+- **Presets (`shot`):** `establishing`, `wide`, `medium`, `closeup`, `face_closeup`, `reaction_closeup`, `two_shot`, `prop_closeup`, `over_shoulder`, `ots_dialogue`, `hero`, `dolly_focus`, `spot_distant`, `macro_wide`, `macro_spectacle`, `pull_back`.
+- **Targets (`subject`):** `"<actorId>"`, `"face:<actorId>"` (frames head + shoulders closely without ear clipping), `"two:<a,b>"` (frames both participants side-by-side), `"spot_name"`, or `{"at": [x, y, z], "h": 1.3}`.
+- **Sub-shot chaining & Reveal Snap-Zoom:** Chain multiple framings inside one audio shot with `"shots": [...]` or punch in `0.30–0.60s` early before a key word using `"reveal": {"word": "sword", "subject": "face:pmum", "shot": "reaction_closeup"}`.
+- **Continuous SLERP Transitions (`mixPose`):** Every shot blends smoothly out of the previous shot's live pose over `blend` seconds (`0.35–0.90s`), with only `1 cut max` (`maxCuts: 1`), zero `CAST_POP`, and zero `SCENE_REUSE`.
+
+## 3. On-Camera Expressions & Elastic Head Bounce (`src/minecraft/mobs/expr.ts`)
+- Whenever any character (`player`, `piglin`, `piglin_brute`, or `CastCard`) changes expression (`{"kind": "expr", "f": "@word", "expr": "shock" | "worried" | "sad" | "angry" | "happy" | "excited" | "neutral"}`), trigger it **while framed on camera** (`face_closeup` / `reaction_closeup`).
+- Every expression transition triggers the exact `0.30s` (9-frame) elastic squash-and-stretch head bounce (`sy: 1.0 -> 0.80 -> 1.22 -> 1.0`, `sx/sz: 1.0 -> 1.18 -> 0.86 -> 1.0`) pivoted cleanly at the neck.
+
+## 4. Seamless Infinite World & Natural Anatomy (`backdropLand.ts`, `gate.py`)
+- **BAN "1-Block Chunk Cutoff" Voids:** Both overworld (`day`/`sunset`/`night`) AND `nether` presets automatically extend endless rolling voxel terrain + trees/fungi into atmospheric fog (`backdropLand.ts`), paired with dense street architecture on both sides of camera corridors.
+- **BAN Backward Arms (`BACKWARD_ARM` FAIL):** Always turn `facing` toward targets before `point`, `reach`, `knock`, `press`, or `mine`.
+- **Audio Pace (`<= 0.43s` Gaps):** Build with `scripts/narration.py build <slug> --require-alignment` + word-locked SFX in `sound.json`.
+
+## 5. Channel-Specific Identity Modes (`cameraStyle`, `shader`, `captions`)
+All 3 channels run on `cam_director.py` (never static, never lagging behind spoken words), with distinct visual styles configured in `autokey.json` / `direction.json` (scaffolded automatically by `scripts/new_short.py --topic ...`):
+- **`in-this-town`:** `shader: "default"`, `captions.style: "mc-pixel"` (`y: 0.715` all-caps bitmap), `cameraStyle: "in-this-town"` (`expoOut` blends, tight `face_closeup` emotion pushes, `maxCuts: 1`).
+- **`explainer`:** `shader: "explainer-clean"` (bright crisp neutral daylight), `captions.style: "clean-sans"` (`y: 0.59` rounded sans-serif matching natural case), `cameraStyle: "explainer"` (front/3-quarter lateral slides, flat low arcs, wider diagram headroom `0.19` so billboards, emerald fountains, and scales fit cleanly, `explainer_bgm_loop.wav` + Frame-0 loop).
+- **`server-lore`:** `shader: "server-shaders"` (FBM shader cloud sky dome, sun shafts, warm/sapphire split-tone grade, soft lantern bloom), `captions.style: "smp-pixel"` (`y: 0.575, size: 0.88` w/ offset drop block), `cameraStyle: "server-lore"` (`inOut` slower emotional glides + high-angle spawn sign orbits + IRL room cutaways), plus `chatHud`, `crouch`, `badge` (`!`), and `up_happy.m4a` ↔ `up_sad.m4a`.
