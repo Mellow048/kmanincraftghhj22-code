@@ -55,6 +55,15 @@ jobs:
           pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
           npm ci
 
+      - name: Restore music beds from source repo
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/Mellow048/kmanincraftghhj22.git /tmp/mc-assets
+          git -C /tmp/mc-assets sparse-checkout set assets/music
+          mkdir -p assets/music
+          cp /tmp/mc-assets/assets/music/* assets/music/ 2>/dev/null || true
+          ls -la assets/music
+
       - name: Bootstrap assets
         run: python3 scripts/setup_assets.py
 
