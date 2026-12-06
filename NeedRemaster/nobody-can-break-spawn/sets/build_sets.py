@@ -39,7 +39,7 @@ def irl():
     walls((-7,0,-7),(7,5,7),"dl"); fill((-7,6,-7),(7,6,7),"w")
     fill((-1,0,3),(3,0,3),"sl"); blk((2,1,3),"bc"); blk((2,2,3),"bc"); blk((2,1,2),"gw")
     blk((-1,1,3),"ba"); blk((3,1,3),"bk"); blk((-5,2,5),"la"); blk((5,2,-5),"la")
-    fill((-2,-1,0),(2,-1,2),"ca")
+    fill((-2,0,0),(2,0,2),"ca")
     return {"schemaVersion":"1.0.0","kind":"VoxelSet","id":"irl-room","theme":"cave","mcVersion":"1.21.10","palette":pal,"ops":ops,"sky":{"preset":"night","fogNear":12,"fogFar":34},"mobs":[],"props":[],"characters":[],"cameras":[{"id":"desk","position":[2.5,1.7,5.5],"lookAt":[0.5,1.3,2.0],"fov":46},{"id":"desk-cu","position":[1.5,1.6,4.5],"lookAt":[0.5,1.4,2.0],"fov":40}]}
 def main():
     for name,fn in [("spawn",spawn),("old-spawn",oldspawn),("irl-room",irl)]:

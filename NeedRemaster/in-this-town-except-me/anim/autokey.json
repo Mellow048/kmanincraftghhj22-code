@@ -57,9 +57,9 @@
     },
     "k3": {
      "at": [
-      3.0,
+      3,
       0,
-      7.0
+      7.6
      ],
      "facing": 180
     }
@@ -85,17 +85,17 @@
     },
     "pill1": {
      "at": [
-      -2.0,
+      -2,
       0,
-      10.0
+      10.5
      ],
      "facing": 180
     },
     "pill2": {
      "at": [
-      2.0,
+      2,
       0,
-      11.0
+      11.5
      ],
      "facing": 180
     }
@@ -250,12 +250,23 @@
    },
    "figs": {
     "golem": {
-     "at": [
-      1.2,
-      0.0,
-      5.0
-     ],
-     "facing": 180,
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0,
+        5
+       ],
+       [
+        2.0,
+        0,
+        3.4
+       ]
+      ],
+      "start": "@morning",
+      "speed": 0.12
+     },
+     "facing": "k1",
      "look": "k1"
     },
     "kid": {
@@ -270,8 +281,8 @@
     "k1": {
      "at": [
       2.5,
-      0.0,
-      2.0
+      0,
+      2
      ],
      "facing": 180,
      "look": "golem"
@@ -291,6 +302,12 @@
       "kind": "expr",
       "f": "@poppy",
       "expr": "happy"
+     },
+     {
+      "kind": "bounce",
+      "f": "@poppy",
+      "len": 18,
+      "hop": 0.12
      }
     ]
    },
@@ -745,13 +762,23 @@
    },
    "figs": {
     "golem": {
-     "at": [
-      1.2,
-      0.0,
-      5.0
-     ],
-     "facing": 180,
-     "look": "farmer"
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0,
+        5
+       ],
+       [
+        0.2,
+        0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 180
     },
     "kid": {
      "at": [
@@ -1262,11 +1289,22 @@
    },
    "figs": {
     "elder": {
-     "at": [
-      -2.0,
-      0.0,
-      1.0
-     ],
+     "walk": {
+      "via": [
+       [
+        -2,
+        0,
+        1
+       ],
+       [
+        -3.5,
+        0,
+        -3
+       ]
+      ],
+      "start": "@walked",
+      "speed": 0.12
+     },
      "facing": 150,
      "look": "kid"
     },
@@ -1432,12 +1470,23 @@
      "look": "kid"
     },
     "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      3.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        -0.8,
+        0,
+        3
+       ],
+       [
+        0.3,
+        0,
+        4.2
+       ]
+      ],
+      "start": "@brought",
+      "speed": 0.12
+     },
+     "facing": "golem",
      "look": "golem"
     }
    },
@@ -1457,6 +1506,11 @@
      }
     ],
     "golem": [
+     {
+      "kind": "lookCam",
+      "f": "@Nothing",
+      "len": 24
+     },
      {
       "kind": "expr",
       "f": "@Nothing",
@@ -1622,12 +1676,23 @@
      "look": "kid"
     },
     "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      3.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        -0.8,
+        0,
+        3
+       ],
+       [
+        0.6,
+        0,
+        4.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": "golem",
      "look": "golem"
     }
    },
@@ -1638,6 +1703,12 @@
       "f": "@cracks",
       "len": 26,
       "target": "golem"
+     },
+     {
+      "kind": "crouch",
+      "f": "@weeds",
+      "len": 24,
+      "n": 2
      },
      {
       "kind": "tap",
@@ -1804,11 +1875,22 @@
      }
     },
     "golem": {
-     "at": [
-      1.2,
-      0.0,
-      5.0
-     ],
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0,
+        5
+       ],
+       [
+        -3.6,
+        0,
+        5.4
+       ]
+      ],
+      "start": "@past",
+      "speed": 0.12
+     },
      "facing": 180,
      "look": "kid"
     }
@@ -1878,8 +1960,8 @@
     "golem": {
      "at": [
       0.8,
-      0.0,
-      5.0
+      0,
+      5
      ],
      "facing": 0,
      "look": "pill1"
@@ -1894,54 +1976,74 @@
      "look": "golem"
     },
     "pill1": {
-     "at": [
-      0.0,
-      0.0,
-      23.0
-     ],
-     "facing": 180,
-     "look": "golem",
      "walk": {
       "via": [
        [
-        0.0,
-        0.0,
-        23.0
+        0,
+        3,
+        25
        ],
        [
-        -2.0,
-        0.0,
-        10.0
+        0,
+        3,
+        24
+       ],
+       [
+        0,
+        2,
+        22.5
+       ],
+       [
+        -1.5,
+        0,
+        21
+       ],
+       [
+        -2,
+        0,
+        12
        ]
       ],
       "start": 0,
       "speed": 0.2
-     }
+     },
+     "facing": "golem",
+     "look": "golem"
     },
     "pill2": {
-     "at": [
-      2.0,
-      0.0,
-      24.0
-     ],
-     "facing": 180,
-     "look": "golem",
      "walk": {
       "via": [
        [
-        2.0,
-        0.0,
-        24.0
+        2,
+        3,
+        25.5
        ],
        [
-        2.0,
-        0.0,
-        11.0
+        2,
+        3,
+        24
+       ],
+       [
+        2,
+        2,
+        22.5
+       ],
+       [
+        2,
+        0,
+        21
+       ],
+       [
+        2,
+        0,
+        13
        ]
       ],
-      "start": 0,
+      "start": 4,
       "speed": 0.2
-     }
+     },
+     "facing": "golem",
+     "look": "golem"
     }
    },
    "cut": true,
@@ -2048,12 +2150,23 @@
    },
    "figs": {
     "golem": {
-     "at": [
-      0.8,
-      0.0,
-      6.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0.8,
+        0,
+        6
+       ],
+       [
+        -1.2,
+        0,
+        8.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.18
+     },
+     "facing": "pill1",
      "look": "pill1"
     },
     "kid": {
@@ -2067,9 +2180,9 @@
     },
     "pill1": {
      "at": [
-      -2.0,
-      0.0,
-      10.0
+      -2,
+      0,
+      10
      ],
      "facing": 180,
      "look": "golem"
@@ -2090,12 +2203,26 @@
       "kind": "punch",
       "f": "@fought",
       "len": 22,
-      "target": "pill1"
+      "target": "pill1",
+      "n": 2
      },
      {
       "kind": "swing",
       "f": "@Arrows",
       "len": 20
+     }
+    ],
+    "pill1": [
+     {
+      "kind": "hit",
+      "f": "@fought",
+      "len": 18,
+      "target": "golem"
+     },
+     {
+      "kind": "hurt",
+      "f": "@Arrows",
+      "len": 14
      }
     ]
    },
@@ -2219,12 +2346,23 @@
      }
     },
     "golem": {
-     "at": [
-      0.8,
-      0.0,
-      6.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0.8,
+        0,
+        6
+       ],
+       [
+        0.4,
+        0,
+        7.6
+       ]
+      ],
+      "start": "@turned",
+      "speed": 0.2
+     },
+     "facing": "kid",
      "look": "kid"
     },
     "pill1": {
@@ -2258,6 +2396,11 @@
       "kind": "expr",
       "f": "@turned",
       "expr": "angry"
+     },
+     {
+      "kind": "snap",
+      "f": "@turned",
+      "target": "pill1"
      }
     ]
    },
@@ -2463,9 +2606,26 @@
       "len": 26
      },
      {
+      "kind": "windup",
+      "f": "@kill",
+      "len": 20
+     },
+     {
       "kind": "expr",
       "f": "@kill",
       "expr": "angry"
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": "@arm",
+      "expr": "worried"
+     },
+     {
+      "kind": "backWalk",
+      "f": "@arm",
+      "len": 16
      }
     ]
    },
@@ -2656,9 +2816,15 @@
    "acts": {
     "golem": [
      {
-      "kind": "present",
+      "kind": "reach",
       "f": "@head",
       "len": 26,
+      "target": "kid"
+     },
+     {
+      "kind": "tap",
+      "f": "@head",
+      "len": 18,
       "target": "kid"
      }
     ]
@@ -2733,6 +2899,18 @@
       "kind": "expr",
       "f": "@poppy",
       "expr": "happy"
+     },
+     {
+      "kind": "reach",
+      "f": "@poppy",
+      "len": 20,
+      "target": "golem"
+     },
+     {
+      "kind": "bounce",
+      "f": "@poppy",
+      "len": 16,
+      "hop": 0.1
      }
     ]
    },
@@ -2905,6 +3083,18 @@
       "kind": "wave",
       "f": "@Subscribe",
       "len": 22
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": "@Subscribe",
+      "expr": "happy"
+     },
+     {
+      "kind": "pump",
+      "f": "@Subscribe",
+      "len": 18
      }
     ]
    },

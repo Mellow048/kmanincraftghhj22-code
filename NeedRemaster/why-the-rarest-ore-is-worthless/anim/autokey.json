@@ -17,7 +17,7 @@
     },
     "sterling": {
      "at": [
-      0.0,
+      4.3,
       0,
       9.5
      ],
@@ -27,7 +27,7 @@
      "at": [
       -8.5,
       0,
-      5.0
+      6.5
      ],
      "facing": 90
     },
@@ -97,19 +97,30 @@
    },
    "figs": {
     "sterling": {
-     "at": [
-      0.0,
-      0.0,
-      9.5
-     ],
-     "facing": 180,
-     "look": "cam"
+     "walk": {
+      "via": [
+       [
+        4.3,
+        0,
+        10.6
+       ],
+       [
+        4.3,
+        0,
+        9.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": "felint",
+     "look": "felint"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      -1,
+      0,
+      0
      ],
      "facing": 0,
      "look": "sterling"
@@ -134,6 +145,15 @@
      }
     ],
     "open": true
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "shuffle",
+      "f": 0,
+      "len": 20
+     }
+    ]
    }
   },
   "02": {
@@ -155,11 +175,22 @@
    },
    "figs": {
     "felint": {
-     "at": [
-      0.0,
-      0.0,
-      4.0
-     ],
+     "walk": {
+      "via": [
+       [
+        0,
+        0,
+        3
+       ],
+       [
+        0,
+        0,
+        6.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
      "facing": 0,
      "look": "cam"
     }
@@ -352,11 +383,22 @@
    },
    "figs": {
     "felint": {
-     "at": [
-      0.0,
-      0.0,
-      4.0
-     ],
+     "walk": {
+      "via": [
+       [
+        0,
+        0,
+        2.5
+       ],
+       [
+        0,
+        0,
+        6.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
      "facing": 0,
      "look": "cam"
     }
@@ -371,7 +413,8 @@
        0,
        2,
        8
-      ]
+      ],
+      "n": 3
      },
      {
       "kind": "mine",
@@ -426,9 +469,9 @@
    "figs": {
     "felint": {
      "at": [
-      0.0,
-      0.0,
-      4.0
+      0,
+      0,
+      6.5
      ],
      "facing": 0,
      "look": "cam"
@@ -445,6 +488,11 @@
       "kind": "lift",
       "f": "@trophy",
       "len": 22
+     },
+     {
+      "kind": "pump",
+      "f": "@rich",
+      "len": 18
      }
     ]
    },
@@ -483,21 +531,48 @@
    },
    "figs": {
     "felint": {
-     "at": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        -1,
+        0,
+        -0.5
+       ],
+       [
+        1.5,
+        0,
+        3.5
+       ],
+       [
+        3.6,
+        0,
+        7.4
+       ]
+      ],
+      "start": "@ran",
+      "speed": 0.24
+     },
+     "facing": "sterling",
      "look": "sterling"
     },
     "sterling": {
-     "at": [
-      0.0,
-      0.0,
-      9.5
-     ],
-     "facing": 180,
+     "walk": {
+      "via": [
+       [
+        4.3,
+        0,
+        10.6
+       ],
+       [
+        4.3,
+        0,
+        9.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": "felint",
      "look": "felint"
     }
    },
@@ -551,20 +626,20 @@
    "figs": {
     "sterling": {
      "at": [
-      0.0,
-      0.0,
+      4.3,
+      0,
       9.5
      ],
-     "facing": 180,
+     "facing": 200,
      "look": "felint"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -579,6 +654,11 @@
       "kind": "nod",
       "f": "@ore",
       "len": 18
+     },
+     {
+      "kind": "handsBehindBack",
+      "f": "@smiled",
+      "len": 24
      }
     ]
    },
@@ -627,21 +707,37 @@
    },
    "figs": {
     "sterling": {
-     "at": [
-      0.0,
-      0.0,
-      9.5
-     ],
-     "facing": 180,
+     "walk": {
+      "via": [
+       [
+        4.3,
+        0,
+        9.5
+       ],
+       [
+        4.5,
+        0,
+        7
+       ],
+       [
+        -2.3,
+        0,
+        4.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.26
+     },
+     "facing": "cam",
      "look": "cam"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -731,21 +827,32 @@
    },
    "figs": {
     "trader": {
-     "at": [
-      -8.5,
-      0.0,
-      5.0
-     ],
+     "walk": {
+      "via": [
+       [
+        -8.5,
+        0,
+        7.2
+       ],
+       [
+        -8.5,
+        0,
+        6.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
      "facing": 90,
      "look": "felint"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      -1,
+      0,
+      2
      ],
-     "facing": 0,
+     "facing": 90,
      "look": "trader"
     },
     "sterling": {
@@ -804,20 +911,31 @@
    "figs": {
     "zv": {
      "at": [
-      -5.0,
-      0.0,
-      4.0
+      -5,
+      0,
+      4
      ],
      "facing": 90,
      "look": "felint"
     },
     "felint": {
-     "at": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0,
+        7.6
+       ],
+       [
+        -3.5,
+        0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16
+     },
+     "facing": "zv",
      "look": "zv"
     },
     "sterling": {
@@ -844,6 +962,12 @@
       "kind": "expr",
       "f": "@Cure",
       "expr": "happy"
+     },
+     {
+      "kind": "bounce",
+      "f": "@Cure",
+      "len": 16,
+      "hop": 0.1
      }
     ]
    },
@@ -903,13 +1027,29 @@
      "look": "cam"
     },
     "sterling": {
-     "at": [
-      0.0,
-      0.0,
-      9.5
-     ],
-     "facing": 180,
-     "look": "felint"
+     "walk": {
+      "via": [
+       [
+        -2.3,
+        0,
+        4.4
+       ],
+       [
+        4.5,
+        0,
+        7
+       ],
+       [
+        4.3,
+        0,
+        9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.2
+     },
+     "facing": "cam",
+     "look": "cam"
     }
    },
    "acts": {
@@ -959,27 +1099,27 @@
    "figs": {
     "sterling": {
      "at": [
-      0.0,
-      0.0,
+      4.3,
+      0,
       9.5
      ],
-     "facing": 180,
+     "facing": 200,
      "look": "cam"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     },
     "trader": {
      "at": [
       -8.5,
-      0.0,
-      5.0
+      0,
+      6.5
      ],
      "facing": 90,
      "look": "sterling"
@@ -1019,11 +1159,11 @@
    "figs": {
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "cam"
     },
     "sterling": {
@@ -1047,6 +1187,11 @@
       "kind": "headDrop",
       "f": "@change",
       "len": 20
+     },
+     {
+      "kind": "shrug",
+      "f": "@change",
+      "len": 18
      }
     ]
    },
@@ -1109,21 +1254,37 @@
    },
    "figs": {
     "sterling": {
-     "at": [
-      0.0,
-      0.0,
-      9.5
-     ],
-     "facing": 180,
+     "walk": {
+      "via": [
+       [
+        4.3,
+        0,
+        9.5
+       ],
+       [
+        4.3,
+        0,
+        10.6
+       ],
+       [
+        4.3,
+        0,
+        9.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": "cam",
      "look": "cam"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -1162,6 +1323,15 @@
      }
     ],
     "open": true
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 30
+     }
+    ]
    }
   },
   "16": {
@@ -1183,11 +1353,22 @@
    },
    "figs": {
     "felint": {
-     "at": [
-      -1.0,
-      0.0,
-      0.0
-     ],
+     "walk": {
+      "via": [
+       [
+        1,
+        0,
+        2
+       ],
+       [
+        0.5,
+        0,
+        -3.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.2
+     },
      "facing": 180,
      "look": "cam"
     }
@@ -1256,11 +1437,11 @@
    "figs": {
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      0.5,
+      0,
+      -3.8
      ],
-     "facing": 0,
+     "facing": 180,
      "look": "cam"
     }
    },
@@ -1331,20 +1512,20 @@
    "figs": {
     "sterling": {
      "at": [
-      0.0,
-      0.0,
+      4.3,
+      0,
       9.5
      ],
-     "facing": 180,
+     "facing": 200,
      "look": "felint"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -1387,20 +1568,20 @@
    "figs": {
     "sterling": {
      "at": [
-      0.0,
-      0.0,
+      4.3,
+      0,
       9.5
      ],
-     "facing": 180,
+     "facing": 200,
      "look": "cam"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -1410,6 +1591,11 @@
       "kind": "armsCrossed",
       "f": "@exists",
       "len": 26
+     },
+     {
+      "kind": "talk",
+      "f": "@exists",
+      "len": 20
      }
     ]
    },
@@ -1463,11 +1649,22 @@
    },
    "figs": {
     "felint": {
-     "at": [
-      0.0,
-      0.0,
-      4.0
-     ],
+     "walk": {
+      "via": [
+       [
+        0,
+        0,
+        3
+       ],
+       [
+        2.2,
+        0,
+        6.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
      "facing": 0,
      "look": "cam"
     }
@@ -1518,9 +1715,9 @@
    "figs": {
     "felint": {
      "at": [
-      0.0,
-      0.0,
-      4.0
+      2.2,
+      0,
+      6.5
      ],
      "facing": 0,
      "look": "cam"
@@ -1535,6 +1732,11 @@
      },
      {
       "kind": "nod",
+      "f": "@dear",
+      "len": 18
+     },
+     {
+      "kind": "lift",
       "f": "@dear",
       "len": 18
      }
@@ -1592,21 +1794,37 @@
    },
    "figs": {
     "sterling": {
-     "at": [
-      0.0,
-      0.0,
-      9.5
-     ],
-     "facing": 180,
+     "walk": {
+      "via": [
+       [
+        4.3,
+        0,
+        9.5
+       ],
+       [
+        4.5,
+        0,
+        7
+       ],
+       [
+        0,
+        0,
+        5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": "cam",
      "look": "cam"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -1675,20 +1893,20 @@
    "figs": {
     "sterling": {
      "at": [
-      0.0,
-      0.0,
+      4.3,
+      0,
       9.5
      ],
-     "facing": 180,
+     "facing": 200,
      "look": "felint"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -1705,6 +1923,12 @@
       "kind": "expr",
       "f": "@fortune",
       "expr": "happy"
+     },
+     {
+      "kind": "reach",
+      "f": "@fortune",
+      "len": 18,
+      "target": "sterling"
      }
     ]
    },
@@ -1740,11 +1964,11 @@
    "figs": {
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "cam"
     },
     "sterling": {
@@ -1825,20 +2049,20 @@
    "figs": {
     "sterling": {
      "at": [
-      0.0,
-      0.0,
+      4.3,
+      0,
       9.5
      ],
-     "facing": 180,
+     "facing": 200,
      "look": "cam"
     },
     "felint": {
      "at": [
-      -1.0,
-      0.0,
-      0.0
+      3.6,
+      0,
+      7.6
      ],
-     "facing": 0,
+     "facing": 20,
      "look": "sterling"
     }
    },
@@ -1861,6 +2085,22 @@
      }
     ],
     "open": true
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "thumbsUp",
+      "f": 0,
+      "len": 24
+     }
+    ],
+    "felint": [
+     {
+      "kind": "wave",
+      "f": 0,
+      "len": 20
+     }
+    ]
    }
   }
  }

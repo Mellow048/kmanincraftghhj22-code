@@ -9,41 +9,41 @@
    "figs": {
     "hero": {
      "at": [
-      -2.0,
+      -2,
       0,
-      -4.0
+      -3.8
      ],
      "facing": 0
     },
     "owner": {
      "at": [
-      0.0,
       0,
-      -2.0
+      0.5,
+      -2
      ],
      "facing": 0
     },
     "newbie": {
      "at": [
-      2.0,
-      0,
-      -3.0
+      2,
+      0.5,
+      -3
      ],
      "facing": 0
     },
     "friend1": {
      "at": [
-      -3.0,
-      0,
-      2.0
+      -3,
+      0.5,
+      2
      ],
      "facing": 0
     },
     "friend2": {
      "at": [
-      3.0,
-      0,
-      2.0
+      3,
+      0.5,
+      2
      ],
      "facing": 0
     }
@@ -152,22 +152,33 @@
    },
    "figs": {
     "newbie": {
-     "at": [
-      2.0,
-      0.0,
-      -3.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        2,
+        0.5,
+        -3.5
+       ],
+       [
+        1.6,
+        0.5,
+        -2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": "cam",
      "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -2,
+      0,
+      -3.8
      ],
      "facing": 0,
-     "look": "cam"
+     "look": "newbie"
     }
    },
    "compose": {
@@ -203,12 +214,23 @@
    },
    "figs": {
     "newbie": {
-     "at": [
-      2.0,
-      0.0,
-      -3.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        2,
+        0.5,
+        -3
+       ],
+       [
+        1.6,
+        0.5,
+        -1.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": "cam",
      "look": "cam"
     },
     "hero": {
@@ -228,20 +250,26 @@
       "f": "@mine",
       "len": 24,
       "target": [
-       0,
        1,
-       0
+       1,
+       -1
+      ],
+      "n": 2
+     },
+     {
+      "kind": "bump",
+      "f": "@bounced",
+      "len": 18,
+      "target": [
+       1,
+       1,
+       -1
       ]
      },
      {
-      "kind": "mine",
+      "kind": "expr",
       "f": "@bounced",
-      "len": 20,
-      "target": [
-       0,
-       1,
-       0
-      ]
+      "expr": "shock"
      }
     ]
    },
@@ -286,11 +314,11 @@
    "figs": {
     "newbie": {
      "at": [
-      2.0,
-      0.0,
-      -3.0
+      1.6,
+      0.5,
+      -1.5
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -300,6 +328,11 @@
       "kind": "expr",
       "f": "@protected",
       "expr": "worried"
+     },
+     {
+      "kind": "shrug",
+      "f": "@protected",
+      "len": 18
      }
     ]
    },
@@ -381,20 +414,31 @@
    "figs": {
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -2,
+      0,
+      -3.8
      ],
      "facing": 0,
      "look": "cam"
     },
     "owner": {
-     "at": [
-      0.0,
-      0.0,
-      -2.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0,
+        0.5,
+        -2.6
+       ],
+       [
+        0,
+        0.5,
+        -2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -436,20 +480,20 @@
    "figs": {
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -2,
+      0,
+      -3.8
      ],
      "facing": 0,
      "look": "cam"
     },
     "newbie": {
      "at": [
-      2.0,
-      0.0,
-      -3.0
+      2,
+      0.5,
+      -3
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -503,20 +547,41 @@
    "figs": {
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      2.0
+      -3,
+      0.5,
+      2
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     },
     "friend2": {
-     "at": [
-      3.0,
-      0.0,
-      2.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        3,
+        0.5,
+        2
+       ],
+       [
+        2.6,
+        0.5,
+        3.4
+       ],
+       [
+        2.5,
+        0,
+        4.4
+       ],
+       [
+        2.5,
+        1,
+        5.0
+       ]
+      ],
+      "start": "@flowers",
+      "speed": 0.1
+     },
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -531,6 +596,25 @@
        1,
        5.5
       ]
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "crouch",
+      "f": "@flowers",
+      "len": 22,
+      "n": 2
+     },
+     {
+      "kind": "place",
+      "f": "@flowers",
+      "len": 20,
+      "target": [
+       2.5,
+       1,
+       5.5
+      ],
+      "block": "poppy"
      }
     ]
    },
@@ -566,19 +650,30 @@
    },
    "figs": {
     "kai": {
-     "at": [
-      0.0,
-      0.0,
-      0.0
-     ],
+     "walk": {
+      "via": [
+       [
+        0,
+        0,
+        4.5
+       ],
+       [
+        0,
+        0,
+        3.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
      "facing": 180,
      "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -2,
+      0,
+      -3.8
      ],
      "facing": 0,
      "look": "kai"
@@ -590,7 +685,12 @@
      {
       "kind": "swing",
       "f": "@burned",
-      "len": 24
+      "len": 24,
+      "target": [
+       0,
+       1,
+       0
+      ]
      }
     ]
    },
@@ -667,27 +767,27 @@
    "figs": {
     "kai": {
      "at": [
-      0.0,
-      0.0,
-      0.0
+      0,
+      0,
+      3.5
      ],
      "facing": 180,
      "look": "cam"
     },
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      -2.0
+      -3,
+      0,
+      -2
      ],
      "facing": 0,
      "look": "kai"
     },
     "friend2": {
      "at": [
-      3.0,
-      0.0,
-      -2.0
+      3,
+      0,
+      -2
      ],
      "facing": 0,
      "look": "kai"
@@ -699,6 +799,11 @@
       "kind": "headDrop",
       "f": "@banned",
       "len": 22
+     },
+     {
+      "kind": "giveUp",
+      "f": "@banned",
+      "len": 20
      }
     ],
     "friend1": [
@@ -706,6 +811,12 @@
       "kind": "armsUp",
       "f": "@cheered",
       "len": 20
+     },
+     {
+      "kind": "bounce",
+      "f": "@cheered",
+      "len": 16,
+      "hop": 0.12
      }
     ]
    },
@@ -742,18 +853,18 @@
    "figs": {
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -2,
+      0,
+      -3.8
      ],
      "facing": 0,
      "look": "cam"
     },
     "newbie": {
      "at": [
-      2.0,
-      0.0,
-      -3.0
+      2,
+      0.5,
+      -3
      ],
      "facing": 0,
      "look": "hero"
@@ -766,6 +877,11 @@
       "kind": "expr",
       "f": "@joke",
       "expr": "sad"
+     },
+     {
+      "kind": "headShake",
+      "f": "@joke",
+      "len": 18
      }
     ]
    },
@@ -803,19 +919,30 @@
    },
    "figs": {
     "owner": {
-     "at": [
-      0.0,
-      0.0,
-      -2.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0,
+        0.5,
+        -2.4
+       ],
+       [
+        0,
+        0.5,
+        -2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": "cam",
      "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -2,
+      0,
+      -3.8
      ],
      "facing": 0,
      "look": "owner"
@@ -858,12 +985,28 @@
    },
    "figs": {
     "owner": {
-     "at": [
-      0.0,
-      0.0,
-      -2.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0,
+        0.5,
+        -2
+       ],
+       [
+        2.4,
+        0.5,
+        -1.6
+       ],
+       [
+        2.3,
+        0.5,
+        2.3
+       ]
+      ],
+      "start": "@letter",
+      "speed": 0.12
+     },
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -931,11 +1074,11 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      2.3,
+      0.5,
+      2.3
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -974,12 +1117,23 @@
    },
    "figs": {
     "owner": {
-     "at": [
-      0.5,
-      0.0,
-      2.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0.5,
+        0,
+        1
+       ],
+       [
+        1.2,
+        0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -990,6 +1144,16 @@
       "kind": "tap",
       "f": "@folder",
       "len": 24,
+      "target": [
+       2,
+       1.4,
+       3
+      ]
+     },
+     {
+      "kind": "lean",
+      "f": "@folder",
+      "len": 20,
       "target": [
        2,
        1.4,
@@ -1050,11 +1214,11 @@
    "figs": {
     "owner": {
      "at": [
-      0.5,
-      0.0,
-      2.0
+      1.2,
+      0,
+      2.4
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -1093,6 +1257,20 @@
      }
     ],
     "open": true
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "point",
+      "f": 0,
+      "len": 20,
+      "target": [
+       2,
+       1.5,
+       3
+      ]
+     }
+    ]
    }
   },
   "15": {
@@ -1108,11 +1286,11 @@
    "figs": {
     "owner": {
      "at": [
-      0.5,
-      0.0,
-      2.0
+      1.2,
+      0,
+      2.4
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -1122,6 +1300,11 @@
       "kind": "expr",
       "f": "@alone",
       "expr": "sad"
+     },
+     {
+      "kind": "sigh",
+      "f": "@alone",
+      "len": 22
      }
     ]
    },
@@ -1180,11 +1363,11 @@
    "figs": {
     "owner": {
      "at": [
-      0.5,
-      0.0,
-      2.0
+      1.2,
+      0,
+      2.4
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -1235,18 +1418,18 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
      "facing": 0,
      "look": "hero"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -1.5,
+      0,
+      -3.5
      ],
      "facing": 0,
      "look": "owner"
@@ -1299,18 +1482,18 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
      "facing": 0,
      "look": "cam"
     },
     "kai": {
      "at": [
-      0.0,
-      0.0,
-      1.0
+      2.3,
+      0.5,
+      2.3
      ],
      "facing": 180,
      "look": "owner"
@@ -1329,6 +1512,11 @@
       "kind": "spawn",
       "f": "@apology",
       "len": 20
+     },
+     {
+      "kind": "wave",
+      "f": "@apology",
+      "len": 18
      },
      {
       "kind": "poof",
@@ -1382,34 +1570,62 @@
    "figs": {
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      2.0
+      -3,
+      0.5,
+      2
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     },
     "friend2": {
-     "at": [
-      3.0,
-      0.0,
-      2.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        3,
+        0.5,
+        2
+       ],
+       [
+        2.6,
+        0.5,
+        3.4
+       ],
+       [
+        2.5,
+        0,
+        4.4
+       ],
+       [
+        2.5,
+        1,
+        5.0
+       ]
+      ],
+      "start": "@sorry",
+      "speed": 0.1
+     },
+     "facing": "cam",
      "look": "cam"
     }
    },
    "acts": {
     "friend2": [
      {
-      "kind": "present",
+      "kind": "crouch",
       "f": "@sorry",
       "len": 22,
+      "n": 2
+     },
+     {
+      "kind": "place",
+      "f": "@sorry",
+      "len": 20,
       "target": [
        2.5,
        1,
        5.5
-      ]
+      ],
+      "block": "poppy"
      }
     ]
    },
@@ -1444,36 +1660,36 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -1.5,
+      0,
+      -3.5
      ],
      "facing": 0,
      "look": "owner"
     },
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      2.0
+      -3,
+      0.5,
+      2
      ],
      "facing": 0,
      "look": "owner"
     },
     "friend2": {
      "at": [
-      3.0,
-      0.0,
-      2.0
+      3,
+      0.5,
+      2
      ],
      "facing": 0,
      "look": "owner"
@@ -1491,6 +1707,11 @@
       "kind": "expr",
       "f": "@mark",
       "expr": "angry"
+     },
+     {
+      "kind": "stomp",
+      "f": "@mark",
+      "len": 18
      }
     ]
    },
@@ -1516,18 +1737,18 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
      "facing": 0,
      "look": "hero"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -1.5,
+      0,
+      -3.5
      ],
      "facing": 0,
      "look": "owner"
@@ -1539,6 +1760,16 @@
       "kind": "talk",
       "f": "@touches",
       "len": 28
+     },
+     {
+      "kind": "point",
+      "f": "@touches",
+      "len": 18,
+      "target": [
+       0,
+       1.5,
+       0
+      ]
      }
     ]
    },
@@ -1580,36 +1811,57 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     },
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      2.0
+      -2.4,
+      0.5,
+      2.7
      ],
-     "facing": 0,
-     "look": "owner"
+     "facing": "cam",
+     "look": "cam"
     },
     "friend2": {
-     "at": [
-      3.0,
-      0.0,
-      2.0
-     ],
-     "facing": 0,
-     "look": "owner"
+     "walk": {
+      "via": [
+       [
+        3,
+        0.5,
+        2
+       ],
+       [
+        2.6,
+        0.5,
+        3.4
+       ],
+       [
+        2.5,
+        0,
+        4.4
+       ],
+       [
+        2.5,
+        1,
+        5.0
+       ]
+      ],
+      "start": "@crouched",
+      "speed": 0.1
+     },
+     "facing": "cam",
+     "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -1.5,
+      0,
+      -3.5
      ],
      "facing": 0,
      "look": "owner"
@@ -1628,8 +1880,19 @@
      {
       "kind": "crouch",
       "f": "@crouched",
-      "len": 30,
+      "len": 22,
       "n": 2
+     },
+     {
+      "kind": "place",
+      "f": "@flowers",
+      "len": 20,
+      "target": [
+       2.5,
+       1,
+       5.5
+      ],
+      "block": "poppy"
      }
     ],
     "owner": [
@@ -1688,20 +1951,20 @@
    "figs": {
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      2.0
+      -2.4,
+      0.5,
+      2.7
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     },
     "friend2": {
      "at": [
-      3.0,
-      0.0,
-      2.0
+      2.4,
+      0.5,
+      2.7
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     }
    },
@@ -1755,6 +2018,32 @@
      }
     ],
     "open": true
+   },
+   "acts": {
+    "friend1": [
+     {
+      "kind": "point",
+      "f": 0,
+      "len": 18,
+      "target": [
+       -2,
+       2,
+       5
+      ]
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "point",
+      "f": 0,
+      "len": 18,
+      "target": [
+       2,
+       2,
+       5
+      ]
+     }
+    ]
    }
   },
   "24": {
@@ -1779,36 +2068,36 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
-     "facing": 0,
+     "facing": "cam",
      "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -1.5,
+      0,
+      -3.5
      ],
      "facing": 0,
      "look": "cam"
     },
     "friend1": {
      "at": [
-      -3.0,
-      0.0,
-      2.0
+      -2.4,
+      0.5,
+      2.7
      ],
      "facing": 0,
      "look": "cam"
     },
     "friend2": {
      "at": [
-      3.0,
-      0.0,
-      2.0
+      2.4,
+      0.5,
+      2.7
      ],
      "facing": 0,
      "look": "cam"
@@ -1848,18 +2137,18 @@
    "figs": {
     "owner": {
      "at": [
-      0.0,
-      0.0,
-      -2.0
+      0,
+      0.5,
+      -2
      ],
      "facing": 0,
      "look": "cam"
     },
     "hero": {
      "at": [
-      -2.0,
-      0.0,
-      -4.0
+      -1.5,
+      0,
+      -3.5
      ],
      "facing": 0,
      "look": "owner"
@@ -1878,6 +2167,11 @@
       "f": "@subscribe",
       "len": 26,
       "n": 2
+     },
+     {
+      "kind": "wave",
+      "f": "@subscribe",
+      "len": 18
      }
     ]
    },
