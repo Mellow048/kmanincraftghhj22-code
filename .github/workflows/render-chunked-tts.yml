@@ -59,10 +59,12 @@ jobs:
         run: |
           git clone --depth 1 --filter=blob:none --sparse --branch main \
             https://github.com/Mellow048/kmanincraftghhj22.git /tmp/mc-assets
-          git -C /tmp/mc-assets sparse-checkout set assets/music
-          mkdir -p assets/music
-          cp /tmp/mc-assets/assets/music/* assets/music/ 2>/dev/null || true
+          git -C /tmp/mc-assets sparse-checkout set assets/music assets/skins
+          mkdir -p assets/music assets/skins
+          cp -a /tmp/mc-assets/assets/music/. assets/music/ 2>/dev/null || true
+          cp -a /tmp/mc-assets/assets/skins/. assets/skins/ 2>/dev/null || true
           ls -la assets/music
+          ls assets/skins/wide | head -5
 
       - name: Bootstrap assets
         run: python3 scripts/setup_assets.py
